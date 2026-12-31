@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1791353659388,
+      "tag": "0000_create_service_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791353893714,
+      "tag": "0001_grant_service_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798734963139,
+      "tag": "0002_tighten_public_intake_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798734988417,
+      "tag": "0003_correct_public_intake_email_rules",
+      "breakpoints": true
+    }
+  ]
+}
