@@ -169,10 +169,12 @@ export type Database = {
       }
       products: {
         Row: {
+          areas: string[]
           created_at: string
           description: string
           id: string
           image_key: string
+          image_url: string | null
           is_active: boolean
           name: string
           pack_size: string
@@ -186,10 +188,12 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          areas?: string[]
           created_at?: string
           description: string
           id?: string
           image_key?: string
+          image_url?: string | null
           is_active?: boolean
           name: string
           pack_size: string
@@ -202,10 +206,12 @@ export type Database = {
           uses?: string[]
         }
         Update: {
+          areas?: string[]
           created_at?: string
           description?: string
           id?: string
           image_key?: string
+          image_url?: string | null
           is_active?: boolean
           name?: string
           pack_size?: string
@@ -265,6 +271,31 @@ export type Database = {
           service_slug?: string
           service_title?: string
           status?: string
+        }
+        Relationships: []
+      }
+      site_content: {
+        Row: {
+          key: string
+          kind: string
+          updated_at: string
+          updated_by: string | null
+          value: Json
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          kind: string
+          updated_at?: string
+          updated_by?: string | null
+          value: Json
+        }
+        Update: {
+          key?: string
+          kind?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: Json
         }
         Relationships: []
       }

@@ -5,8 +5,10 @@ import { ArrowRight } from "lucide-react";
 import { finder, packages } from "@/lib/service-extras";
 import { getServiceBySlug } from "@/lib/service-catalogue";
 import { Section, SectionHead } from "@/components/site/ui";
+import { useText } from "@/lib/content";
 
 export function ServiceFinder() {
+  const tx = useText();
   const [active, setActive] = useState(0);
   return (
     <Section>
@@ -19,10 +21,12 @@ export function ServiceFinder() {
             aria-selected={active === i}
             onClick={() => setActive(i)}
             className={`rounded-full border px-5 py-2 text-sm font-bold transition-colors ${
-              active === i ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:border-primary"
+              active === i
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-card text-foreground hover:border-primary"
             }`}
           >
-            {group.label}
+            {tx(group.label)}
           </button>
         ))}
       </div>
@@ -37,10 +41,11 @@ export function ServiceFinder() {
               params={{ slug }}
               className="group rounded-lg border border-border bg-card p-5 shadow-card transition-shadow hover:shadow-lift"
             >
-              <h3 className="font-display text-base font-bold text-foreground">{s.title}</h3>
-              <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{s.intro}</p>
+              <h3 className="font-display text-base font-bold text-foreground">{tx(s.title)}</h3>
+              <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{tx(s.intro)}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary">
-                Get this service <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                {tx("Get this service")}{" "}
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </span>
             </Link>
           );
@@ -51,6 +56,7 @@ export function ServiceFinder() {
 }
 
 export function PackagesSection() {
+  const tx = useText();
   return (
     <Section tone="muted">
       <SectionHead
@@ -60,19 +66,25 @@ export function PackagesSection() {
       />
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {packages.map((p) => (
-          <div key={p.name} className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-card">
-            <h3 className="font-display text-xl font-bold text-foreground">{p.name}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{p.forWho}</p>
+          <div
+            key={p.name}
+            className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-card"
+          >
+            <h3 className="font-display text-xl font-bold text-foreground">{tx(p.name)}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{tx(p.forWho)}</p>
             <ul className="mt-4 flex-1 space-y-2 text-sm text-foreground">
               {p.includes.map((i) => (
                 <li key={i} className="flex gap-2">
                   <span className="text-primary">✓</span>
-                  {i}
+                  {tx(i)}
                 </li>
               ))}
             </ul>
-            <Link to="/quote" className="mt-6 inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/90">
-              Request Package
+            <Link
+              to="/quote"
+              className="mt-6 inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+            >
+              {tx("Request Package")}
             </Link>
           </div>
         ))}

@@ -9,6 +9,7 @@ import {
   SectionHead,
 } from "@/components/site/ui";
 import { heroImages } from "@/lib/images";
+import { useText } from "@/lib/content";
 
 export const Route = createFileRoute("/cleaning/post-construction")({
   head: () => ({
@@ -73,6 +74,7 @@ const stages = [
 ];
 
 function Page() {
+  const tx = useText();
   return (
     <>
       <PageHero
@@ -93,16 +95,16 @@ function Page() {
           <ul className="grid gap-2.5">
             {removedItems.map((item) => (
               <li key={item} className="text-sm leading-relaxed text-foreground">
-                • {item}
+                • {tx(item)}
               </li>
             ))}
           </ul>
           <div>
-            <p className="text-sm font-semibold text-foreground">Cleaning may cover:</p>
+            <p className="text-sm font-semibold text-foreground">{tx("Cleaning may cover:")}</p>
             <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {coverage.map((item) => (
                 <li key={item} className="text-sm leading-relaxed text-muted-foreground">
-                  • {item}
+                  • {tx(item)}
                 </li>
               ))}
             </ul>
@@ -115,7 +117,7 @@ function Page() {
         <div className="mt-10 grid gap-5 sm:grid-cols-3">
           {stages.map((stage) => (
             <InfoCard key={stage.title} title={stage.title}>
-              {stage.text}
+              {tx(stage.text)}
             </InfoCard>
           ))}
         </div>

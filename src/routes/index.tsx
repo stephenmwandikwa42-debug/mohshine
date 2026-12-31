@@ -15,15 +15,10 @@ import {
 } from "lucide-react";
 
 import { heroImages, industryImages, serviceImages } from "@/lib/images";
-import { industries, services, site, whatsappLink } from "@/lib/site";
-import {
-  CTABand,
-  CheckList,
-  LinkCard,
-  Section,
-  SectionHead,
-} from "@/components/site/ui";
+import { industries, services } from "@/lib/site";
+import { CTABand, CheckList, LinkCard, Section, SectionHead } from "@/components/site/ui";
 import { PackagesSection, ServiceFinder } from "@/components/site/ServiceFinder";
+import { Img, useSite, useText } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -190,6 +185,8 @@ const heroServiceGroups = [
 ] as const;
 
 function Home() {
+  const tx = useText();
+  const { site, whatsappLink } = useSite();
   return (
     <>
       {/* HERO */}
@@ -197,14 +194,16 @@ function Home() {
         <div className="container-page">
           <div className="overflow-hidden rounded-lg border border-border bg-card shadow-lift lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(22rem,2fr)]">
             <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-14 lg:py-14">
-              <p className="eyebrow">Cleaning, fumigation and moving in Kenya</p>
+              <p className="eyebrow">{tx("Cleaning, fumigation and moving in Kenya")}</p>
               <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-[1.08] text-foreground sm:text-5xl">
-                Complete Cleaning.
+                {tx("Complete Cleaning.")}
                 <br />
-                <span className="text-primary">One Reliable Team.</span>
+                <span className="text-primary">{tx("One Reliable Team.")}</span>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                We clean, fumigate and move homes, offices and large facilities, and we make the cleaning products our teams use.
+                {tx(
+                  "We clean, fumigate and move homes, offices and large facilities, and we make the cleaning products our teams use.",
+                )}
               </p>
 
               <div className="mt-7 flex flex-wrap gap-3">
@@ -212,19 +211,19 @@ function Home() {
                   to="/booking"
                   className="inline-flex h-12 items-center rounded-md bg-primary-dark px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-dark/90"
                 >
-                  Book a Service
+                  {tx("Book a Service")}
                 </Link>
                 <Link
                   to="/quote"
                   className="inline-flex h-12 items-center rounded-md border border-border bg-background px-6 text-sm font-bold text-foreground transition-colors hover:bg-secondary"
                 >
-                  Get a Quote
+                  {tx("Get a Quote")}
                 </Link>
                 <a
                   href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Ask about our services on WhatsApp"
+                  aria-label={tx("Ask about our services on WhatsApp")}
                   className="inline-flex size-12 items-center justify-center rounded-md border border-border text-primary-dark transition-colors hover:bg-secondary"
                 >
                   <MessageCircle className="size-5" aria-hidden="true" />
@@ -233,17 +232,17 @@ function Home() {
 
               <div className="mt-9 border-t border-border pt-6">
                 <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                  Our service range
+                  {tx("Our service range")}
                 </p>
                 <div className="mt-5 grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-4">
                   {heroServiceGroups.map(({ icon: Icon, title, detail, to }) => (
                     <Link key={title} to={to} className="group min-w-0">
                       <Icon className="size-6 text-primary" strokeWidth={1.8} aria-hidden="true" />
                       <span className="mt-2 block text-sm font-bold text-foreground group-hover:text-primary">
-                        {title}
+                        {tx(title)}
                       </span>
                       <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                        {detail}
+                        {tx(detail)}
                       </span>
                     </Link>
                   ))}
@@ -252,18 +251,23 @@ function Home() {
             </div>
 
             <div className="relative min-h-72 overflow-hidden bg-primary-dark lg:min-h-[38rem]">
-              <img
+              <Img
                 src={heroImages.home.src}
                 alt={heroImages.home.alt}
                 width={1600}
                 height={1000}
                 className="absolute inset-0 size-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/80 via-primary-dark/10 to-transparent" aria-hidden="true" />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-primary-dark/80 via-primary-dark/10 to-transparent"
+                aria-hidden="true"
+              />
               <div className="absolute inset-x-6 bottom-6 border-l-2 border-brand-gold pl-4 sm:inset-x-8 sm:bottom-8">
-                <p className="font-display text-lg font-bold text-primary-foreground">{site.tagline}</p>
+                <p className="font-display text-lg font-bold text-primary-foreground">
+                  {site.tagline}
+                </p>
                 <p className="mt-1 text-sm text-primary-foreground/80">
-                  Homes • Offices • Institutions • Industrial facilities
+                  {tx("Homes • Offices • Institutions • Industrial facilities")}
                 </p>
               </div>
             </div>
@@ -274,10 +278,15 @@ function Home() {
       {/* TRUST STRIP */}
       <div className="border-y border-border bg-secondary">
         <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-5 text-sm font-semibold text-foreground sm:px-6 lg:grid-cols-4">
-          {["Trained, uniformed teams", "Our own manufactured products", "Price confirmed before work", "Quick WhatsApp response"].map((t) => (
+          {[
+            "Trained, uniformed teams",
+            "Our own manufactured products",
+            "Price confirmed before work",
+            "Quick WhatsApp response",
+          ].map((t) => (
             <li key={t} className="flex items-center gap-2">
               <ShieldCheck className="size-4 shrink-0 text-primary" aria-hidden="true" />
-              {t}
+              {tx(t)}
             </li>
           ))}
         </ul>
@@ -318,7 +327,7 @@ function Home() {
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
               <div className="rounded-lg border border-border bg-card p-5">
                 <h3 className="font-display text-sm font-bold uppercase tracking-wide text-primary">
-                  Someone moving home
+                  {tx("Someone moving home")}
                 </h3>
                 <CheckList
                   className="mt-3"
@@ -327,7 +336,7 @@ function Home() {
               </div>
               <div className="rounded-lg border border-border bg-card p-5">
                 <h3 className="font-display text-sm font-bold uppercase tracking-wide text-primary">
-                  A factory
+                  {tx("A factory")}
                 </h3>
                 <CheckList
                   className="mt-3"
@@ -344,10 +353,10 @@ function Home() {
               to="/about"
               className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
             >
-              About Us <ArrowRight className="size-4" aria-hidden="true" />
+              {tx("About Us")} <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
-          <img
+          <Img
             src={heroImages.about.src}
             alt={heroImages.about.alt}
             width={1600}
@@ -371,14 +380,14 @@ function Home() {
               key={pack.title}
               className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-card transition-shadow hover:shadow-lift"
             >
-              <h3 className="font-display text-lg font-bold text-foreground">{pack.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{pack.suitable}</p>
+              <h3 className="font-display text-lg font-bold text-foreground">{tx(pack.title)}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{tx(pack.suitable)}</p>
               <CheckList className="mt-4 flex-1" items={pack.includes} />
               <Link
                 to="/quote"
                 className="mt-5 inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
               >
-                {pack.cta}
+                {tx(pack.cta)}
               </Link>
             </div>
           ))}
@@ -392,8 +401,8 @@ function Home() {
           {whyUs.map(({ icon: Icon, title, text }) => (
             <div key={title} className="rounded-lg border border-border bg-card p-6">
               <Icon className="size-6 text-brand-gold" aria-hidden="true" />
-              <h3 className="mt-4 font-display text-base font-bold text-foreground">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              <h3 className="mt-4 font-display text-base font-bold text-foreground">{tx(title)}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{tx(text)}</p>
             </div>
           ))}
         </div>
@@ -406,12 +415,14 @@ function Home() {
           {steps.map((step) => (
             <li key={step.no} className="rounded-lg border-l-4 border-primary bg-secondary p-5">
               <span className="font-display text-xs font-extrabold tracking-widest text-brand-red">
-                STEP {step.no}
+                {tx("STEP")} {tx(step.no)}
               </span>
               <h3 className="mt-1.5 font-display text-base font-bold text-foreground">
-                {step.title}
+                {tx(step.title)}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                {tx(step.text)}
+              </p>
             </li>
           ))}
         </ol>
@@ -432,20 +443,20 @@ function Home() {
                 to="/quote"
                 className="inline-flex h-12 items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
               >
-                Request Site Visit
+                {tx("Request Site Visit")}
               </Link>
               <Link
                 to="/quote"
                 className="inline-flex h-12 items-center rounded-md bg-white px-6 text-sm font-bold text-primary-dark transition-colors hover:bg-white/90"
               >
-                Request Contract Quote
+                {tx("Request Contract Quote")}
               </Link>
             </div>
           </div>
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
               <h3 className="font-display text-sm font-bold uppercase tracking-wide text-brand-gold">
-                Support can include
+                {tx("Support can include")}
               </h3>
               <CheckList
                 className="mt-3 text-white/85"
@@ -462,7 +473,7 @@ function Home() {
             </div>
             <div>
               <h3 className="font-display text-sm font-bold uppercase tracking-wide text-brand-gold">
-                Suitable for
+                {tx("Suitable for")}
               </h3>
               <ul className="mt-3 space-y-1.5 text-sm text-white/85">
                 {[
@@ -477,7 +488,7 @@ function Home() {
                   "Institutions",
                   "Property managers",
                 ].map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>{tx(item)}</li>
                 ))}
               </ul>
             </div>
@@ -495,7 +506,7 @@ function Home() {
               className="overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lift"
             >
               {industryImages[industry.title] ? (
-                <img
+                <Img
                   src={industryImages[industry.title]!.src}
                   alt={industryImages[industry.title]!.alt}
                   width={900}
@@ -505,9 +516,11 @@ function Home() {
                 />
               ) : null}
               <div className="p-6">
-                <h3 className="font-display text-lg font-bold text-foreground">{industry.title}</h3>
+                <h3 className="font-display text-lg font-bold text-foreground">
+                  {tx(industry.title)}
+                </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {industry.text}
+                  {tx(industry.text)}
                 </p>
               </div>
             </div>
@@ -517,7 +530,7 @@ function Home() {
           to="/industries"
           className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
         >
-          View Industries <ArrowRight className="size-4" aria-hidden="true" />
+          {tx("View Industries")} <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </Section>
 
@@ -525,12 +538,14 @@ function Home() {
       <Section tone="muted">
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="rounded-lg border border-border bg-card p-7">
-            <p className="eyebrow">Property Management</p>
+            <p className="eyebrow">{tx("Property Management")}</p>
             <h2 className="mt-2 text-2xl font-extrabold text-foreground">
-              Support for Managed Properties
+              {tx("Support for Managed Properties")}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Keep every unit and common area clean, pest-free and ready for the next tenant. We can help with:
+              {tx(
+                "Keep every unit and common area clean, pest-free and ready for the next tenant. We can help with:",
+              )}
             </p>
             <CheckList
               className="mt-4"
@@ -549,14 +564,18 @@ function Home() {
               to="/industries"
               className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
             >
-              Property Services <ArrowRight className="size-4" aria-hidden="true" />
+              {tx("Property Services")} <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
           <div className="rounded-lg border border-border bg-card p-7">
-            <p className="eyebrow">Construction</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-foreground">Ready for Handover</h2>
+            <p className="eyebrow">{tx("Construction")}</p>
+            <h2 className="mt-2 text-2xl font-extrabold text-foreground">
+              {tx("Ready for Handover")}
+            </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Building work leaves fine dust, paint marks, cement residue and debris behind. We clear it for contractors, developers, designers and owners, so the space is ready for inspection or moving in.
+              {tx(
+                "Building work leaves fine dust, paint marks, cement residue and debris behind. We clear it for contractors, developers, designers and owners, so the space is ready for inspection or moving in.",
+              )}
             </p>
             <CheckList
               className="mt-4"
@@ -573,7 +592,7 @@ function Home() {
               to="/cleaning/post-construction"
               className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
             >
-              Request Site Visit <ArrowRight className="size-4" aria-hidden="true" />
+              {tx("Request Site Visit")} <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -594,7 +613,7 @@ function Home() {
                   key={category}
                   className="rounded-md border border-border bg-secondary px-3 py-1.5 text-xs font-semibold text-secondary-foreground"
                 >
-                  {category}
+                  {tx(category)}
                 </span>
               ))}
             </div>
@@ -603,25 +622,27 @@ function Home() {
                 to="/products"
                 className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
               >
-                View Products
+                {tx("View Products")}
               </Link>
               <Link
                 to="/quote"
                 className="inline-flex h-11 items-center rounded-md border border-border px-5 text-sm font-bold text-foreground hover:bg-secondary"
               >
-                Request Bulk Quote
+                {tx("Request Bulk Quote")}
               </Link>
             </div>
           </div>
           <div className="rounded-lg border border-border bg-secondary p-7">
-            <p className="eyebrow">Movers</p>
+            <p className="eyebrow">{tx("Movers")}</p>
             <h2 className="mt-2 text-2xl font-extrabold text-foreground">
-              Moving Without the Cleaning Stress
+              {tx("Moving Without the Cleaning Stress")}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              We move your belongings, clean the place you are leaving and prepare the one you are moving into.
+              {tx(
+                "We move your belongings, clean the place you are leaving and prepare the one you are moving into.",
+              )}
             </p>
-            <img
+            <Img
               src={heroImages.movers.src}
               alt={heroImages.movers.alt}
               width={1600}
@@ -643,7 +664,7 @@ function Home() {
               to="/movers"
               className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
             >
-              Moving Services <ArrowRight className="size-4" aria-hidden="true" />
+              {tx("Moving Services")} <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -652,7 +673,7 @@ function Home() {
       {/* FUMIGATION STRIP */}
       <Section tone="muted">
         <div className="grid items-center gap-10 lg:grid-cols-2">
-          <img
+          <Img
             src={heroImages.fumigation.src}
             alt={heroImages.fumigation.alt}
             width={1600}
@@ -670,7 +691,7 @@ function Home() {
               to="/fumigation"
               className="mt-6 inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
             >
-              View Service
+              {tx("View Service")}
             </Link>
           </div>
         </div>
@@ -687,7 +708,7 @@ function Home() {
           to="/our-work"
           className="mt-6 inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
         >
-          View Our Work
+          {tx("View Our Work")}
         </Link>
       </Section>
 

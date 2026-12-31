@@ -4,10 +4,13 @@ import { useEffect, useState } from "react";
 
 import brandMark from "@/assets/moh-shine-mark.png";
 import { useCart } from "@/lib/cart";
-import { mainNav, site, whatsappLink, type NavItem } from "@/lib/site";
+import { mainNav, type NavItem } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { Img, useSite, useText } from "@/lib/content";
 
 function TopBar() {
+  const tx = useText();
+  const { site, whatsappLink } = useSite();
   return (
     <div className="hidden bg-primary-dark text-xs text-white/85 md:block">
       <div className="container-page flex h-9 items-center justify-between gap-4">
@@ -30,7 +33,7 @@ function TopBar() {
             className="flex items-center gap-1.5 hover:text-white"
           >
             <MessageCircle className="size-3.5 text-brand-gold" aria-hidden="true" />
-            WhatsApp
+            {tx("WhatsApp")}
           </a>
         </div>
       </div>
@@ -39,9 +42,15 @@ function TopBar() {
 }
 
 function Wordmark() {
+  const tx = useText();
+  const { site } = useSite();
   return (
-    <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label={`${site.shortName} home`}>
-      <img
+    <Link
+      to="/"
+      className="flex min-w-0 items-center gap-2.5"
+      aria-label={`${site.shortName} home`}
+    >
+      <Img
         src={brandMark}
         alt=""
         width={52}
@@ -50,10 +59,10 @@ function Wordmark() {
       />
       <span className="hidden leading-tight sm:block">
         <span className="block whitespace-nowrap font-display text-base font-extrabold text-primary-dark lg:text-lg">
-          MOH SHINE
+          {tx("MOH SHINE")}
         </span>
         <span className="block whitespace-nowrap text-[10px] font-semibold uppercase text-muted-foreground">
-          Cleaners Movers &amp; Fumigation
+          {tx("Cleaners Movers & Fumigation")}
         </span>
       </span>
     </Link>
@@ -61,6 +70,7 @@ function Wordmark() {
 }
 
 function DesktopDropdown({ item }: { item: NavItem }) {
+  const tx = useText();
   if (!item.children) return null;
 
   return (
@@ -79,8 +89,11 @@ function DesktopDropdown({ item }: { item: NavItem }) {
               {...(child.hash ? { hash: child.hash } : {})}
               className="flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent hover:text-primary-dark"
             >
-              {child.label}
-              <ChevronDown className="size-3.5 -rotate-90 text-muted-foreground" aria-hidden="true" />
+              {tx(child.label)}
+              <ChevronDown
+                className="size-3.5 -rotate-90 text-muted-foreground"
+                aria-hidden="true"
+              />
             </Link>
             <div className="invisible absolute left-full top-0 ml-1 w-60 translate-x-1 rounded-md border border-border bg-popover p-2 opacity-0 shadow-lift transition-all group-hover/sub:visible group-hover/sub:translate-x-0 group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:translate-x-0 group-focus-within/sub:opacity-100">
               {child.children.map((grandchild) => (
@@ -91,7 +104,7 @@ function DesktopDropdown({ item }: { item: NavItem }) {
                   {...(grandchild.hash ? { hash: grandchild.hash } : {})}
                   className="block rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-primary-dark"
                 >
-                  {grandchild.label}
+                  {tx(grandchild.label)}
                 </Link>
               ))}
             </div>
@@ -104,7 +117,7 @@ function DesktopDropdown({ item }: { item: NavItem }) {
             {...(child.hash ? { hash: child.hash } : {})}
             className="block rounded-md px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-primary-dark [&.active]:text-primary"
           >
-            {child.label}
+            {tx(child.label)}
           </Link>
         ),
       )}
@@ -113,6 +126,8 @@ function DesktopDropdown({ item }: { item: NavItem }) {
 }
 
 export function Header() {
+  const tx = useText();
+  const { site, whatsappLink } = useSite();
   const { count } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -145,7 +160,7 @@ export function Header() {
         <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-18">
           <Wordmark />
 
-          <nav aria-label="Main" className="hidden items-center lg:flex">
+          <nav aria-label={tx("Main")} className="hidden items-center lg:flex">
             {mainNav.map((item) =>
               item.children ? (
                 <div key={item.to} className="group relative">
@@ -153,7 +168,7 @@ export function Header() {
                     to={item.to}
                     className="flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-semibold text-foreground transition-colors hover:text-primary [&.active]:text-primary xl:px-3"
                   >
-                    {item.label}
+                    {tx(item.label)}
                     <ChevronDown className="size-3.5 text-muted-foreground" aria-hidden="true" />
                   </Link>
                   <DesktopDropdown item={item} />
@@ -165,7 +180,7 @@ export function Header() {
                   activeOptions={{ exact: item.to === "/" }}
                   className="rounded-md px-2.5 py-2 text-sm font-semibold text-foreground transition-colors hover:text-primary [&.active]:text-primary xl:px-3"
                 >
-                  {item.label}
+                  {tx(item.label)}
                 </Link>
               ),
             )}
@@ -195,18 +210,18 @@ export function Header() {
               to="/booking"
               className="hidden h-10 items-center justify-center rounded-md border border-primary px-3 text-sm font-bold uppercase tracking-wide text-primary transition-colors hover:bg-accent xl:inline-flex"
             >
-              Book Now
+              {tx("Book Now")}
             </Link>
             <Link
               to="/quote"
               className="hidden h-10 items-center justify-center rounded-md bg-brand-red px-3 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90 xl:inline-flex"
             >
-              Get Quote
+              {tx("Get Quote")}
             </Link>
             <button
               type="button"
               onClick={() => setOpen(true)}
-              aria-label="Open menu"
+              aria-label={tx("Open menu")}
               className="flex size-10 items-center justify-center rounded-md border border-border text-foreground lg:hidden"
             >
               <Menu className="size-5" aria-hidden="true" />
@@ -222,16 +237,13 @@ export function Header() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close menu"
+              aria-label={tx("Close menu")}
               className="flex size-10 items-center justify-center rounded-md border border-border"
             >
               <X className="size-5" aria-hidden="true" />
             </button>
           </div>
-          <nav
-            aria-label="Mobile"
-            className="h-[calc(100vh-8rem)] overflow-y-auto px-4 py-3"
-          >
+          <nav aria-label={tx("Mobile")} className="h-[calc(100vh-8rem)] overflow-y-auto px-4 py-3">
             {mainNav.map((item) => (
               <div key={item.to} className="border-b border-border/70">
                 <div className="flex items-center justify-between">
@@ -240,7 +252,7 @@ export function Header() {
                     onClick={() => setOpen(false)}
                     className="block flex-1 py-3.5 font-display text-base font-bold text-foreground"
                   >
-                    {item.label}
+                    {tx(item.label)}
                   </Link>
                   {item.children ? (
                     <button
@@ -267,7 +279,10 @@ export function Header() {
                   <div className="pb-3 pl-3">
                     {item.children.map((child) =>
                       child.children ? (
-                        <div key={`${child.to}-${child.label}`} className="border-l border-border pl-3">
+                        <div
+                          key={`${child.to}-${child.label}`}
+                          className="border-l border-border pl-3"
+                        >
                           <div className="flex items-center justify-between">
                             <Link
                               to={child.to}
@@ -276,17 +291,22 @@ export function Header() {
                               onClick={() => setOpen(false)}
                               className="block flex-1 py-2.5 text-sm font-semibold text-foreground"
                             >
-                              {child.label}
+                              {tx(child.label)}
                             </Link>
                             <button
                               type="button"
                               aria-label={`Toggle ${child.label} links`}
                               aria-expanded={openSubgroup === child.label}
-                              onClick={() => setOpenSubgroup(openSubgroup === child.label ? null : child.label)}
+                              onClick={() =>
+                                setOpenSubgroup(openSubgroup === child.label ? null : child.label)
+                              }
                               className="flex size-9 items-center justify-center rounded-md text-muted-foreground"
                             >
                               <ChevronDown
-                                className={cn("size-4 transition-transform", openSubgroup === child.label && "rotate-180")}
+                                className={cn(
+                                  "size-4 transition-transform",
+                                  openSubgroup === child.label && "rotate-180",
+                                )}
                                 aria-hidden="true"
                               />
                             </button>
@@ -302,7 +322,7 @@ export function Header() {
                                   onClick={() => setOpen(false)}
                                   className="block py-2 text-sm font-medium text-muted-foreground"
                                 >
-                                  {grandchild.label}
+                                  {tx(grandchild.label)}
                                 </Link>
                               ))}
                             </div>
@@ -317,7 +337,7 @@ export function Header() {
                           onClick={() => setOpen(false)}
                           className="block py-2 text-sm font-medium text-muted-foreground"
                         >
-                          {child.label}
+                          {tx(child.label)}
                         </Link>
                       ),
                     )}
@@ -331,30 +351,30 @@ export function Header() {
               href={site.phoneHref}
               className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md border border-border text-sm font-semibold"
             >
-              <Phone className="size-4" aria-hidden="true" /> Call
+              <Phone className="size-4" aria-hidden="true" /> {tx("Call")}
             </a>
             <a
               href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chat with MOH SHINE on WhatsApp"
+              aria-label={tx("Chat with MOH SHINE on WhatsApp")}
               className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-primary text-sm font-semibold text-primary-foreground"
             >
-              <MessageCircle className="size-4" aria-hidden="true" /> Chat
+              <MessageCircle className="size-4" aria-hidden="true" /> {tx("Chat")}
             </a>
             <Link
               to="/booking"
               onClick={() => setOpen(false)}
               className="inline-flex h-11 items-center justify-center rounded-md border border-primary text-sm font-bold text-primary"
             >
-              Book
+              {tx("Book")}
             </Link>
             <Link
               to="/quote"
               onClick={() => setOpen(false)}
               className="inline-flex h-11 items-center justify-center rounded-md bg-brand-red text-sm font-bold text-brand-red-foreground"
             >
-              Quote
+              {tx("Quote")}
             </Link>
           </div>
         </div>

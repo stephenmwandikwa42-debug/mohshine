@@ -9,6 +9,7 @@ import {
   SectionHead,
 } from "@/components/site/ui";
 import { heroImages, placeImages } from "@/lib/images";
+import { Img, useText } from "@/lib/content";
 
 export const Route = createFileRoute("/staffing")({
   head: () => ({
@@ -76,6 +77,7 @@ const howItWorks = [
 ];
 
 function Page() {
+  const tx = useText();
   return (
     <>
       <PageHero
@@ -101,7 +103,7 @@ function Page() {
                 className="overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lift"
               >
                 {image ? (
-                  <img
+                  <Img
                     src={image.src}
                     alt={image.alt}
                     width={900}
@@ -111,9 +113,9 @@ function Page() {
                   />
                 ) : null}
                 <div className="p-6">
-                  <h3 className="font-display text-lg font-bold text-foreground">{place}</h3>
+                  <h3 className="font-display text-lg font-bold text-foreground">{tx(place)}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    Cleaning personnel supplied for {place.toLowerCase()}.
+                    {tx("Cleaning personnel supplied for")} {place.toLowerCase()}.
                   </p>
                 </div>
               </div>
@@ -131,7 +133,7 @@ function Page() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {staffingOptions.map((option) => (
             <InfoCard key={option.title} title={option.title}>
-              {option.text}
+              {tx(option.text)}
             </InfoCard>
           ))}
         </div>
@@ -148,7 +150,7 @@ function Page() {
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                 {index + 1}
               </span>
-              <span>{step}</span>
+              <span>{tx(step)}</span>
             </li>
           ))}
         </ol>

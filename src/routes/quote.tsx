@@ -8,7 +8,7 @@ import { toast } from "sonner";
 
 import { PageHero, Section, SectionHead, InfoCard } from "@/components/site/ui";
 import { createServiceRequest } from "@/lib/service-requests.functions";
-import { site, whatsappLink } from "@/lib/site";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,6 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { heroImages } from "@/lib/images";
+import { useSite, useText } from "@/lib/content";
 
 export const Route = createFileRoute("/quote")({
   head: () => ({
@@ -70,6 +71,8 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>;
 
 function Page() {
+  const tx = useText();
+  const { site, whatsappLink } = useSite();
   const [reference, setReference] = useState<string | null>(null);
   const {
     register,
@@ -143,12 +146,19 @@ function Page() {
             {reference ? (
               <div className="rounded-lg border border-border bg-card p-8 shadow-card">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 size-7 shrink-0 text-primary" aria-hidden="true" />
+                  <CheckCircle2
+                    className="mt-0.5 size-7 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
                   <div>
-                    <h2 className="font-display text-xl font-bold text-foreground">Thank You</h2>
+                    <h2 className="font-display text-xl font-bold text-foreground">
+                      {tx("Thank You")}
+                    </h2>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      Your request has been received. Your reference is {reference}. Our team will review the information and
-                      contact you about the next step.
+                      {tx("Your request has been received. Your reference is")} {reference}
+                      {tx(
+                        ". Our team will review the information and contact you about the next step.",
+                      )}
                     </p>
                     <div className="mt-5 flex flex-wrap gap-3">
                       <a
@@ -157,10 +167,11 @@ function Page() {
                         rel="noopener noreferrer"
                         className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
                       >
-                        <MessageCircle className="size-4" aria-hidden="true" /> Continue on WhatsApp
+                        <MessageCircle className="size-4" aria-hidden="true" />{" "}
+                        {tx("Continue on WhatsApp")}
                       </a>
                       <Button variant="outline" onClick={() => setReference(null)}>
-                        Submit another request
+                        {tx("Submit another request")}
                       </Button>
                     </div>
                   </div>
@@ -169,18 +180,27 @@ function Page() {
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-8">
                 <div className="rounded-lg border border-border bg-card p-6 shadow-card sm:p-8">
-                  <h2 className="font-display text-lg font-bold text-foreground">What Do You Need?</h2>
+                  <h2 className="font-display text-lg font-bold text-foreground">
+                    {tx("What Do You Need?")}
+                  </h2>
                   <div className="mt-5 grid gap-5 sm:grid-cols-2">
                     <div>
-                      <Label htmlFor="service">Service *</Label>
-                      <Select value={service} onValueChange={(v) => setValue("service", v, { shouldValidate: true })}>
-                        <SelectTrigger id="service" className="mt-1.5" aria-invalid={!!errors.service}>
+                      <Label htmlFor="service">{tx("Service *")}</Label>
+                      <Select
+                        value={service}
+                        onValueChange={(v) => setValue("service", v, { shouldValidate: true })}
+                      >
+                        <SelectTrigger
+                          id="service"
+                          className="mt-1.5"
+                          aria-invalid={!!errors.service}
+                        >
                           <SelectValue placeholder="Select a service" />
                         </SelectTrigger>
                         <SelectContent>
                           {serviceOptions.map((opt) => (
                             <SelectItem key={opt.value} value={opt.value}>
-                              {opt.label}
+                              {tx(opt.label)}
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -191,7 +211,7 @@ function Page() {
                     </div>
 
                     <div>
-                      <Label htmlFor="propertyType">Property / Facility Type *</Label>
+                      <Label htmlFor="propertyType">{tx("Property / Facility Type *")}</Label>
                       <Input
                         id="propertyType"
                         className="mt-1.5"
@@ -201,12 +221,14 @@ function Page() {
                         {...register("propertyType")}
                       />
                       {errors.propertyType ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.propertyType.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {errors.propertyType.message}
+                        </p>
                       ) : null}
                     </div>
 
                     <div>
-                      <Label htmlFor="location">Location *</Label>
+                      <Label htmlFor="location">{tx("Location *")}</Label>
                       <Input
                         id="location"
                         className="mt-1.5"
@@ -221,7 +243,7 @@ function Page() {
                     </div>
 
                     <div>
-                      <Label htmlFor="preferredDate">Preferred Date</Label>
+                      <Label htmlFor="preferredDate">{tx("Preferred Date")}</Label>
                       <Input
                         id="preferredDate"
                         type="date"
@@ -238,13 +260,14 @@ function Page() {
                       onCheckedChange={(c) => setValue("siteVisit", c === true)}
                     />
                     <Label htmlFor="siteVisit" className="text-sm font-normal leading-relaxed">
-                      Request a site visit (recommended for industrial, commercial contracts,
-                      post-construction, large properties and staffing contracts)
+                      {tx(
+                        "Request a site visit (recommended for industrial, commercial contracts, post-construction, large properties and staffing contracts)",
+                      )}
                     </Label>
                   </div>
 
                   <div className="mt-5">
-                    <Label htmlFor="details">Additional Information *</Label>
+                    <Label htmlFor="details">{tx("Additional Information *")}</Label>
                     <Textarea
                       id="details"
                       className="mt-1.5"
@@ -260,10 +283,12 @@ function Page() {
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-6 shadow-card sm:p-8">
-                  <h2 className="font-display text-lg font-bold text-foreground">Your Details</h2>
+                  <h2 className="font-display text-lg font-bold text-foreground">
+                    {tx("Your Details")}
+                  </h2>
                   <div className="mt-5 grid gap-5 sm:grid-cols-2">
                     <div>
-                      <Label htmlFor="name">Name *</Label>
+                      <Label htmlFor="name">{tx("Name *")}</Label>
                       <Input
                         id="name"
                         className="mt-1.5"
@@ -277,7 +302,7 @@ function Page() {
                     </div>
 
                     <div>
-                      <Label htmlFor="phone">Phone *</Label>
+                      <Label htmlFor="phone">{tx("Phone *")}</Label>
                       <Input
                         id="phone"
                         type="tel"
@@ -293,7 +318,7 @@ function Page() {
                     </div>
 
                     <div>
-                      <Label htmlFor="email">Email</Label>
+                      <Label htmlFor="email">{tx("Email")}</Label>
                       <Input
                         id="email"
                         type="email"
@@ -309,33 +334,46 @@ function Page() {
                     </div>
 
                     <div>
-                      <Label htmlFor="contactMethod">Preferred Contact Method *</Label>
+                      <Label htmlFor="contactMethod">{tx("Preferred Contact Method *")}</Label>
                       <Select
                         value={contactMethod}
-                        onValueChange={(v) => setValue("contactMethod", v, { shouldValidate: true })}
+                        onValueChange={(v) =>
+                          setValue("contactMethod", v, { shouldValidate: true })
+                        }
                       >
-                        <SelectTrigger id="contactMethod" className="mt-1.5" aria-invalid={!!errors.contactMethod}>
+                        <SelectTrigger
+                          id="contactMethod"
+                          className="mt-1.5"
+                          aria-invalid={!!errors.contactMethod}
+                        >
                           <SelectValue placeholder="Select an option" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="phone">Phone</SelectItem>
-                          <SelectItem value="whatsapp">WhatsApp</SelectItem>
-                          <SelectItem value="email">Email</SelectItem>
+                          <SelectItem value="phone">{tx("Phone")}</SelectItem>
+                          <SelectItem value="whatsapp">{tx("WhatsApp")}</SelectItem>
+                          <SelectItem value="email">{tx("Email")}</SelectItem>
                         </SelectContent>
                       </Select>
                       {errors.contactMethod ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.contactMethod.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {errors.contactMethod.message}
+                        </p>
                       ) : null}
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <Button type="submit" size="lg" disabled={isSubmitting} className="h-12 px-8 text-sm font-bold uppercase tracking-wide">
-                    {isSubmitting ? "Submitting..." : "Submit Request"}
+                  <Button
+                    type="submit"
+                    size="lg"
+                    disabled={isSubmitting}
+                    className="h-12 px-8 text-sm font-bold uppercase tracking-wide"
+                  >
+                    {isSubmitting ? tx("Submitting...") : tx("Submit Request")}
                   </Button>
                   <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                    For an immediate response, please call or WhatsApp us directly.
+                    {tx("For an immediate response, please call or WhatsApp us directly.")}
                   </p>
                 </div>
               </form>
@@ -347,24 +385,25 @@ function Page() {
               <ol className="space-y-3">
                 <li className="flex gap-2.5">
                   <span className="font-bold text-primary">1.</span>
-                  <span>Our team reviews the details you've submitted.</span>
+                  <span>{tx("Our team reviews the details you've submitted.")}</span>
                 </li>
                 <li className="flex gap-2.5">
                   <span className="font-bold text-primary">2.</span>
                   <span>
-                    We contact you by your preferred method to confirm scope and, if needed,
-                    arrange a site visit.
+                    {tx(
+                      "We contact you by your preferred method to confirm scope and, if needed, arrange a site visit.",
+                    )}
                   </span>
                 </li>
                 <li className="flex gap-2.5">
                   <span className="font-bold text-primary">3.</span>
-                  <span>We provide a quotation based on the actual work required.</span>
+                  <span>{tx("We provide a quotation based on the actual work required.")}</span>
                 </li>
               </ol>
             </InfoCard>
 
             <InfoCard title="Prefer to Talk Now?">
-              <p>For an immediate response, call or WhatsApp us directly.</p>
+              <p>{tx("For an immediate response, call or WhatsApp us directly.")}</p>
               <div className="mt-4 flex flex-col gap-3">
                 <a
                   href={site.phoneHref}
@@ -378,7 +417,7 @@ function Page() {
                   rel="noopener noreferrer"
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border px-5 text-sm font-semibold hover:bg-secondary"
                 >
-                  <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp Us
+                  <MessageCircle className="size-4" aria-hidden="true" /> {tx("WhatsApp Us")}
                 </a>
               </div>
             </InfoCard>
@@ -387,9 +426,9 @@ function Page() {
               <div className="flex gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                 <p>
-                  Industrial cleaning, commercial contracts, post-construction cleaning, large
-                  properties and staffing contracts are best assessed on site. Tick "Request a
-                  site visit" above and we'll arrange a convenient time.
+                  {tx(
+                    'Industrial cleaning, commercial contracts, post-construction cleaning, large properties and staffing contracts are best assessed on site. Tick "Request a site visit" above and we\'ll arrange a convenient time.',
+                  )}
                 </p>
               </div>
             </InfoCard>

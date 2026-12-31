@@ -9,6 +9,7 @@ import {
   Section,
   SectionHead,
 } from "@/components/site/ui";
+import { useText } from "@/lib/content";
 
 export const Route = createFileRoute("/cleaning/industrial")({
   head: () => ({
@@ -19,7 +20,10 @@ export const Route = createFileRoute("/cleaning/industrial")({
         content:
           "Heavy-duty industrial cleaning for factories, warehouses, workshops and production facilities from MOH SHINE.",
       },
-      { property: "og:title", content: "Industrial Cleaning | Moh-Shine Cleaners Movers & Fumigation" },
+      {
+        property: "og:title",
+        content: "Industrial Cleaning | Moh-Shine Cleaners Movers & Fumigation",
+      },
       {
         property: "og:description",
         content:
@@ -70,6 +74,7 @@ const assessmentPoints = [
 ];
 
 function Page() {
+  const tx = useText();
   return (
     <>
       <PageHero
@@ -89,7 +94,7 @@ function Page() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {whatWeHandle.map((item) => (
             <InfoCard key={item.title} title={item.title}>
-              {item.text}
+              {tx(item.text)}
             </InfoCard>
           ))}
         </div>
@@ -103,13 +108,14 @@ function Page() {
         />
         <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-start">
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Before larger assignments, MOH SHINE should assess the site to confirm the right team,
-            equipment and schedule for the work.
+            {tx(
+              "Before larger assignments, MOH SHINE should assess the site to confirm the right team, equipment and schedule for the work.",
+            )}
           </p>
           <ul className="grid gap-2.5 sm:grid-cols-2">
             {assessmentPoints.map((point) => (
               <li key={point} className="text-sm leading-relaxed text-foreground">
-                • {point}
+                • {tx(point)}
               </li>
             ))}
           </ul>

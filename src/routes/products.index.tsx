@@ -12,7 +12,8 @@ import {
 } from "@/components/site/ui";
 import { heroImages } from "@/lib/images";
 import { listProducts } from "@/lib/shop.functions";
-import { whatsappLink } from "@/lib/site";
+
+import { useSite, useText } from "@/lib/content";
 
 export const Route = createFileRoute("/products/")({
   loader: () => listProducts(),
@@ -60,6 +61,8 @@ const orderSteps = [
 ];
 
 function Page() {
+  const tx = useText();
+  const { whatsappLink } = useSite();
   const products = Route.useLoaderData();
 
   return (
@@ -87,12 +90,14 @@ function Page() {
           {orderSteps.map((step, index) => (
             <li key={step.title} className="rounded-lg border-l-4 border-primary bg-card p-5">
               <span className="font-display text-xs font-extrabold tracking-widest text-brand-red">
-                STEP {String(index + 1).padStart(2, "0")}
+                {tx("STEP")} {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-1.5 font-display text-base font-bold text-foreground">
-                {step.title}
+                {tx(step.title)}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                {tx(step.text)}
+              </p>
             </li>
           ))}
         </ol>
@@ -106,23 +111,26 @@ function Page() {
         />
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
           <div className="flex flex-col rounded-lg border border-border bg-card p-7 shadow-card">
-            <h3 className="font-display text-xl font-bold text-foreground">Bulk Supply</h3>
+            <h3 className="font-display text-xl font-bold text-foreground">{tx("Bulk Supply")}</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Regular or larger-volume supply for organisations that clean every day.
+              {tx("Regular or larger-volume supply for organisations that clean every day.")}
             </p>
             <CheckList className="mt-5 flex-1" columns={2} items={bulkTargets} />
             <Link
               to="/quote"
               className="mt-7 inline-flex h-12 w-fit items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
             >
-              Request Bulk Quote
+              {tx("Request Bulk Quote")}
             </Link>
           </div>
           <div className="flex flex-col rounded-lg border border-border bg-secondary p-7">
-            <h3 className="font-display text-xl font-bold text-foreground">Reseller Supply</h3>
+            <h3 className="font-display text-xl font-bold text-foreground">
+              {tx("Reseller Supply")}
+            </h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              For shops and businesses that want to stock MOH SHINE cleaning products. To get a
-              useful answer quickly, share:
+              {tx(
+                "For shops and businesses that want to stock MOH SHINE cleaning products. To get a useful answer quickly, share:",
+              )}
             </p>
             <CheckList
               className="mt-5 flex-1"
@@ -140,7 +148,7 @@ function Page() {
               rel="noopener noreferrer"
               className="mt-7 inline-flex h-12 w-fit items-center gap-2 rounded-md bg-primary px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              <MessageCircle className="size-4" aria-hidden="true" /> Ask About Reselling
+              <MessageCircle className="size-4" aria-hidden="true" /> {tx("Ask About Reselling")}
             </a>
           </div>
         </div>

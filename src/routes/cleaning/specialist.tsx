@@ -9,6 +9,7 @@ import {
   SectionHead,
 } from "@/components/site/ui";
 import { heroImages } from "@/lib/images";
+import { useText } from "@/lib/content";
 
 export const Route = createFileRoute("/cleaning/specialist")({
   head: () => ({
@@ -19,7 +20,10 @@ export const Route = createFileRoute("/cleaning/specialist")({
         content:
           "Specialist cleaning services from MOH SHINE, arranged around the specific surfaces and items that need attention.",
       },
-      { property: "og:title", content: "Specialist Cleaning | Moh-Shine Cleaners Movers & Fumigation" },
+      {
+        property: "og:title",
+        content: "Specialist Cleaning | Moh-Shine Cleaners Movers & Fumigation",
+      },
       {
         property: "og:description",
         content:
@@ -102,6 +106,7 @@ const specialistCategories = [
 ];
 
 function Page() {
+  const tx = useText();
   return (
     <>
       <PageHero
@@ -121,7 +126,7 @@ function Page() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {specialistCategories.map((item) => (
             <div key={item.title} id={item.id} className="scroll-mt-32">
-              <InfoCard title={item.title}>{item.text}</InfoCard>
+              <InfoCard title={item.title}>{tx(item.text)}</InfoCard>
             </div>
           ))}
         </div>

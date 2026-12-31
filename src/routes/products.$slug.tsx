@@ -7,6 +7,7 @@ import { CTABand, RelatedServices, Section, SectionHead } from "@/components/sit
 import { formatKes, useCart } from "@/lib/cart";
 import { productPicture } from "@/lib/images";
 import { getProduct, listProducts } from "@/lib/shop.functions";
+import { Img, useText } from "@/lib/content";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: async ({ params }) => {
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/products/$slug")({
 });
 
 function ProductNotFound() {
+  const tx = useText();
   return (
     <Section>
       <SectionHead
@@ -46,13 +48,14 @@ function ProductNotFound() {
         intro="The product you are looking for may have been renamed or withdrawn."
       />
       <Link to="/products" className="mt-6 inline-flex text-sm font-bold text-primary">
-        Back to all products
+        {tx("Back to all products")}
       </Link>
     </Section>
   );
 }
 
 function Page() {
+  const tx = useText();
   const { product, related } = Route.useLoaderData();
   const cart = useCart();
   const [quantity, setQuantity] = useState(1);
@@ -74,15 +77,15 @@ function Page() {
   return (
     <>
       <Section>
-        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+        <nav aria-label={tx("Breadcrumb")} className="text-sm text-muted-foreground">
           <Link to="/products" className="font-semibold text-primary">
-            Products
+            {tx("Products")}
           </Link>{" "}
           / <span>{product.name}</span>
         </nav>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-start">
-          <img
+          <Img
             src={picture.src}
             alt={picture.alt}
             width={900}
@@ -94,19 +97,21 @@ function Page() {
             <h1 className="font-display text-3xl font-extrabold leading-tight text-foreground sm:text-4xl">
               {product.name}
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">{product.summary}</p>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+              {product.summary}
+            </p>
 
             <div className="mt-6 flex flex-wrap items-baseline gap-3">
               <span className="font-display text-3xl font-extrabold text-primary">
                 {formatKes(Number(product.price_kes))}
               </span>
               <span className="text-sm font-semibold text-muted-foreground">
-                per {product.pack_size}
+                {tx("per")} {product.pack_size}
               </span>
             </div>
             {!product.price_confirmed ? (
               <p className="mt-2 text-xs text-muted-foreground">
-                Indicative price. It is confirmed with you before delivery.
+                {tx("Indicative price. It is confirmed with you before delivery.")}
               </p>
             ) : null}
 
@@ -114,7 +119,7 @@ function Page() {
               <div className="flex h-12 items-center rounded-md border border-input">
                 <button
                   type="button"
-                  aria-label="Reduce quantity"
+                  aria-label={tx("Reduce quantity")}
                   onClick={() => setQuantity((value) => Math.max(1, value - 1))}
                   className="h-full w-11 text-lg font-bold text-foreground"
                 >
@@ -123,7 +128,7 @@ function Page() {
                 <span className="w-10 text-center text-sm font-bold">{quantity}</span>
                 <button
                   type="button"
-                  aria-label="Increase quantity"
+                  aria-label={tx("Increase quantity")}
                   onClick={() => setQuantity((value) => Math.min(999, value + 1))}
                   className="h-full w-11 text-lg font-bold text-foreground"
                 >
@@ -135,25 +140,29 @@ function Page() {
                 onClick={addToCart}
                 className="inline-flex h-12 items-center rounded-md bg-brand-red px-7 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
               >
-                Add to basket
+                {tx("Add to basket")}
               </button>
               <Link
                 to="/checkout"
                 className="inline-flex h-12 items-center rounded-md border border-border px-6 text-sm font-semibold text-foreground"
               >
-                View basket
+                {tx("View basket")}
               </Link>
             </div>
 
             <div className="mt-9 rounded-lg border border-border bg-card p-6 shadow-card">
-              <h2 className="font-display text-lg font-bold text-foreground">Description</h2>
+              <h2 className="font-display text-lg font-bold text-foreground">
+                {tx("Description")}
+              </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 {product.description}
               </p>
             </div>
 
             <div className="mt-5 rounded-lg border border-border bg-secondary p-6">
-              <h2 className="font-display text-lg font-bold text-foreground">What it is used for</h2>
+              <h2 className="font-display text-lg font-bold text-foreground">
+                {tx("What it is used for")}
+              </h2>
               <ul className="mt-4 grid gap-2.5">
                 {product.uses.map((use) => (
                   <li key={use} className="flex items-start gap-2.5 text-sm leading-relaxed">
@@ -165,12 +174,16 @@ function Page() {
             </div>
 
             <div className="mt-5 rounded-lg border border-border bg-card p-6 shadow-card">
-              <h2 className="font-display text-lg font-bold text-foreground">Bulk supply</h2>
+              <h2 className="font-display text-lg font-bold text-foreground">
+                {tx("Bulk supply")}
+              </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Larger volumes for businesses, institutions and resellers are arranged separately.
+                {tx(
+                  "Larger volumes for businesses, institutions and resellers are arranged separately.",
+                )}
               </p>
               <Link to="/quote" className="mt-4 inline-flex text-sm font-bold text-primary">
-                Request a bulk quote
+                {tx("Request a bulk quote")}
               </Link>
             </div>
           </div>
@@ -188,7 +201,7 @@ function Page() {
                   key={item.slug}
                   className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-card"
                 >
-                  <img
+                  <Img
                     src={image.src}
                     alt={image.alt}
                     width={900}
@@ -206,7 +219,7 @@ function Page() {
                       params={{ slug: item.slug }}
                       className="mt-4 text-sm font-bold text-primary"
                     >
-                      View product
+                      {tx("View product")}
                     </Link>
                   </div>
                 </div>

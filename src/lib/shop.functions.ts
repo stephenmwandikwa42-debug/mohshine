@@ -1,28 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
-import { createClient } from "@supabase/supabase-js";
 
-import type { Database } from "@/integrations/supabase/types";
+import { publicClient } from "@/integrations/supabase/public-client";
 import { normalizeBookingInput, type BookingInput } from "@/lib/booking-validation";
 
 export type { BookingInput } from "@/lib/booking-validation";
-
-function publicClient() {
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  const url = process.env["SUPABASE_URL"]!;
-  return createClient<Database>(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-    global: {
-      fetch: (input, init) => {
-        const headers = new Headers(init?.headers);
-        if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) {
-          headers.delete("Authorization");
-        }
-        headers.set("apikey", key);
-        return fetch(input, { ...init, headers });
-      },
-    },
-  });
-}
 
 export type ProductRow = {
   id: string;
@@ -35,10 +16,12 @@ export type ProductRow = {
   price_kes: number;
   price_confirmed: boolean;
   image_key: string;
+  image_url: string | null;
+  areas: string[];
 };
 
 const PRODUCT_COLUMNS =
-  "id, slug, name, summary, description, uses, pack_size, price_kes, price_confirmed, image_key";
+  "id, slug, name, summary, description, uses, pack_size, price_kes, price_confirmed, image_key, image_url, areas";
 
 export const listProducts = createServerFn({ method: "GET" }).handler(async () => {
   const { data, error } = await publicClient()

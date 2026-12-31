@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { CTABand, InfoCard, PageHero, Section, SectionHead } from "@/components/site/ui";
 import { heroImages } from "@/lib/images";
+import { useText } from "@/lib/content";
 
 export const Route = createFileRoute("/blog")({
   head: () => ({
@@ -43,6 +44,7 @@ const planned = [
 ];
 
 function Page() {
+  const tx = useText();
   return (
     <>
       <PageHero
@@ -66,7 +68,7 @@ function Page() {
               key={category}
               className="rounded-md bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground"
             >
-              {category}
+              {tx(category)}
             </li>
           ))}
         </ul>
@@ -74,8 +76,8 @@ function Page() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {planned.map((article) => (
             <InfoCard key={article.title} title={article.title}>
-              <p className="eyebrow text-primary">{article.category}</p>
-              <p className="mt-2">Article in preparation.</p>
+              <p className="eyebrow text-primary">{tx(article.category)}</p>
+              <p className="mt-2">{tx("Article in preparation.")}</p>
             </InfoCard>
           ))}
         </div>

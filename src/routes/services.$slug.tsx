@@ -3,7 +3,9 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { CheckList, CTABand, PageHero, Section, SectionHead } from "@/components/site/ui";
 import { ServiceRequestDialog } from "@/components/site/ServiceRequestDialog";
 import { getServiceBySlug, serviceCatalogue } from "@/lib/service-catalogue";
+import { defaultSettings, phoneDigits, type SiteContent } from "@/lib/site-content";
 import { serviceExtras } from "@/lib/service-extras";
+import { useText } from "@/lib/content";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -11,10 +13,14 @@ export const Route = createFileRoute("/services/$slug")({
     if (!service) throw notFound();
     return service;
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, matches }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Service Not Found | MOH SHINE" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [{ title: "Service Not Found | MOH SHINE" }, { name: "robots", content: "noindex" }],
+      };
     }
+    const content = matches.find((match) => String(match.routeId) === "__root__")
+      ?.loaderData as unknown as SiteContent | undefined;
     const title = `${loaderData.title} | MOH SHINE`;
     const url = `${import.meta.env["VITE_SITE_URL"] ?? ""}/services/${loaderData.slug}`;
     return {
@@ -36,7 +42,11 @@ export const Route = createFileRoute("/services/$slug")({
             "@type": "Service",
             name: loaderData.title,
             description: loaderData.intro,
-            provider: { "@type": "LocalBusiness", name: "Moh-Shine Cleaners Movers & Fumigation", telephone: "+254712691163" },
+            provider: {
+              "@type": "LocalBusiness",
+              name: "Moh-Shine Cleaners Movers & Fumigation",
+              telephone: `+${phoneDigits(content?.settings?.phone || defaultSettings.phone)}`,
+            },
           }),
         },
       ],
@@ -47,6 +57,7 @@ export const Route = createFileRoute("/services/$slug")({
 });
 
 function ServicePage() {
+  const tx = useText();
   const service = Route.useLoaderData();
   const extras = serviceExtras[service.category];
   const related = serviceCatalogue
@@ -71,7 +82,7 @@ function ServicePage() {
             triggerClassName="inline-flex h-12 items-center rounded-md bg-primary px-7 text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-card transition-colors hover:bg-primary/90"
           />
           <p className="text-sm text-muted-foreground">
-            Free, no-obligation request — we confirm scope and pricing with you directly.
+            {tx("Free, no-obligation request — we confirm scope and pricing with you directly.")}
           </p>
         </div>
       </div>
@@ -79,15 +90,25 @@ function ServicePage() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
           <div>
-            <SectionHead eyebrow="Service Overview" title={`About ${service.title}`} intro={service.overview} />
-            <h2 className="mt-10 font-display text-2xl font-bold text-foreground">What the service can include</h2>
+            <SectionHead
+              eyebrow="Service Overview"
+              title={`About ${service.title}`}
+              intro={service.overview}
+            />
+            <h2 className="mt-10 font-display text-2xl font-bold text-foreground">
+              {tx("What the service can include")}
+            </h2>
             <CheckList items={service.includes} columns={2} className="mt-5" />
           </div>
           <div className="rounded-lg border border-border bg-secondary p-7">
-            <p className="eyebrow">For an accurate quote</p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-foreground">Details to Share</h2>
+            <p className="eyebrow">{tx("For an accurate quote")}</p>
+            <h2 className="mt-2 font-display text-2xl font-bold text-foreground">
+              {tx("Details to Share")}
+            </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              The final scope depends on the property, access and condition. These details help us respond accurately.
+              {tx(
+                "The final scope depends on the property, access and condition. These details help us respond accurately.",
+              )}
             </p>
             <CheckList items={service.quoteDetails} className="mt-6" />
             <ServiceRequestDialog
@@ -100,18 +121,30 @@ function ServicePage() {
       </Section>
 
       <Section tone="muted">
-        <SectionHead eyebrow="How It Works" title={`Your ${service.title} in 4 Steps`} intro={extras.timing} />
+        <SectionHead
+          eyebrow="How It Works"
+          title={`Your ${service.title} in 4 Steps`}
+          intro={extras.timing}
+        />
         <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {extras.steps.map((step, i) => (
-            <li key={step.title} className="rounded-lg border border-border bg-card p-6 shadow-card">
-              <span className="font-display text-3xl font-bold text-primary">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-2 font-display text-lg font-bold text-foreground">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+            <li
+              key={step.title}
+              className="rounded-lg border border-border bg-card p-6 shadow-card"
+            >
+              <span className="font-display text-3xl font-bold text-primary">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-2 font-display text-lg font-bold text-foreground">
+                {tx(step.title)}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{tx(step.text)}</p>
             </li>
           ))}
         </ol>
         <p className="mt-8 text-sm font-semibold text-foreground">
-          Ideal for: <span className="font-normal text-muted-foreground">{extras.audience.join(" • ")}</span>
+          {tx("Ideal for:")}{" "}
+          <span className="font-normal text-muted-foreground">{extras.audience.join(" • ")}</span>
         </p>
       </Section>
 
@@ -121,9 +154,9 @@ function ServicePage() {
           {extras.faqs.map((f) => (
             <details key={f.q} className="group p-5">
               <summary className="cursor-pointer list-none font-display font-bold text-foreground">
-                {f.q}
+                {tx(f.q)}
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{tx(f.a)}</p>
             </details>
           ))}
         </div>
@@ -140,29 +173,44 @@ function ServicePage() {
                 params={{ slug: item.slug }}
                 className="rounded-lg border border-border bg-card p-6 shadow-card transition-shadow hover:shadow-lift"
               >
-                <h3 className="font-display text-lg font-bold text-foreground">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.intro}</p>
-                <span className="mt-5 inline-block text-sm font-bold text-primary">View service →</span>
+                <h3 className="font-display text-lg font-bold text-foreground">{tx(item.title)}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {tx(item.intro)}
+                </p>
+                <span className="mt-5 inline-block text-sm font-bold text-primary">
+                  {tx("View service →")}
+                </span>
               </Link>
             ))}
           </div>
         </Section>
       ) : null}
 
-      <CTABand title={`Request ${service.title}`} text="Tell us the location, scope and preferred date so we can confirm the next step." />
+      <CTABand
+        title={`Request ${service.title}`}
+        text="Tell us the location, scope and preferred date so we can confirm the next step."
+      />
     </>
   );
 }
 
 function ServiceNotFound() {
+  const tx = useText();
   return (
     <Section>
       <div className="mx-auto max-w-xl py-16 text-center">
-        <p className="eyebrow">Service unavailable</p>
-        <h1 className="mt-3 font-display text-4xl font-bold text-foreground">Service Not Found</h1>
-        <p className="mt-4 text-muted-foreground">This service page does not exist or may have moved.</p>
-        <Link to="/cleaning" className="mt-7 inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground">
-          View All Services
+        <p className="eyebrow">{tx("Service unavailable")}</p>
+        <h1 className="mt-3 font-display text-4xl font-bold text-foreground">
+          {tx("Service Not Found")}
+        </h1>
+        <p className="mt-4 text-muted-foreground">
+          {tx("This service page does not exist or may have moved.")}
+        </p>
+        <Link
+          to="/cleaning"
+          className="mt-7 inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground"
+        >
+          {tx("View All Services")}
         </Link>
       </div>
     </Section>

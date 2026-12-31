@@ -38,16 +38,52 @@ export const mainNav: NavItem[] = [
     to: "/cleaning",
     columns: 2,
     children: [
-      { label: "Office Cleaning Services", to: "/services/$slug", params: { slug: "office-cleaning" } },
-      { label: "Sofa Set Cleaning Services", to: "/services/$slug", params: { slug: "sofa-set-cleaning" } },
-      { label: "Carpet Cleaning Services", to: "/services/$slug", params: { slug: "carpet-cleaning" } },
-      { label: "Post Construction Cleaning", to: "/services/$slug", params: { slug: "post-construction-cleaning" } },
-      { label: "Steam Cleaning Services", to: "/services/$slug", params: { slug: "steam-cleaning" } },
+      {
+        label: "Office Cleaning Services",
+        to: "/services/$slug",
+        params: { slug: "office-cleaning" },
+      },
+      {
+        label: "Sofa Set Cleaning Services",
+        to: "/services/$slug",
+        params: { slug: "sofa-set-cleaning" },
+      },
+      {
+        label: "Carpet Cleaning Services",
+        to: "/services/$slug",
+        params: { slug: "carpet-cleaning" },
+      },
+      {
+        label: "Post Construction Cleaning",
+        to: "/services/$slug",
+        params: { slug: "post-construction-cleaning" },
+      },
+      {
+        label: "Steam Cleaning Services",
+        to: "/services/$slug",
+        params: { slug: "steam-cleaning" },
+      },
       { label: "Sanitary Bins Services", to: "/services/$slug", params: { slug: "sanitary-bins" } },
-      { label: "Garbage Collection Services", to: "/services/$slug", params: { slug: "garbage-collection" } },
-      { label: "Mattress Cleaning Services", to: "/services/$slug", params: { slug: "mattress-cleaning" } },
-      { label: "Vehicle Interior Cleaning Services", to: "/services/$slug", params: { slug: "vehicle-interior-cleaning" } },
-      { label: "Window Cleaning Services", to: "/services/$slug", params: { slug: "window-cleaning" } },
+      {
+        label: "Garbage Collection Services",
+        to: "/services/$slug",
+        params: { slug: "garbage-collection" },
+      },
+      {
+        label: "Mattress Cleaning Services",
+        to: "/services/$slug",
+        params: { slug: "mattress-cleaning" },
+      },
+      {
+        label: "Vehicle Interior Cleaning Services",
+        to: "/services/$slug",
+        params: { slug: "vehicle-interior-cleaning" },
+      },
+      {
+        label: "Window Cleaning Services",
+        to: "/services/$slug",
+        params: { slug: "window-cleaning" },
+      },
     ],
   },
   {
@@ -60,7 +96,11 @@ export const mainNav: NavItem[] = [
       { label: "Rats", to: "/services/$slug", params: { slug: "rat-control" } },
       { label: "Mosquitoes", to: "/services/$slug", params: { slug: "mosquito-control" } },
       { label: "Rodents", to: "/services/$slug", params: { slug: "rodent-control" } },
-      { label: "Other Pest Control", to: "/services/$slug", params: { slug: "other-pest-control" } },
+      {
+        label: "Other Pest Control",
+        to: "/services/$slug",
+        params: { slug: "other-pest-control" },
+      },
     ],
   },
   {
@@ -73,9 +113,21 @@ export const mainNav: NavItem[] = [
         hash: "domestic-movers",
         children: [
           { label: "House Moving", to: "/services/$slug", params: { slug: "house-moving" } },
-          { label: "Apartment Moving", to: "/services/$slug", params: { slug: "apartment-moving" } },
-          { label: "Packing & Unpacking", to: "/services/$slug", params: { slug: "packing-unpacking" } },
-          { label: "Furniture Moving", to: "/services/$slug", params: { slug: "furniture-moving" } },
+          {
+            label: "Apartment Moving",
+            to: "/services/$slug",
+            params: { slug: "apartment-moving" },
+          },
+          {
+            label: "Packing & Unpacking",
+            to: "/services/$slug",
+            params: { slug: "packing-unpacking" },
+          },
+          {
+            label: "Furniture Moving",
+            to: "/services/$slug",
+            params: { slug: "furniture-moving" },
+          },
         ],
       },
       {
@@ -83,10 +135,26 @@ export const mainNav: NavItem[] = [
         to: "/movers",
         hash: "industrial-movers",
         children: [
-          { label: "Office Relocation", to: "/services/$slug", params: { slug: "office-relocation" } },
-          { label: "Warehouse Relocation", to: "/services/$slug", params: { slug: "warehouse-relocation" } },
-          { label: "Machinery Moving", to: "/services/$slug", params: { slug: "machinery-moving" } },
-          { label: "Business Relocation", to: "/services/$slug", params: { slug: "business-relocation" } },
+          {
+            label: "Office Relocation",
+            to: "/services/$slug",
+            params: { slug: "office-relocation" },
+          },
+          {
+            label: "Warehouse Relocation",
+            to: "/services/$slug",
+            params: { slug: "warehouse-relocation" },
+          },
+          {
+            label: "Machinery Moving",
+            to: "/services/$slug",
+            params: { slug: "machinery-moving" },
+          },
+          {
+            label: "Business Relocation",
+            to: "/services/$slug",
+            params: { slug: "business-relocation" },
+          },
         ],
       },
     ],

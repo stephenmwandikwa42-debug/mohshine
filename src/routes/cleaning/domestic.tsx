@@ -9,6 +9,7 @@ import {
   Section,
   SectionHead,
 } from "@/components/site/ui";
+import { useText } from "@/lib/content";
 
 export const Route = createFileRoute("/cleaning/domestic")({
   head: () => ({
@@ -19,7 +20,10 @@ export const Route = createFileRoute("/cleaning/domestic")({
         content:
           "Domestic cleaning for houses, apartments and rental properties, including routine, deep, move-in and move-out cleaning from MOH SHINE.",
       },
-      { property: "og:title", content: "Domestic Cleaning | Moh-Shine Cleaners Movers & Fumigation" },
+      {
+        property: "og:title",
+        content: "Domestic Cleaning | Moh-Shine Cleaners Movers & Fumigation",
+      },
       {
         property: "og:description",
         content:
@@ -77,6 +81,7 @@ const whatWeClean = [
 ];
 
 function Page() {
+  const tx = useText();
   return (
     <>
       <PageHero
@@ -96,7 +101,7 @@ function Page() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           {cleaningOptions.map((item) => (
             <InfoCard key={item.title} title={item.title}>
-              {item.text}
+              {tx(item.text)}
             </InfoCard>
           ))}
         </div>
@@ -111,7 +116,7 @@ function Page() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {whatWeClean.map((item) => (
             <InfoCard key={item.title} title={item.title}>
-              {item.text}
+              {tx(item.text)}
             </InfoCard>
           ))}
         </div>

@@ -3,8 +3,9 @@ import { ArrowRight, Check, MessageCircle, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { serviceImages } from "@/lib/images";
-import { site, whatsappLink } from "@/lib/site";
+
 import { cn } from "@/lib/utils";
+import { Img, useSite, useText } from "@/lib/content";
 
 export function Section({
   children,
@@ -45,18 +46,17 @@ export function SectionHead({
   align?: "left" | "center";
   invert?: boolean;
 }) {
+  const tx = useText();
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}>
-      {eyebrow ? (
-        <p className={cn("eyebrow", invert && "text-brand-gold")}>{eyebrow}</p>
-      ) : null}
+      {eyebrow ? <p className={cn("eyebrow", invert && "text-brand-gold")}>{tx(eyebrow)}</p> : null}
       <h2
         className={cn(
           "mt-2 text-3xl font-extrabold leading-tight text-foreground sm:text-4xl",
           invert && "text-white",
         )}
       >
-        {title}
+        {tx(title)}
       </h2>
       {intro ? (
         <p
@@ -65,7 +65,7 @@ export function SectionHead({
             invert && "text-white/75",
           )}
         >
-          {intro}
+          {tx(intro)}
         </p>
       ) : null}
     </div>
@@ -85,10 +85,12 @@ export function PageHero({
   image?: string;
   imageAlt?: string;
 }) {
+  const tx = useText();
+  const { site, whatsappLink } = useSite();
   return (
     <section className="relative overflow-hidden bg-primary-dark text-white">
       {image ? (
-        <img
+        <Img
           src={image}
           alt={imageAlt ?? ""}
           className="absolute inset-0 size-full object-cover opacity-25"
@@ -96,17 +98,19 @@ export function PageHero({
         />
       ) : null}
       <div className="relative container-page py-16 lg:py-24">
-        <p className="eyebrow text-brand-gold">{eyebrow}</p>
+        <p className="eyebrow text-brand-gold">{tx(eyebrow)}</p>
         <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] sm:text-5xl">
-          {title}
+          {tx(title)}
         </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">{intro}</p>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+          {tx(intro)}
+        </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             to="/quote"
             className="inline-flex h-12 items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
           >
-            Get Quote
+            {tx("Get Quote")}
           </Link>
           <a
             href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
@@ -114,7 +118,7 @@ export function PageHero({
             rel="noopener noreferrer"
             className="inline-flex h-12 items-center gap-2 rounded-md border border-white/30 px-6 text-sm font-semibold transition-colors hover:bg-white/10"
           >
-            <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp Us
+            <MessageCircle className="size-4" aria-hidden="true" /> {tx("WhatsApp Us")}
           </a>
           <a
             href={site.phoneHref}
@@ -137,12 +141,13 @@ export function CheckList({
   columns?: 1 | 2;
   className?: string;
 }) {
+  const tx = useText();
   return (
     <ul className={cn("grid gap-2.5", columns === 2 && "sm:grid-cols-2", className)}>
       {items.map((item) => (
         <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed">
           <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-          <span>{item}</span>
+          <span>{tx(item)}</span>
         </li>
       ))}
     </ul>
@@ -158,6 +163,7 @@ export function InfoCard({
   children: ReactNode;
   className?: string;
 }) {
+  const tx = useText();
   return (
     <div
       className={cn(
@@ -165,7 +171,7 @@ export function InfoCard({
         className,
       )}
     >
-      <h3 className="font-display text-lg font-bold text-foreground">{title}</h3>
+      <h3 className="font-display text-lg font-bold text-foreground">{tx(title)}</h3>
       <div className="mt-3 text-sm leading-relaxed text-muted-foreground">{children}</div>
     </div>
   );
@@ -186,10 +192,11 @@ export function LinkCard({
   image?: string | undefined;
   imageAlt?: string | undefined;
 }) {
+  const tx = useText();
   return (
     <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lift">
       {image ? (
-        <img
+        <Img
           src={image}
           alt={imageAlt ?? ""}
           width={900}
@@ -199,13 +206,13 @@ export function LinkCard({
         />
       ) : null}
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-lg font-bold text-foreground">{title}</h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
+        <h3 className="font-display text-lg font-bold text-foreground">{tx(title)}</h3>
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{tx(text)}</p>
         <Link
           to={to}
           className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:gap-2.5 hover:text-primary-dark"
         >
-          {cta} <ArrowRight className="size-4" aria-hidden="true" />
+          {tx(cta)} <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
     </div>
@@ -247,19 +254,21 @@ export function CTABand({
   text?: string;
   showSiteVisit?: boolean;
 }) {
+  const tx = useText();
+  const { site } = useSite();
   return (
     <section className="bg-primary py-14 text-primary-foreground">
       <div className="container-page flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
         <div className="max-w-2xl">
-          <h2 className="text-2xl font-extrabold sm:text-3xl">{title}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-white/85 sm:text-base">{text}</p>
+          <h2 className="text-2xl font-extrabold sm:text-3xl">{tx(title)}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-white/85 sm:text-base">{tx(text)}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link
             to="/quote"
             className="inline-flex h-12 items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
           >
-            Get Quote
+            {tx("Get Quote")}
           </Link>
           {showSiteVisit ? (
             <Link
@@ -267,14 +276,14 @@ export function CTABand({
               hash="quote-form"
               className="inline-flex h-12 items-center rounded-md bg-white px-6 text-sm font-bold text-primary-dark transition-colors hover:bg-white/90"
             >
-              Request Site Visit
+              {tx("Request Site Visit")}
             </Link>
           ) : null}
           <a
             href={site.phoneHref}
             className="inline-flex h-12 items-center gap-2 rounded-md border border-white/40 px-6 text-sm font-semibold transition-colors hover:bg-white/10"
           >
-            <Phone className="size-4" aria-hidden="true" /> Call
+            <Phone className="size-4" aria-hidden="true" /> {tx("Call")}
           </a>
         </div>
       </div>
@@ -283,12 +292,14 @@ export function CTABand({
 }
 
 export function WhatsAppFab() {
+  const tx = useText();
+  const { whatsappLink } = useSite();
   return (
     <a
       href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with MOH SHINE on WhatsApp"
+      aria-label={tx("Chat with MOH SHINE on WhatsApp")}
       className="fixed bottom-5 right-5 z-40 flex size-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition-transform hover:scale-105"
     >
       <MessageCircle className="size-6" aria-hidden="true" />

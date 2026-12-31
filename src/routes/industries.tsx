@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { CTABand, PageHero, Section, SectionHead } from "@/components/site/ui";
 import { heroImages, industryImages } from "@/lib/images";
+import { Img, useText } from "@/lib/content";
 
 export const Route = createFileRoute("/industries")({
   head: () => ({
@@ -13,7 +14,10 @@ export const Route = createFileRoute("/industries")({
         content:
           "Cleaning, fumigation, staffing and hygiene support for homes, offices, factories, warehouses, construction sites, property managers, hospitality and schools.",
       },
-      { property: "og:title", content: "Industries We Serve | Moh-Shine Cleaners Movers & Fumigation" },
+      {
+        property: "og:title",
+        content: "Industries We Serve | Moh-Shine Cleaners Movers & Fumigation",
+      },
       {
         property: "og:description",
         content:
@@ -114,6 +118,7 @@ const industryBlocks: Industry[] = [
 ];
 
 function Page() {
+  const tx = useText();
   return (
     <>
       <PageHero
@@ -137,7 +142,7 @@ function Page() {
               className="overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lift"
             >
               {industryImages[industry.title] ? (
-                <img
+                <Img
                   src={industryImages[industry.title]!.src}
                   alt={industryImages[industry.title]!.alt}
                   width={900}
@@ -147,21 +152,25 @@ function Page() {
                 />
               ) : null}
               <div className="p-6">
-              <h3 className="font-display text-lg font-bold text-foreground">{industry.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{industry.text}</p>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {industry.services.map((service) => (
-                  <li key={service.label}>
-                    <Link
-                      to={service.to}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
-                    >
-                      {service.label}
-                      <ArrowRight className="size-3" aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+                <h3 className="font-display text-lg font-bold text-foreground">
+                  {tx(industry.title)}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {tx(industry.text)}
+                </p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {industry.services.map((service) => (
+                    <li key={service.label}>
+                      <Link
+                        to={service.to}
+                        className="inline-flex items-center gap-1.5 rounded-md bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                      >
+                        {tx(service.label)}
+                        <ArrowRight className="size-3" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}

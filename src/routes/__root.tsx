@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -16,7 +17,10 @@ import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
 import { WhatsAppFab } from "../components/site/ui";
 import { Toaster } from "../components/ui/sonner";
+import { EditorBridge } from "../components/site/EditorBridge";
 import { CartProvider } from "../lib/cart";
+import { ContentProvider } from "../lib/content";
+import { getSiteContent } from "../lib/content.functions";
 
 function NotFoundComponent() {
   return (
@@ -80,6 +84,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: () => getSiteContent(),
+  staleTime: 60_000,
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -127,21 +133,30 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const content = Route.useLoaderData();
+  const admin = useRouterState({ select: (state) => state.location.pathname.startsWith("/admin") });
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CartProvider>
-        <div className="flex min-h-screen flex-col">
-          <Header />
-          <main className="flex-1">
-            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <ContentProvider content={content}>
+        <CartProvider>
+          {admin ? (
             <Outlet />
-          </main>
-          <Footer />
-          <WhatsAppFab />
+          ) : (
+            <div className="flex min-h-screen flex-col">
+              <Header />
+              <main className="flex-1">
+                {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+                <Outlet />
+              </main>
+              <Footer />
+              <WhatsAppFab />
+              <EditorBridge />
+            </div>
+          )}
           <Toaster />
-        </div>
-      </CartProvider>
+        </CartProvider>
+      </ContentProvider>
     </QueryClientProvider>
   );
 }

@@ -8,7 +8,7 @@ import { toast } from "sonner";
 
 import { CTABand, InfoCard, PageHero, Section } from "@/components/site/ui";
 import { createServiceRequest } from "@/lib/service-requests.functions";
-import { site, whatsappLink } from "@/lib/site";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { heroImages } from "@/lib/images";
+import { useSite, useText } from "@/lib/content";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -67,6 +68,8 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>;
 
 function Page() {
+  const tx = useText();
+  const { site, whatsappLink } = useSite();
   const [submitted, setSubmitted] = useState(false);
   const {
     register,
@@ -128,23 +131,33 @@ function Page() {
             {submitted ? (
               <div className="rounded-lg border border-border bg-card p-8 shadow-card">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 size-7 shrink-0 text-primary" aria-hidden="true" />
+                  <CheckCircle2
+                    className="mt-0.5 size-7 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
                   <div>
-                    <h2 className="font-display text-xl font-bold text-foreground">Message Sent</h2>
+                    <h2 className="font-display text-xl font-bold text-foreground">
+                      {tx("Message Sent")}
+                    </h2>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      Thank you for getting in touch. Our team will review your message and respond.
+                      {tx(
+                        "Thank you for getting in touch. Our team will review your message and respond.",
+                      )}
                     </p>
                     <div className="mt-5 flex flex-wrap gap-3">
                       <a
-                        href={whatsappLink("Hello MOH SHINE, I have just sent a message through your website.")}
+                        href={whatsappLink(
+                          "Hello MOH SHINE, I have just sent a message through your website.",
+                        )}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
                       >
-                        <MessageCircle className="size-4" aria-hidden="true" /> Continue on WhatsApp
+                        <MessageCircle className="size-4" aria-hidden="true" />{" "}
+                        {tx("Continue on WhatsApp")}
                       </a>
                       <Button variant="outline" onClick={() => setSubmitted(false)}>
-                        Send another message
+                        {tx("Send another message")}
                       </Button>
                     </div>
                   </div>
@@ -153,10 +166,12 @@ function Page() {
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
                 <div className="rounded-lg border border-border bg-card p-6 shadow-card sm:p-8">
-                  <h2 className="font-display text-lg font-bold text-foreground">Send a Message</h2>
+                  <h2 className="font-display text-lg font-bold text-foreground">
+                    {tx("Send a Message")}
+                  </h2>
                   <div className="mt-5 grid gap-5 sm:grid-cols-2">
                     <div>
-                      <Label htmlFor="name">Name *</Label>
+                      <Label htmlFor="name">{tx("Name *")}</Label>
                       <Input
                         id="name"
                         className="mt-1.5"
@@ -170,7 +185,7 @@ function Page() {
                     </div>
 
                     <div>
-                      <Label htmlFor="phone">Phone *</Label>
+                      <Label htmlFor="phone">{tx("Phone *")}</Label>
                       <Input
                         id="phone"
                         type="tel"
@@ -186,7 +201,7 @@ function Page() {
                     </div>
 
                     <div>
-                      <Label htmlFor="email">Email</Label>
+                      <Label htmlFor="email">{tx("Email")}</Label>
                       <Input
                         id="email"
                         type="email"
@@ -202,18 +217,22 @@ function Page() {
                     </div>
 
                     <div>
-                      <Label htmlFor="service">Service *</Label>
+                      <Label htmlFor="service">{tx("Service *")}</Label>
                       <Select
                         value={service}
                         onValueChange={(v) => setValue("service", v, { shouldValidate: true })}
                       >
-                        <SelectTrigger id="service" className="mt-1.5" aria-invalid={!!errors.service}>
+                        <SelectTrigger
+                          id="service"
+                          className="mt-1.5"
+                          aria-invalid={!!errors.service}
+                        >
                           <SelectValue placeholder="Select a service" />
                         </SelectTrigger>
                         <SelectContent>
                           {serviceOptions.map((option) => (
                             <SelectItem key={option} value={option}>
-                              {option}
+                              {tx(option)}
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -224,7 +243,7 @@ function Page() {
                     </div>
 
                     <div className="sm:col-span-2">
-                      <Label htmlFor="location">Location *</Label>
+                      <Label htmlFor="location">{tx("Location *")}</Label>
                       <Input
                         id="location"
                         className="mt-1.5"
@@ -239,7 +258,7 @@ function Page() {
                     </div>
 
                     <div className="sm:col-span-2">
-                      <Label htmlFor="message">Message *</Label>
+                      <Label htmlFor="message">{tx("Message *")}</Label>
                       <Textarea
                         id="message"
                         rows={5}
@@ -261,10 +280,10 @@ function Page() {
                       disabled={isSubmitting}
                       className="h-12 px-8 text-sm font-bold uppercase tracking-wide"
                     >
-                      {isSubmitting ? "Sending..." : "Send Message"}
+                      {isSubmitting ? tx("Sending...") : tx("Send Message")}
                     </Button>
                     <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                      For an immediate response, please call or WhatsApp us directly.
+                      {tx("For an immediate response, please call or WhatsApp us directly.")}
                     </p>
                   </div>
                 </div>
@@ -277,24 +296,39 @@ function Page() {
               <ul className="space-y-4">
                 <li className="flex gap-2.5">
                   <Phone className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                  <a href={site.phoneHref} className="font-semibold text-foreground hover:text-primary">
+                  <a
+                    href={site.phoneHref}
+                    className="font-semibold text-foreground hover:text-primary"
+                  >
                     {site.phoneDisplay}
                   </a>
                 </li>
                 <li className="flex gap-2.5">
-                  <MessageCircle className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <MessageCircle
+                    className="mt-0.5 size-4 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
                   <a
                     href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-semibold text-foreground hover:text-primary"
                   >
-                    WhatsApp {site.phoneDisplay}
+                    {tx("WhatsApp")} {site.whatsappDisplay}
                   </a>
                 </li>
                 <li className="flex gap-2.5">
                   <Mail className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                  <span>{site.emailDisplay}</span>
+                  {site.emailHref ? (
+                    <a
+                      href={site.emailHref}
+                      className="font-semibold text-foreground hover:text-primary"
+                    >
+                      {site.emailDisplay}
+                    </a>
+                  ) : (
+                    <span>{site.emailDisplay}</span>
+                  )}
                 </li>
                 <li className="flex gap-2.5">
                   <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
@@ -320,8 +354,9 @@ function Page() {
 
             <InfoCard title="Service Areas">
               <p>
-                We serve residential, commercial and industrial clients across the areas we cover.
-                Tell us your location and we will confirm whether our teams can attend and how soon.
+                {tx(
+                  "We serve residential, commercial and industrial clients across the areas we cover. Tell us your location and we will confirm whether our teams can attend and how soon.",
+                )}
               </p>
             </InfoCard>
           </div>

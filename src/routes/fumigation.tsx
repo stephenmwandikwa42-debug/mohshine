@@ -9,6 +9,7 @@ import {
   Section,
   SectionHead,
 } from "@/components/site/ui";
+import { useText } from "@/lib/content";
 
 export const Route = createFileRoute("/fumigation")({
   head: () => ({
@@ -103,6 +104,7 @@ const preparationPoints = [
 ];
 
 function Page() {
+  const tx = useText();
   return (
     <>
       <PageHero
@@ -122,7 +124,7 @@ function Page() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {pests.map((pest) => (
             <div key={pest.title} id={pest.id} className="scroll-mt-32">
-              <InfoCard title={pest.title}>{pest.text}</InfoCard>
+              <InfoCard title={pest.title}>{tx(pest.text)}</InfoCard>
             </div>
           ))}
         </div>
@@ -137,7 +139,7 @@ function Page() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {process.map((item) => (
             <InfoCard key={item.step} title={`${item.step} ${item.title}`}>
-              {item.text}
+              {tx(item.text)}
             </InfoCard>
           ))}
         </div>
@@ -153,13 +155,14 @@ function Page() {
           <ul className="grid gap-2.5 sm:grid-cols-2">
             {preparationPoints.map((point) => (
               <li key={point} className="text-sm leading-relaxed text-foreground">
-                • {point}
+                • {tx(point)}
               </li>
             ))}
           </ul>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            MOH SHINE will confirm the specific instructions relevant to the treatment being
-            carried out at your property.
+            {tx(
+              "MOH SHINE will confirm the specific instructions relevant to the treatment being carried out at your property.",
+            )}
           </p>
         </div>
       </Section>

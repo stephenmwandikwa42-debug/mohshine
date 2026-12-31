@@ -5,7 +5,6 @@ import { z } from "zod";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 
-import { whatsappLink } from "@/lib/site";
 import { createServiceRequest } from "@/lib/service-requests.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,11 +25,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useSite, useText } from "@/lib/content";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(120),
   phone: z.string().trim().min(7, "Please enter a valid phone number").max(40),
-  email: z.string().trim().email("Please enter a valid email").max(255).optional().or(z.literal("")),
+  email: z
+    .string()
+    .trim()
+    .email("Please enter a valid email")
+    .max(255)
+    .optional()
+    .or(z.literal("")),
   location: z.string().trim().min(2, "Please provide a location").max(200),
   preferredDate: z.string().optional(),
   details: z.string().trim().min(5, "Please add a few details about the job").max(2000),
@@ -52,6 +58,8 @@ export function ServiceRequestDialog({
   triggerLabel = "Get This Service",
   triggerClassName,
 }: Props) {
+  const tx = useText();
+  const { whatsappLink } = useSite();
   const [open, setOpen] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
   const {
@@ -112,7 +120,7 @@ export function ServiceRequestDialog({
     >
       <DialogTrigger asChild>
         <button type="button" className={triggerClassName}>
-          {triggerLabel}
+          {tx(triggerLabel)}
         </button>
       </DialogTrigger>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
@@ -122,10 +130,11 @@ export function ServiceRequestDialog({
               <CheckCircle2 className="mt-0.5 size-7 shrink-0 text-primary" aria-hidden="true" />
               <div>
                 <DialogHeader>
-                  <DialogTitle>Thank You</DialogTitle>
+                  <DialogTitle>{tx("Thank You")}</DialogTitle>
                   <DialogDescription>
-                    Your request for {serviceTitle} has been received (ref {reference}). Our team
-                    will contact you about the next step.
+                    {tx("Your request for")} {tx(serviceTitle)} {tx("has been received (ref")}{" "}
+                    {reference}
+                    {tx("). Our team will contact you about the next step.")}
                   </DialogDescription>
                 </DialogHeader>
                 <div className="mt-5 flex flex-wrap gap-3">
@@ -135,10 +144,11 @@ export function ServiceRequestDialog({
                     rel="noopener noreferrer"
                     className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
                   >
-                    <MessageCircle className="size-4" aria-hidden="true" /> Continue on WhatsApp
+                    <MessageCircle className="size-4" aria-hidden="true" />{" "}
+                    {tx("Continue on WhatsApp")}
                   </a>
                   <Button variant="outline" onClick={() => setOpen(false)}>
-                    Close
+                    {tx("Close")}
                   </Button>
                 </div>
               </div>
@@ -147,15 +157,19 @@ export function ServiceRequestDialog({
         ) : (
           <>
             <DialogHeader>
-              <DialogTitle>Request {serviceTitle}</DialogTitle>
+              <DialogTitle>
+                {tx("Request")} {tx(serviceTitle)}
+              </DialogTitle>
               <DialogDescription>
-                Tell us where and what you need — we'll confirm scope and pricing with you directly.
+                {tx(
+                  "Tell us where and what you need — we'll confirm scope and pricing with you directly.",
+                )}
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-2 space-y-5">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <Label htmlFor="sr-name">Name *</Label>
+                  <Label htmlFor="sr-name">{tx("Name *")}</Label>
                   <Input
                     id="sr-name"
                     className="mt-1.5"
@@ -168,7 +182,7 @@ export function ServiceRequestDialog({
                   ) : null}
                 </div>
                 <div>
-                  <Label htmlFor="sr-phone">Phone *</Label>
+                  <Label htmlFor="sr-phone">{tx("Phone *")}</Label>
                   <Input
                     id="sr-phone"
                     type="tel"
@@ -183,7 +197,7 @@ export function ServiceRequestDialog({
                   ) : null}
                 </div>
                 <div>
-                  <Label htmlFor="sr-email">Email</Label>
+                  <Label htmlFor="sr-email">{tx("Email")}</Label>
                   <Input
                     id="sr-email"
                     type="email"
@@ -198,7 +212,7 @@ export function ServiceRequestDialog({
                   ) : null}
                 </div>
                 <div>
-                  <Label htmlFor="sr-location">Location *</Label>
+                  <Label htmlFor="sr-location">{tx("Location *")}</Label>
                   <Input
                     id="sr-location"
                     className="mt-1.5"
@@ -212,31 +226,42 @@ export function ServiceRequestDialog({
                   ) : null}
                 </div>
                 <div>
-                  <Label htmlFor="sr-date">Preferred Date</Label>
-                  <Input id="sr-date" type="date" className="mt-1.5" {...register("preferredDate")} />
+                  <Label htmlFor="sr-date">{tx("Preferred Date")}</Label>
+                  <Input
+                    id="sr-date"
+                    type="date"
+                    className="mt-1.5"
+                    {...register("preferredDate")}
+                  />
                 </div>
                 <div>
-                  <Label htmlFor="sr-contact">Preferred Contact Method *</Label>
+                  <Label htmlFor="sr-contact">{tx("Preferred Contact Method *")}</Label>
                   <Select
                     value={contactMethod}
                     onValueChange={(v) => setValue("contactMethod", v, { shouldValidate: true })}
                   >
-                    <SelectTrigger id="sr-contact" className="mt-1.5" aria-invalid={!!errors.contactMethod}>
+                    <SelectTrigger
+                      id="sr-contact"
+                      className="mt-1.5"
+                      aria-invalid={!!errors.contactMethod}
+                    >
                       <SelectValue placeholder="Select an option" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="phone">Phone</SelectItem>
-                      <SelectItem value="whatsapp">WhatsApp</SelectItem>
-                      <SelectItem value="email">Email</SelectItem>
+                      <SelectItem value="phone">{tx("Phone")}</SelectItem>
+                      <SelectItem value="whatsapp">{tx("WhatsApp")}</SelectItem>
+                      <SelectItem value="email">{tx("Email")}</SelectItem>
                     </SelectContent>
                   </Select>
                   {errors.contactMethod ? (
-                    <p className="mt-1.5 text-xs text-destructive">{errors.contactMethod.message}</p>
+                    <p className="mt-1.5 text-xs text-destructive">
+                      {errors.contactMethod.message}
+                    </p>
                   ) : null}
                 </div>
               </div>
               <div>
-                <Label htmlFor="sr-details">Tell Us About the Job *</Label>
+                <Label htmlFor="sr-details">{tx("Tell Us About the Job *")}</Label>
                 <Textarea
                   id="sr-details"
                   className="mt-1.5"
@@ -255,7 +280,7 @@ export function ServiceRequestDialog({
                 disabled={isSubmitting}
                 className="h-12 w-full text-sm font-bold uppercase tracking-wide"
               >
-                {isSubmitting ? "Submitting..." : "Submit Request"}
+                {isSubmitting ? tx("Submitting...") : tx("Submit Request")}
               </Button>
             </form>
           </>

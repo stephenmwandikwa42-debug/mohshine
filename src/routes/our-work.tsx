@@ -3,6 +3,7 @@ import { Camera } from "lucide-react";
 
 import { CTABand, InfoCard, PageHero, Section, SectionHead } from "@/components/site/ui";
 import { heroImages } from "@/lib/images";
+import { useText } from "@/lib/content";
 
 export const Route = createFileRoute("/our-work")({
   head: () => ({
@@ -45,6 +46,7 @@ const recordFields = [
 ];
 
 function Page() {
+  const tx = useText();
   return (
     <>
       <PageHero
@@ -68,7 +70,7 @@ function Page() {
               key={category}
               className="rounded-md bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground"
             >
-              {category}
+              {tx(category)}
             </li>
           ))}
         </ul>
@@ -76,12 +78,12 @@ function Page() {
         <div className="mt-10 rounded-lg border border-dashed border-border bg-card p-8 text-center shadow-card">
           <Camera className="mx-auto size-8 text-primary" aria-hidden="true" />
           <h3 className="mt-4 font-display text-xl font-bold text-foreground">
-            Project Photographs Being Prepared
+            {tx("Project Photographs Being Prepared")}
           </h3>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            We are collecting before and after photographs from recent assignments, with client
-            permission, before publishing them here. If you would like to see examples of work
-            similar to your own requirement, ask us and we will share what is available.
+            {tx(
+              "We are collecting before and after photographs from recent assignments, with client permission, before publishing them here. If you would like to see examples of work similar to your own requirement, ask us and we will share what is available.",
+            )}
           </p>
         </div>
       </Section>
@@ -96,32 +98,34 @@ function Page() {
           <InfoCard title="Details Recorded">
             <ul className="space-y-2">
               {recordFields.map((field) => (
-                <li key={field}>• {field}</li>
+                <li key={field}>• {tx(field)}</li>
               ))}
             </ul>
           </InfoCard>
           <InfoCard title="Example Structure">
             <dl className="space-y-3">
               <div>
-                <dt className="font-semibold text-foreground">Project</dt>
-                <dd>Post-Construction Cleaning</dd>
+                <dt className="font-semibold text-foreground">{tx("Project")}</dt>
+                <dd>{tx("Post-Construction Cleaning")}</dd>
               </div>
               <div>
-                <dt className="font-semibold text-foreground">Property</dt>
-                <dd>Residential house</dd>
+                <dt className="font-semibold text-foreground">{tx("Property")}</dt>
+                <dd>{tx("Residential house")}</dd>
               </div>
               <div>
-                <dt className="font-semibold text-foreground">Challenge</dt>
+                <dt className="font-semibold text-foreground">{tx("Challenge")}</dt>
                 <dd>
-                  Fine construction dust and surface residue remained after building work was
-                  completed.
+                  {tx(
+                    "Fine construction dust and surface residue remained after building work was completed.",
+                  )}
                 </dd>
               </div>
               <div>
-                <dt className="font-semibold text-foreground">Work</dt>
+                <dt className="font-semibold text-foreground">{tx("Work")}</dt>
                 <dd>
-                  The team cleaned floors, windows, fittings, cabinetry and finished surfaces before
-                  occupation.
+                  {tx(
+                    "The team cleaned floors, windows, fittings, cabinetry and finished surfaces before occupation.",
+                  )}
                 </dd>
               </div>
             </dl>

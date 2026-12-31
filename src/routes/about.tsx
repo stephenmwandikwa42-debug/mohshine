@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { heroImages } from "@/lib/images";
 import { CTABand, InfoCard, PageHero, Section, SectionHead } from "@/components/site/ui";
+import { useText } from "@/lib/content";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -51,6 +52,7 @@ const values = [
 ];
 
 function Page() {
+  const tx = useText();
   return (
     <>
       <PageHero
@@ -65,26 +67,34 @@ function Page() {
         <SectionHead eyebrow="Company" title="Who We Are" />
         <div className="mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground">
           <p>
-            MOH SHINE helps homeowners, businesses, institutions and property managers maintain
-            cleaner and more manageable spaces.
+            {tx(
+              "MOH SHINE helps homeowners, businesses, institutions and property managers maintain cleaner and more manageable spaces.",
+            )}
           </p>
           <p>
-            Our work ranges from individual home cleaning to commercial contracts, industrial
-            cleaning, pest control, cleaning staff supply and relocation support.
+            {tx(
+              "Our work ranges from individual home cleaning to commercial contracts, industrial cleaning, pest control, cleaning staff supply and relocation support.",
+            )}
           </p>
-          <p>Because these requirements often overlap, MOH SHINE brings them together under one company.</p>
+          <p>
+            {tx(
+              "Because these requirements often overlap, MOH SHINE brings them together under one company.",
+            )}
+          </p>
         </div>
       </Section>
 
       <Section tone="muted">
         <div className="grid gap-8 lg:grid-cols-2">
           <InfoCard title="Mission">
-            To provide dependable cleaning, hygiene and facility-support services that help
-            clients maintain clean, safe and well-managed environments.
+            {tx(
+              "To provide dependable cleaning, hygiene and facility-support services that help clients maintain clean, safe and well-managed environments.",
+            )}
           </InfoCard>
           <InfoCard title="Vision">
-            To build a trusted service company known for reliable cleaning, pest control,
-            staffing, cleaning products and facility-support solutions.
+            {tx(
+              "To build a trusted service company known for reliable cleaning, pest control, staffing, cleaning products and facility-support solutions.",
+            )}
           </InfoCard>
         </div>
       </Section>
@@ -94,7 +104,7 @@ function Page() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {values.map((item) => (
             <InfoCard key={item.title} title={item.title}>
-              {item.text}
+              {tx(item.text)}
             </InfoCard>
           ))}
         </div>

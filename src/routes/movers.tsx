@@ -9,6 +9,7 @@ import {
   Section,
   SectionHead,
 } from "@/components/site/ui";
+import { useText } from "@/lib/content";
 
 export const Route = createFileRoute("/movers")({
   head: () => ({
@@ -116,6 +117,7 @@ const quoteQuestions = [
 ];
 
 function Page() {
+  const tx = useText();
   return (
     <>
       <PageHero
@@ -134,21 +136,25 @@ function Page() {
         />
         <div className="mt-10 grid gap-12 lg:grid-cols-2">
           <div id="domestic-movers" className="scroll-mt-32">
-            <h2 className="font-display text-2xl font-bold text-primary-dark">Domestic Movers</h2>
+            <h2 className="font-display text-2xl font-bold text-primary-dark">
+              {tx("Domestic Movers")}
+            </h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {domesticMoves.map((item) => (
                 <div key={item.title} id={item.id} className="scroll-mt-32">
-                  <InfoCard title={item.title}>{item.text}</InfoCard>
+                  <InfoCard title={item.title}>{tx(item.text)}</InfoCard>
                 </div>
               ))}
             </div>
           </div>
           <div id="industrial-movers" className="scroll-mt-32">
-            <h2 className="font-display text-2xl font-bold text-primary-dark">Industrial Movers</h2>
+            <h2 className="font-display text-2xl font-bold text-primary-dark">
+              {tx("Industrial Movers")}
+            </h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {industrialMoves.map((item) => (
                 <div key={item.title} id={item.id} className="scroll-mt-32">
-                  <InfoCard title={item.title}>{item.text}</InfoCard>
+                  <InfoCard title={item.title}>{tx(item.text)}</InfoCard>
                 </div>
               ))}
             </div>
@@ -165,7 +171,7 @@ function Page() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {movingOptions.map((option) => (
             <InfoCard key={option.title} title={option.title}>
-              {option.text}
+              {tx(option.text)}
             </InfoCard>
           ))}
         </div>
@@ -180,7 +186,7 @@ function Page() {
         <ul className="mt-8 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {quoteQuestions.map((question) => (
             <li key={question} className="text-sm leading-relaxed text-foreground">
-              • {question}
+              • {tx(question)}
             </li>
           ))}
         </ul>

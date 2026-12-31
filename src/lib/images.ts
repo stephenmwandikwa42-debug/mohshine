@@ -128,7 +128,10 @@ export const industryImages: Record<string, Picture> = {
   Offices: { src: indOffices, alt: "Cleaner wiping desks in a bright open-plan office" },
   Factories: { src: indFactories, alt: "Worker washing down the floor of a production facility" },
   Warehouses: { src: indWarehouses, alt: "Worker sweeping an aisle between warehouse racking" },
-  Construction: { src: indConstruction, alt: "Apartment building under construction with scaffolding" },
+  Construction: {
+    src: indConstruction,
+    alt: "Apartment building under construction with scaffolding",
+  },
   "Property Management": {
     src: indProperty,
     alt: "Caretaker cleaning the courtyard of a residential apartment block",
@@ -144,21 +147,33 @@ export const industryImages: Record<string, Picture> = {
 
 /** Photo for each product category, keyed by the category title. */
 export const productImages: Record<string, Picture> = {
-  "Multipurpose Cleaner": { src: prodDisinfectant, alt: "Containers of multipurpose cleaner with a mop and bucket" },
+  "Multipurpose Cleaner": {
+    src: prodDisinfectant,
+    alt: "Containers of multipurpose cleaner with a mop and bucket",
+  },
   "Dishwashing Liquid": { src: prodLiquidSoap, alt: "Bottles of dishwashing liquid" },
   "Hand Wash": { src: prodLiquidSoap, alt: "Bottles of liquid hand wash" },
-  "Floor Cleaner": { src: prodDisinfectant, alt: "Floor cleaner containers beside a mop and bucket" },
+  "Floor Cleaner": {
+    src: prodDisinfectant,
+    alt: "Floor cleaner containers beside a mop and bucket",
+  },
   "Toilet Cleaner": { src: prodHygiene, alt: "Washroom hygiene supplies on a shelf" },
   "Glass Cleaner": { src: prodLiquidSoap, alt: "Spray bottles of glass cleaner" },
   Degreaser: { src: prodIndustrial, alt: "Drums of heavy duty degreaser in a store room" },
   Disinfectant: { src: prodDisinfectant, alt: "Containers of disinfectant on a tiled floor" },
   "Laundry Products": { src: prodLiquidSoap, alt: "Containers of laundry cleaning liquid" },
-  "Heavy-Duty Cleaner": { src: prodIndustrial, alt: "Industrial cleaning chemicals stored in drums" },
+  "Heavy-Duty Cleaner": {
+    src: prodIndustrial,
+    alt: "Industrial cleaning chemicals stored in drums",
+  },
   "Heavy-Duty Cleaning Products": {
     src: prodIndustrial,
     alt: "Industrial cleaning chemicals stored in drums",
   },
-  "Washroom Hygiene": { src: prodHygiene, alt: "Toilet rolls, paper towels and dispensers on a shelf" },
+  "Washroom Hygiene": {
+    src: prodHygiene,
+    alt: "Toilet rolls, paper towels and dispensers on a shelf",
+  },
 };
 
 /** Photo for each stored product, keyed by its image key in the database. */
@@ -189,8 +204,13 @@ export const placeImages: Record<string, Picture> = {
   },
 };
 
-/** Best photo for a stored product: matched by name first, then by its image key. */
-export function productPicture(product: { name: string; image_key: string }): Picture {
+/** Best photo for a stored product: its own upload first, then by name, then by its image key. */
+export function productPicture(product: {
+  name: string;
+  image_key: string;
+  image_url: string | null;
+}): Picture {
+  if (product.image_url) return { src: product.image_url, alt: product.name };
   return (
     productImages[product.name] ??
     productImageByKey[product.image_key] ?? { src: prodHygiene, alt: "Cleaning products" }

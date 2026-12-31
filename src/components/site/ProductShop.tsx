@@ -4,24 +4,11 @@ import { useState } from "react";
 
 import { formatKes, useCart } from "@/lib/cart";
 import { productPicture } from "@/lib/images";
+import { productAreas } from "@/lib/product-areas";
 import type { ProductRow } from "@/lib/shop.functions";
-import { whatsappLink } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
-/** Where each product is used. A product missing from this list still shows under "All products". */
-const areas: { label: string; slugs: string[] }[] = [
-  {
-    label: "Kitchen",
-    slugs: ["dishwashing-liquid", "multipurpose-cleaner", "degreaser", "disinfectant"],
-  },
-  { label: "Washrooms", slugs: ["toilet-cleaner", "hand-wash", "disinfectant"] },
-  {
-    label: "Floors & surfaces",
-    slugs: ["floor-cleaner", "multipurpose-cleaner", "glass-cleaner", "disinfectant"],
-  },
-  { label: "Laundry", slugs: ["laundry-products"] },
-  { label: "Factory & workshop", slugs: ["degreaser", "heavy-duty-cleaner"] },
-];
+import { cn } from "@/lib/utils";
+import { Img, useSite, useText } from "@/lib/content";
 
 type Sort = "range" | "low" | "high";
 
@@ -36,6 +23,7 @@ function matches(product: ProductRow, query: string) {
 }
 
 function ProductCard({ product }: { product: ProductRow }) {
+  const tx = useText();
   const cart = useCart();
   const picture = productPicture(product);
   const price = Number(product.price_kes);
@@ -50,7 +38,7 @@ function ProductCard({ product }: { product: ProductRow }) {
         aria-hidden="true"
         className="relative block"
       >
-        <img
+        <Img
           src={picture.src}
           alt=""
           width={900}
@@ -85,7 +73,7 @@ function ProductCard({ product }: { product: ProductRow }) {
             aria-label={`Details for ${product.name}`}
             className="text-sm font-bold text-primary hover:text-primary-dark"
           >
-            View details
+            {tx("View details")}
           </Link>
         </div>
         {inBasket > 0 ? (
@@ -99,7 +87,7 @@ function ProductCard({ product }: { product: ProductRow }) {
               −
             </button>
             <span className="text-sm font-bold text-primary-dark" aria-live="polite">
-              {inBasket} in basket
+              {inBasket} {tx("in basket")}
             </span>
             <button
               type="button"
@@ -124,7 +112,7 @@ function ProductCard({ product }: { product: ProductRow }) {
             }
             className="mt-4 inline-flex h-11 items-center justify-center gap-2 rounded-md bg-brand-red px-5 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
           >
-            <ShoppingCart className="size-4" aria-hidden="true" /> Add to basket
+            <ShoppingCart className="size-4" aria-hidden="true" /> {tx("Add to basket")}
           </button>
         )}
       </div>
@@ -133,17 +121,21 @@ function ProductCard({ product }: { product: ProductRow }) {
 }
 
 export function ProductShop({ products }: { products: ProductRow[] }) {
+  const tx = useText();
+  const { whatsappLink } = useSite();
   const [area, setArea] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("range");
 
-  const slugs = areas.find((item) => item.label === area)?.slugs;
   const shown = products
-    .filter((product) => !slugs || slugs.includes(product.slug))
+    .filter((product) => !area || product.areas.includes(area))
     .filter((product) => !query.trim() || matches(product, query.trim()));
   if (sort !== "range") {
     shown.sort((a, b) => (Number(a.price_kes) - Number(b.price_kes)) * (sort === "low" ? 1 : -1));
   }
+
+  // Only offer filters that lead somewhere.
+  const areas = productAreas.filter((label) => products.some((p) => p.areas.includes(label)));
 
   const pill = (on: boolean) =>
     cn(
@@ -165,27 +157,27 @@ export function ProductShop({ products }: { products: ProductRow[] }) {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            aria-label="Search products"
-            placeholder="Search by product or job, e.g. grease, tiles, mirrors"
+            aria-label={tx("Search products")}
+            placeholder={tx("Search by product or job, e.g. grease, tiles, mirrors")}
             className="h-12 w-full rounded-md border border-input bg-background pl-11 pr-3.5 text-base text-foreground outline-none transition-colors focus:border-primary sm:text-sm"
           />
         </div>
         <select
           value={sort}
           onChange={(event) => setSort(event.target.value as Sort)}
-          aria-label="Sort products"
+          aria-label={tx("Sort products")}
           className="h-12 rounded-md border border-input bg-background px-3.5 text-base font-semibold text-foreground outline-none focus:border-primary sm:text-sm"
         >
-          <option value="range">Our range</option>
-          <option value="low">Price: low to high</option>
-          <option value="high">Price: high to low</option>
+          <option value="range">{tx("Our range")}</option>
+          <option value="low">{tx("Price: low to high")}</option>
+          <option value="high">{tx("Price: high to low")}</option>
         </select>
       </div>
 
       <div
         className="mt-4 flex flex-wrap gap-2"
         role="group"
-        aria-label="Filter by where you use it"
+        aria-label={tx("Filter by where you use it")}
       >
         <button
           type="button"
@@ -193,25 +185,25 @@ export function ProductShop({ products }: { products: ProductRow[] }) {
           onClick={() => setArea(null)}
           className={pill(area === null)}
         >
-          All products
+          {tx("All products")}
         </button>
-        {areas.map((item) => (
+        {areas.map((label) => (
           <button
-            key={item.label}
+            key={label}
             type="button"
-            aria-pressed={area === item.label}
-            onClick={() => setArea(item.label)}
-            className={pill(area === item.label)}
+            aria-pressed={area === label}
+            onClick={() => setArea(label)}
+            className={pill(area === label)}
           >
-            {item.label}
+            {tx(label)}
           </button>
         ))}
       </div>
 
       <p className="mt-5 text-sm text-muted-foreground" aria-live="polite">
-        {shown.length} {shown.length === 1 ? "product" : "products"}
+        {shown.length} {shown.length === 1 ? tx("product") : tx("products")}
         {products.some((product) => !product.price_confirmed)
-          ? ". Prices are indicative and confirmed with you before delivery."
+          ? tx(". Prices are indicative and confirmed with you before delivery.")
           : ""}
       </p>
 
@@ -223,9 +215,13 @@ export function ProductShop({ products }: { products: ProductRow[] }) {
         </ul>
       ) : (
         <div className="mt-5 rounded-lg border border-border bg-secondary p-8 text-center">
-          <p className="font-display text-lg font-bold text-foreground">No product matches that</p>
+          <p className="font-display text-lg font-bold text-foreground">
+            {tx("No product matches that")}
+          </p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Try another word, or tell us what you are cleaning and we will suggest a product.
+            {tx(
+              "Try another word, or tell us what you are cleaning and we will suggest a product.",
+            )}
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <button
@@ -236,7 +232,7 @@ export function ProductShop({ products }: { products: ProductRow[] }) {
               }}
               className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
             >
-              Show all products
+              {tx("Show all products")}
             </button>
             <a
               href={whatsappLink("Hello MOH SHINE, which cleaning product should I use for ____?")}
@@ -244,7 +240,7 @@ export function ProductShop({ products }: { products: ProductRow[] }) {
               rel="noopener noreferrer"
               className="inline-flex h-11 items-center gap-2 rounded-md border border-border bg-card px-5 text-sm font-semibold"
             >
-              <MessageCircle className="size-4" aria-hidden="true" /> Ask on WhatsApp
+              <MessageCircle className="size-4" aria-hidden="true" /> {tx("Ask on WhatsApp")}
             </a>
           </div>
         </div>
@@ -255,6 +251,8 @@ export function ProductShop({ products }: { products: ProductRow[] }) {
 
 /** Stays in view while shopping, once something is in the basket. */
 export function BasketBar() {
+  const tx = useText();
+  const { whatsappLink } = useSite();
   const { lines, count, total } = useCart();
   if (count === 0) return null;
 
@@ -267,7 +265,7 @@ export function BasketBar() {
     <div className="sticky bottom-0 z-30 border-t border-border bg-background shadow-lift">
       <div className="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 pr-22 sm:pr-24">
         <p className="text-sm font-semibold text-foreground" aria-live="polite">
-          {count} {count === 1 ? "item" : "items"}
+          {count} {count === 1 ? tx("item") : tx("items")}
           <span className="ml-2 font-display text-lg font-extrabold text-primary">
             {formatKes(total)}
           </span>
@@ -281,14 +279,15 @@ export function BasketBar() {
           >
             <MessageCircle className="size-4" aria-hidden="true" />
             <span>
-              <span className="hidden sm:inline">Order on </span>WhatsApp
+              <span className="hidden sm:inline">{tx("Order on")} </span>
+              {tx("WhatsApp")}
             </span>
           </a>
           <Link
             to="/checkout"
             className="inline-flex h-11 items-center rounded-md bg-brand-red px-5 text-sm font-bold text-brand-red-foreground hover:bg-brand-red/90"
           >
-            Checkout
+            {tx("Checkout")}
           </Link>
         </div>
       </div>
