@@ -1,26 +1,21 @@
-# Exactly As Shown
+# Moh-Shine Cleaners, Movers & Fumigation
 
-Implement exactly the screenshot and nothing else
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://mohshine.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/00585aff-6db0-4e11-b3ca-63cdc69e51a8).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+TanStack Start (React) site, hosted on Vercel with a Supabase database.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+cp .env.example .env   # fill in the values
+bun run dev
 ```
+
+## Database
+
+Migrations are in `supabase/migrations`. The `drizzle` folder is history from the
+original Lovable project and is not used to change this database.
+
+## Environment variables
+
+See `.env.example`. `SUPABASE_SERVICE_ROLE_KEY` is a server-only secret: bookings,
+orders and service requests fail without it.

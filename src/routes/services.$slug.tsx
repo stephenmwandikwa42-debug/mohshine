@@ -16,7 +16,7 @@ export const Route = createFileRoute("/services/$slug")({
       return { meta: [{ title: "Service Not Found | MOH SHINE" }, { name: "robots", content: "noindex" }] };
     }
     const title = `${loaderData.title} | MOH SHINE`;
-    const url = `https://mohshine.lovable.app/services/${loaderData.slug}`;
+    const url = `${import.meta.env["VITE_SITE_URL"] ?? ""}/services/${loaderData.slug}`;
     return {
       meta: [
         { title },
