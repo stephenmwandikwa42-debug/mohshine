@@ -92,7 +92,7 @@ function Page() {
         <div className="mt-10 grid gap-10 lg:grid-cols-2">
           <ul className="grid gap-2.5">
             {removedItems.map((item) => (
-              <li key={item} className="text-base leading-relaxed text-foreground">
+              <li key={item} className="text-sm leading-relaxed text-foreground">
                 • {item}
               </li>
             ))}
@@ -101,7 +101,7 @@ function Page() {
             <p className="text-sm font-semibold text-foreground">Cleaning may cover:</p>
             <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {coverage.map((item) => (
-                <li key={item} className="text-base leading-relaxed text-muted-foreground">
+                <li key={item} className="text-sm leading-relaxed text-muted-foreground">
                   • {item}
                 </li>
               ))}

@@ -19,10 +19,7 @@ export const Route = createFileRoute("/cleaning/domestic")({
         content:
           "Domestic cleaning for houses, apartments and rental properties, including routine, deep, move-in and move-out cleaning from MOH SHINE.",
       },
-      {
-        property: "og:title",
-        content: "Domestic Cleaning | Moh-Shine Cleaners Movers & Fumigation",
-      },
+      { property: "og:title", content: "Domestic Cleaning | Moh-Shine Cleaners Movers & Fumigation" },
       {
         property: "og:description",
         content:

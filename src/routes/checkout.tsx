@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { CTABand, PageHero, Section, SectionHead } from "@/components/site/ui";
 import { formatKes, useCart } from "@/lib/cart";
+import { heroImages } from "@/lib/images";
 import { createOrder } from "@/lib/shop.functions";
 import { site } from "@/lib/site";
 
@@ -68,7 +69,8 @@ function Page() {
   return (
     <>
       <PageHero
-        compact
+        image={heroImages.products.src}
+        imageAlt={heroImages.products.alt}
         eyebrow="Checkout"
         title="Your Order"
         intro="Review the products in your basket, add your delivery details and place the order. Payment is completed by M-Pesa."
@@ -77,13 +79,12 @@ function Page() {
       <Section>
         {placed ? (
           <div className="mx-auto max-w-2xl rounded-lg border border-primary/30 bg-secondary p-8 text-center shadow-card">
-            <h2 className="font-display text-2xl font-semibold text-foreground">Order placed</h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Your order reference is{" "}
-              <span className="font-semibold text-primary">{placed.reference}</span> for a total of{" "}
-              <span className="font-semibold">{formatKes(placed.total)}</span>.
+            <h2 className="font-display text-2xl font-extrabold text-foreground">Order placed</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Your order reference is <span className="font-bold text-primary">{placed.reference}</span>{" "}
+              for a total of <span className="font-bold">{formatKes(placed.total)}</span>.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               Payment is by M-Pesa. Our team will call you on the number you provided to confirm the
               order and send the M-Pesa payment request. The order is dispatched once payment is
               received.
@@ -91,7 +92,7 @@ function Page() {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <a
                 href={site.phoneHref}
-                className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground"
+                className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground"
               >
                 Call {site.phoneDisplay}
               </a>
@@ -105,15 +106,13 @@ function Page() {
           </div>
         ) : cart.lines.length === 0 ? (
           <div className="mx-auto max-w-xl rounded-lg border border-border bg-card p-8 text-center shadow-card">
-            <h2 className="font-display text-xl font-semibold text-foreground">
-              Your basket is empty
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+            <h2 className="font-display text-xl font-bold text-foreground">Your basket is empty</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Browse the cleaning detergents and hygiene products and add what you need.
             </p>
             <Link
               to="/products"
-              className="mt-6 inline-flex h-11 items-center rounded-md bg-brand-red px-6 text-sm font-semibold text-brand-red-foreground"
+              className="mt-6 inline-flex h-11 items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground"
             >
               Shop products
             </Link>
@@ -121,7 +120,7 @@ function Page() {
         ) : (
           <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
             <div className="rounded-lg border border-border bg-card p-6 shadow-card">
-              <h2 className="font-display text-xl font-semibold text-foreground">Your basket</h2>
+              <h2 className="font-display text-xl font-bold text-foreground">Your basket</h2>
               <ul className="mt-6 divide-y divide-border">
                 {cart.lines.map((line) => (
                   <li key={line.slug} className="flex items-start gap-4 py-4">
@@ -135,25 +134,23 @@ function Page() {
                           type="button"
                           aria-label={`Reduce ${line.name}`}
                           onClick={() => cart.setQuantity(line.slug, line.quantity - 1)}
-                          className="h-full w-9 font-semibold"
+                          className="h-full w-9 font-bold"
                         >
                           −
                         </button>
-                        <span className="w-9 text-center text-sm font-semibold">
-                          {line.quantity}
-                        </span>
+                        <span className="w-9 text-center text-sm font-bold">{line.quantity}</span>
                         <button
                           type="button"
                           aria-label={`Increase ${line.name}`}
                           onClick={() => cart.setQuantity(line.slug, line.quantity + 1)}
-                          className="h-full w-9 font-semibold"
+                          className="h-full w-9 font-bold"
                         >
                           +
                         </button>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="font-semibold text-foreground">
+                      <p className="font-bold text-foreground">
                         {formatKes(line.price * line.quantity)}
                       </p>
                       <button
@@ -168,8 +165,8 @@ function Page() {
                 ))}
               </ul>
               <div className="mt-5 flex items-center justify-between border-t border-border pt-5">
-                <span className="font-display text-lg font-semibold text-foreground">Total</span>
-                <span className="font-display text-2xl font-semibold text-primary">
+                <span className="font-display text-lg font-bold text-foreground">Total</span>
+                <span className="font-display text-2xl font-extrabold text-primary">
                   {formatKes(cart.total)}
                 </span>
               </div>
@@ -178,10 +175,7 @@ function Page() {
               </p>
             </div>
 
-            <form
-              onSubmit={onSubmit}
-              className="rounded-lg border border-border bg-card p-6 shadow-card sm:p-8"
-            >
+            <form onSubmit={onSubmit} className="rounded-lg border border-border bg-card p-6 shadow-card sm:p-8">
               <SectionHead eyebrow="Delivery Details" title="Where Should We Deliver?" />
               <div className="mt-8 grid gap-5 sm:grid-cols-2">
                 <div>
@@ -234,7 +228,7 @@ function Page() {
                 </div>
               </div>
 
-              <div className="mt-6 rounded-md border border-border bg-secondary p-4 text-base leading-relaxed text-muted-foreground">
+              <div className="mt-6 rounded-md border border-border bg-secondary p-4 text-sm leading-relaxed text-muted-foreground">
                 <p className="font-semibold text-foreground">Payment by M-Pesa</p>
                 <p className="mt-1.5">
                   Place the order now and our team calls you to confirm it and send the M-Pesa
@@ -245,7 +239,7 @@ function Page() {
               <button
                 type="submit"
                 disabled={pending}
-                className="mt-6 inline-flex h-12 items-center rounded-md bg-brand-red px-7 text-sm font-semibold text-brand-red-foreground transition-colors hover:bg-brand-red/90 disabled:opacity-60"
+                className="mt-6 inline-flex h-12 items-center rounded-md bg-brand-red px-7 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90 disabled:opacity-60"
               >
                 {pending ? "Placing order…" : `Place order · ${formatKes(cart.total)}`}
               </button>

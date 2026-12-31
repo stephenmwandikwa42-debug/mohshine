@@ -1,13 +1,29 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Plus } from "lucide-react";
+import {
+  ArrowRight,
+  Boxes,
+  Building2,
+  ClipboardCheck,
+  CalendarClock,
+  House,
+  Sparkles,
+  Users,
+  Layers,
+  ListChecks,
+  ShieldCheck,
+  MessageCircle,
+} from "lucide-react";
 
-import { HeroWipe } from "@/components/site/HeroWipe";
-import { JobPlanner } from "@/components/site/JobPlanner";
-import { ServiceDirectory } from "@/components/site/ServiceDirectory";
-import { CTABand } from "@/components/site/ui";
-import { heroImages, industryImages, productImages } from "@/lib/images";
-import { packages, serviceExtras } from "@/lib/service-extras";
-import { industries, site } from "@/lib/site";
+import { heroImages, industryImages, serviceImages } from "@/lib/images";
+import { industries, services, site, whatsappLink } from "@/lib/site";
+import {
+  CTABand,
+  CheckList,
+  LinkCard,
+  Section,
+  SectionHead,
+} from "@/components/site/ui";
+import { PackagesSection, ServiceFinder } from "@/components/site/ServiceFinder";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,222 +45,655 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const productPicks = [
-  { name: "Floor Cleaner", slug: "floor-cleaner" },
-  { name: "Dishwashing Liquid", slug: "dishwashing-liquid" },
-  { name: "Toilet Cleaner", slug: "toilet-cleaner" },
-  { name: "Degreaser", slug: "degreaser" },
+const packages = [
+  {
+    title: "Fresh Start",
+    suitable: "People moving into another home.",
+    includes: ["Moving", "Move-In Cleaning", "Optional Fumigation"],
+    cta: "Plan Your Move",
+  },
+  {
+    title: "Complete Move",
+    suitable: "Clients leaving one property and moving into another.",
+    includes: ["Moving", "Move-Out Cleaning", "Move-In Cleaning"],
+    cta: "Get Moving Quote",
+  },
+  {
+    title: "Move Ready",
+    suitable: "Move your belongings and leave the property clean for handover.",
+    includes: ["Moving", "Move-Out Cleaning"],
+    cta: "Get Quote",
+  },
+  {
+    title: "Move, Clean & Fumigate",
+    suitable: "Prepare the new property before furniture and belongings are fully arranged.",
+    includes: ["Moving", "Move-In Cleaning", "Fumigation"],
+    cta: "Get Quote",
+  },
+  {
+    title: "Property Handover",
+    suitable: "Contractors, developers and homeowners.",
+    includes: ["Post-Construction Cleaning", "Final Detailing", "Optional Fumigation"],
+    cta: "Request Site Visit",
+  },
+  {
+    title: "Office Care",
+    suitable: "Offices and commercial premises with ongoing cleaning needs.",
+    includes: ["Scheduled Cleaning", "Cleaning Staff", "Cleaning Products", "Pest Control"],
+    cta: "Request Contract Quote",
+  },
+  {
+    title: "Factory Care",
+    suitable: "Factories and production facilities.",
+    includes: [
+      "Industrial Cleaning",
+      "Cleaning Staff",
+      "Pest Control",
+      "Industrial Cleaning Products",
+    ],
+    cta: "Discuss Facility Needs",
+  },
 ];
 
-const faqs = [
-  serviceExtras.Cleaning.faqs[2],
-  serviceExtras.Cleaning.faqs[0],
-  serviceExtras["Domestic Movers"].faqs[0],
-  serviceExtras.Fumigation.faqs[0],
-  serviceExtras.Fumigation.faqs[2],
-  serviceExtras.Cleaning.faqs[1],
-].filter((faq) => faq !== undefined);
+const whyUs = [
+  {
+    icon: ClipboardCheck,
+    title: "Site Assessment",
+    text: "We can visit larger jobs first, so we bring the right team, equipment and products.",
+  },
+  {
+    icon: Users,
+    title: "Trained Teams",
+    text: "We choose the team to suit your property and the type of work.",
+  },
+  {
+    icon: CalendarClock,
+    title: "Flexible Scheduling",
+    text: "We work around your household routine, office hours, production schedule or handover date.",
+  },
+  {
+    icon: Layers,
+    title: "Multiple Services",
+    text: "Cleaning, fumigation, moving, staff and products from one company, with one point of contact.",
+  },
+  {
+    icon: ListChecks,
+    title: "Clear Scope",
+    text: "You know what is included, and what it costs, before we begin.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Quality Check",
+    text: "We review larger jobs before we finish, to catch any area that needs more attention.",
+  },
+];
 
-const h2 = "text-3xl font-semibold leading-[1.08] sm:text-4xl lg:text-5xl";
-const textLink =
-  "font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary";
+const steps = [
+  {
+    no: "01",
+    title: "Tell Us What You Need",
+    text: "Tell us the service, property type, location and the date you prefer.",
+  },
+  {
+    no: "02",
+    title: "Assessment",
+    text: "If the job needs it, we visit or ask for photos to understand the work.",
+  },
+  { no: "03", title: "Quotation", text: "You receive a price based on the actual work required." },
+  {
+    no: "04",
+    title: "Planning",
+    text: "We agree the date and organise the team and equipment.",
+  },
+  { no: "05", title: "Service", text: "Our team arrives and carries out the agreed work." },
+  { no: "06", title: "Review", text: "We go through the finished work with you before we leave." },
+];
+
+const productCategories = [
+  "Multipurpose Cleaner",
+  "Dishwashing Liquid",
+  "Hand Wash",
+  "Floor Cleaner",
+  "Toilet Cleaner",
+  "Glass Cleaner",
+  "Degreaser",
+  "Disinfectant",
+  "Laundry Products",
+  "Heavy-Duty Cleaning Products",
+];
+
+const heroServiceGroups = [
+  {
+    icon: House,
+    title: "Homes",
+    detail: "Domestic cleaning & movers",
+    to: "/cleaning/domestic",
+  },
+  {
+    icon: Building2,
+    title: "Workplaces",
+    detail: "Commercial cleaning & staff",
+    to: "/cleaning/commercial",
+  },
+  {
+    icon: Boxes,
+    title: "Large Sites",
+    detail: "Industrial & post-construction",
+    to: "/cleaning/industrial",
+  },
+  {
+    icon: Sparkles,
+    title: "Specialist Care",
+    detail: "Fumigation, specialist cleaning & products",
+    to: "/cleaning/specialist",
+  },
+] as const;
 
 function Home() {
   return (
     <>
-      <section>
-        <div className="container-page pb-10 pt-10 lg:pb-12 lg:pt-16">
-          <h1 className="text-[2.75rem] font-semibold leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[clamp(4.5rem,7.2vw,6.75rem)]">
-            Cleaned, fumigated <span className="lg:block">and moved by one team</span>
-          </h1>
-          <div className="mt-7 flex flex-col gap-7 lg:mt-9 lg:flex-row lg:items-center lg:justify-between">
-            <p className="max-w-[50ch] text-lg leading-relaxed text-muted-foreground lg:text-xl">
-              MOH SHINE looks after homes, workplaces and large facilities in Kenya, and makes the
-              cleaning products it uses.
-            </p>
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <Link to="/quote" className="btn bg-brand-red text-white hover:bg-[#b32226]">
-                Get a quote
-              </Link>
-              <Link
-                to="/booking"
-                className="btn border border-primary-dark text-primary-dark hover:bg-secondary"
-              >
-                Book a service
-              </Link>
+      {/* HERO */}
+      <section className="bg-secondary py-5 sm:py-8 lg:py-10">
+        <div className="container-page">
+          <div className="overflow-hidden rounded-lg border border-border bg-card shadow-lift lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(22rem,2fr)]">
+            <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-14 lg:py-14">
+              <p className="eyebrow">Cleaning, fumigation and moving in Kenya</p>
+              <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-[1.08] text-foreground sm:text-5xl">
+                Complete Cleaning.
+                <br />
+                <span className="text-primary">One Reliable Team.</span>
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                We clean, fumigate and move homes, offices and large facilities, and we make the cleaning products our teams use.
+              </p>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link
+                  to="/booking"
+                  className="inline-flex h-12 items-center rounded-md bg-primary-dark px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-dark/90"
+                >
+                  Book a Service
+                </Link>
+                <Link
+                  to="/quote"
+                  className="inline-flex h-12 items-center rounded-md border border-border bg-background px-6 text-sm font-bold text-foreground transition-colors hover:bg-secondary"
+                >
+                  Get a Quote
+                </Link>
+                <a
+                  href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ask about our services on WhatsApp"
+                  className="inline-flex size-12 items-center justify-center rounded-md border border-border text-primary-dark transition-colors hover:bg-secondary"
+                >
+                  <MessageCircle className="size-5" aria-hidden="true" />
+                </a>
+              </div>
+
+              <div className="mt-9 border-t border-border pt-6">
+                <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                  Our service range
+                </p>
+                <div className="mt-5 grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-4">
+                  {heroServiceGroups.map(({ icon: Icon, title, detail, to }) => (
+                    <Link key={title} to={to} className="group min-w-0">
+                      <Icon className="size-6 text-primary" strokeWidth={1.8} aria-hidden="true" />
+                      <span className="mt-2 block text-sm font-bold text-foreground group-hover:text-primary">
+                        {title}
+                      </span>
+                      <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                        {detail}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="relative min-h-72 overflow-hidden bg-primary-dark lg:min-h-[38rem]">
+              <img
+                src={heroImages.home.src}
+                alt={heroImages.home.alt}
+                width={1600}
+                height={1000}
+                className="absolute inset-0 size-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/80 via-primary-dark/10 to-transparent" aria-hidden="true" />
+              <div className="absolute inset-x-6 bottom-6 border-l-2 border-brand-gold pl-4 sm:inset-x-8 sm:bottom-8">
+                <p className="font-display text-lg font-bold text-primary-foreground">{site.tagline}</p>
+                <p className="mt-1 text-sm text-primary-foreground/80">
+                  Homes • Offices • Institutions • Industrial facilities
+                </p>
+              </div>
             </div>
           </div>
         </div>
-        <HeroWipe />
-        <p className="container-page pt-4 text-base text-muted-foreground">
-          Drag the blade to wipe the glass. {site.tagline}
-        </p>
       </section>
 
-      <ServiceDirectory />
+      {/* TRUST STRIP */}
+      <div className="border-y border-border bg-secondary">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-5 text-sm font-semibold text-foreground sm:px-6 lg:grid-cols-4">
+          {["Trained, uniformed teams", "Our own manufactured products", "Price confirmed before work", "Quick WhatsApp response"].map((t) => (
+            <li key={t} className="flex items-center gap-2">
+              <ShieldCheck className="size-4 shrink-0 text-primary" aria-hidden="true" />
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
 
-      <JobPlanner />
+      <ServiceFinder />
 
-      <section className="py-16 lg:py-28">
-        <div className="container-page">
-          <h2 className={`max-w-3xl ${h2}`}>Packages that save you a second call</h2>
-          <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {packages.map((pack) => (
-              <div key={pack.name} className="flex flex-col border-t-2 border-primary-dark pt-5">
-                <h3 className="text-2xl font-semibold">{pack.name.replace(/ Package$/, "")}</h3>
-                <p className="mt-1 text-muted-foreground">{pack.forWho}</p>
-                <ul className="mt-5 flex-1 divide-y divide-border border-y border-border">
-                  {pack.includes.map((item) => (
-                    <li key={item} className="py-3">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to="/quote"
-                  search={{
-                    service: "combined",
-                    property: pack.forWho,
-                    details: `${pack.name}: ${pack.includes.join(", ")}.`,
-                  }}
-                  hash="quote-form"
-                  className={`mt-5 ${textLink}`}
-                >
-                  Get a price for this package
-                </Link>
-              </div>
-            ))}
-          </div>
+      {/* SERVICES */}
+      <Section id="services">
+        <SectionHead
+          eyebrow="What We Do"
+          title="Services"
+          intro="Choose one service or combine several. We work in homes, offices, institutions, construction sites and factories."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((service) => (
+            <LinkCard
+              key={service.to}
+              {...service}
+              image={serviceImages[service.to]?.src}
+              imageAlt={serviceImages[service.to]?.alt}
+            />
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="bg-primary-dark text-white">
-        <div className="grid lg:grid-cols-2">
+      <PackagesSection />
+
+      {/* ABOUT */}
+      <Section tone="muted">
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <SectionHead
+              eyebrow="About Us"
+              title="One Company. Multiple Solutions."
+              intro="Moving house usually means calling a mover, a cleaner and a fumigator. With MOH SHINE you call once. We handle cleaning, pest control, moving, cleaning staff and cleaning products, and arrange them to work together."
+            />
+            <div className="mt-7 grid gap-5 sm:grid-cols-2">
+              <div className="rounded-lg border border-border bg-card p-5">
+                <h3 className="font-display text-sm font-bold uppercase tracking-wide text-primary">
+                  Someone moving home
+                </h3>
+                <CheckList
+                  className="mt-3"
+                  items={["Moving", "Move-out cleaning", "Move-in cleaning", "Fumigation"]}
+                />
+              </div>
+              <div className="rounded-lg border border-border bg-card p-5">
+                <h3 className="font-display text-sm font-bold uppercase tracking-wide text-primary">
+                  A factory
+                </h3>
+                <CheckList
+                  className="mt-3"
+                  items={[
+                    "Industrial cleaning",
+                    "Cleaning staff",
+                    "Pest control",
+                    "Cleaning products",
+                  ]}
+                />
+              </div>
+            </div>
+            <Link
+              to="/about"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
+            >
+              About Us <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
           <img
-            src={heroImages.industrial.src}
-            alt={heroImages.industrial.alt}
+            src={heroImages.about.src}
+            alt={heroImages.about.alt}
             width={1600}
             height={1000}
             loading="lazy"
-            className="h-80 w-full object-cover lg:h-full"
+            className="w-full rounded-lg object-cover shadow-lift"
           />
-          <div className="px-5 py-16 lg:py-28 lg:pl-20 lg:pr-[max(2.5rem,calc((100vw-84rem)/2+2.5rem))]">
-            <h2 className={h2}>Cleaning contracts for businesses and institutions</h2>
-            <p className="mt-5 max-w-[54ch] text-lg leading-relaxed text-white/80">
-              Set a schedule once. We can supply the cleaners, supervision, products and pest
-              control, and arrange work around office hours or production.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+        </div>
+      </Section>
+
+      {/* SERVICE BUNDLES */}
+      <Section>
+        <SectionHead
+          eyebrow="Service Packages"
+          title="Services That Work Together"
+          intro="Pick the package closest to your situation. We adjust it to your property and confirm the price before work starts."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {packages.map((pack) => (
+            <div
+              key={pack.title}
+              className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-card transition-shadow hover:shadow-lift"
+            >
+              <h3 className="font-display text-lg font-bold text-foreground">{pack.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{pack.suitable}</p>
+              <CheckList className="mt-4 flex-1" items={pack.includes} />
               <Link
                 to="/quote"
-                search={{
-                  service: "commercial",
-                  details: "I would like a site visit for a regular cleaning contract.",
-                }}
-                hash="quote-form"
-                className="btn bg-white text-primary-dark hover:bg-secondary"
+                className="mt-5 inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
               >
-                Request a site visit
+                {pack.cta}
               </Link>
-              <Link to="/staffing" className="btn border border-white/40 hover:bg-white/10">
-                Hire cleaning staff
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* WHY US */}
+      <Section tone="muted">
+        <SectionHead eyebrow="Why MOH SHINE" title="Reliable From Start to Finish" />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {whyUs.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="rounded-lg border border-border bg-card p-6">
+              <Icon className="size-6 text-brand-gold" aria-hidden="true" />
+              <h3 className="mt-4 font-display text-base font-bold text-foreground">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* PROCESS */}
+      <Section>
+        <SectionHead eyebrow="How It Works" title="From Request to Completion" />
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {steps.map((step) => (
+            <li key={step.no} className="rounded-lg border-l-4 border-primary bg-secondary p-5">
+              <span className="font-display text-xs font-extrabold tracking-widest text-brand-red">
+                STEP {step.no}
+              </span>
+              <h3 className="mt-1.5 font-display text-base font-bold text-foreground">
+                {step.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* FOR BUSINESS */}
+      <Section tone="dark">
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <SectionHead
+              eyebrow="For Business"
+              title="Ongoing Cleaning Support"
+              intro="Set up regular cleaning once and let us keep to the schedule. We can supply the cleaners, supervision, products and pest control under one contract."
+              invert
+            />
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/quote"
+                className="inline-flex h-12 items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
+              >
+                Request Site Visit
+              </Link>
+              <Link
+                to="/quote"
+                className="inline-flex h-12 items-center rounded-md bg-white px-6 text-sm font-bold text-primary-dark transition-colors hover:bg-white/90"
+              >
+                Request Contract Quote
               </Link>
             </div>
           </div>
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div>
+              <h3 className="font-display text-sm font-bold uppercase tracking-wide text-brand-gold">
+                Support can include
+              </h3>
+              <CheckList
+                className="mt-3 text-white/85"
+                items={[
+                  "Routine cleaning",
+                  "Dedicated cleaners",
+                  "Cleaning supervision",
+                  "Deep cleaning",
+                  "Cleaning products",
+                  "Pest control",
+                  "Periodic specialist cleaning",
+                ]}
+              />
+            </div>
+            <div>
+              <h3 className="font-display text-sm font-bold uppercase tracking-wide text-brand-gold">
+                Suitable for
+              </h3>
+              <ul className="mt-3 space-y-1.5 text-sm text-white/85">
+                {[
+                  "Offices",
+                  "Apartment buildings",
+                  "Schools",
+                  "Factories",
+                  "Warehouses",
+                  "Hotels",
+                  "Restaurants",
+                  "Shops",
+                  "Institutions",
+                  "Property managers",
+                ].map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="py-16 lg:py-28">
-        <div className="container-page">
-          <h2 className={`max-w-3xl ${h2}`}>Places we look after</h2>
-          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
-            {industries.map((industry) => {
-              const picture = industryImages[industry.title];
-              return (
-                <li key={industry.title}>
-                  <Link to="/industries" className="group block">
-                    {picture ? (
-                      <img
-                        src={picture.src}
-                        alt={picture.alt}
-                        width={900}
-                        height={700}
-                        loading="lazy"
-                        className="aspect-[4/3] w-full object-cover"
-                      />
-                    ) : null}
-                    <span className="mt-4 block text-xl font-semibold tracking-tight group-hover:text-primary">
-                      {industry.title}
-                    </span>
-                    <span className="mt-1 hidden leading-relaxed text-muted-foreground sm:block">
-                      {industry.text}
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+      {/* INDUSTRIES */}
+      <Section>
+        <SectionHead eyebrow="Who We Serve" title="Industries" />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {industries.map((industry) => (
+            <div
+              key={industry.title}
+              className="overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lift"
+            >
+              {industryImages[industry.title] ? (
+                <img
+                  src={industryImages[industry.title]!.src}
+                  alt={industryImages[industry.title]!.alt}
+                  width={900}
+                  height={700}
+                  loading="lazy"
+                  className="h-40 w-full object-cover"
+                />
+              ) : null}
+              <div className="p-6">
+                <h3 className="font-display text-lg font-bold text-foreground">{industry.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {industry.text}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
-      </section>
+        <Link
+          to="/industries"
+          className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
+        >
+          View Industries <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
+      </Section>
 
-      <section className="bg-secondary py-16 lg:py-28">
-        <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <div>
-            <h2 className={h2}>The products our cleaners use, delivered to you</h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Buy for your home, or ask about bulk supply for a business or resale.
+      {/* PROPERTY MANAGERS + CONSTRUCTION */}
+      <Section tone="muted">
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div className="rounded-lg border border-border bg-card p-7">
+            <p className="eyebrow">Property Management</p>
+            <h2 className="mt-2 text-2xl font-extrabold text-foreground">
+              Support for Managed Properties
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Keep every unit and common area clean, pest-free and ready for the next tenant. We can help with:
             </p>
-            <Link to="/products" className="btn mt-8 bg-primary-dark text-white hover:bg-charcoal">
-              Shop products
+            <CheckList
+              className="mt-4"
+              columns={2}
+              items={[
+                "Common-area cleaning",
+                "Cleaning personnel",
+                "Pest control",
+                "Move-out cleaning",
+                "Move-in cleaning",
+                "Cleaning product supply",
+                "Deep cleaning between occupants",
+              ]}
+            />
+            <Link
+              to="/industries"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
+            >
+              Property Services <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
-          <ul className="grid grid-cols-2 gap-4 sm:gap-6">
-            {productPicks.map((product) => (
-              <li key={product.slug}>
-                <Link to="/products/$slug" params={{ slug: product.slug }} className="group block">
-                  <img
-                    src={productImages[product.name]?.src}
-                    alt={productImages[product.name]?.alt ?? ""}
-                    width={900}
-                    height={700}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                  <span className="mt-3 block text-lg font-semibold group-hover:text-primary">
-                    {product.name}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="py-16 lg:py-28">
-        <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <h2 className={h2}>Before you book</h2>
-          <div className="border-t border-primary-dark">
-            {faqs.map((faq) => (
-              <details key={faq.q} className="group border-b border-border">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-xl font-semibold tracking-tight [&::-webkit-details-marker]:hidden">
-                  {faq.q}
-                  <Plus
-                    className="size-5 shrink-0 text-primary transition-transform group-open:rotate-45"
-                    aria-hidden="true"
-                  />
-                </summary>
-                <p className="max-w-[62ch] pb-6 text-lg leading-relaxed text-muted-foreground">
-                  {faq.a}
-                </p>
-              </details>
-            ))}
+          <div className="rounded-lg border border-border bg-card p-7">
+            <p className="eyebrow">Construction</p>
+            <h2 className="mt-2 text-2xl font-extrabold text-foreground">Ready for Handover</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Building work leaves fine dust, paint marks, cement residue and debris behind. We clear it for contractors, developers, designers and owners, so the space is ready for inspection or moving in.
+            </p>
+            <CheckList
+              className="mt-4"
+              columns={2}
+              items={[
+                "Post-construction cleaning",
+                "Final detailing",
+                "Cleaning personnel",
+                "Cleaning product supply",
+                "Optional fumigation",
+              ]}
+            />
+            <Link
+              to="/cleaning/post-construction"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
+            >
+              Request Site Visit <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
-      </section>
+      </Section>
+
+      {/* PRODUCTS */}
+      <Section>
+        <div className="grid items-start gap-10 lg:grid-cols-2">
+          <div>
+            <SectionHead
+              eyebrow="Products"
+              title="Cleaning Products"
+              intro="We make the products our own cleaners use. Order for your home, or ask for a bulk price for your business or institution."
+            />
+            <div className="mt-6 flex flex-wrap gap-2">
+              {productCategories.map((category) => (
+                <span
+                  key={category}
+                  className="rounded-md border border-border bg-secondary px-3 py-1.5 text-xs font-semibold text-secondary-foreground"
+                >
+                  {category}
+                </span>
+              ))}
+            </div>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                to="/products"
+                className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+              >
+                View Products
+              </Link>
+              <Link
+                to="/quote"
+                className="inline-flex h-11 items-center rounded-md border border-border px-5 text-sm font-bold text-foreground hover:bg-secondary"
+              >
+                Request Bulk Quote
+              </Link>
+            </div>
+          </div>
+          <div className="rounded-lg border border-border bg-secondary p-7">
+            <p className="eyebrow">Movers</p>
+            <h2 className="mt-2 text-2xl font-extrabold text-foreground">
+              Moving Without the Cleaning Stress
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              We move your belongings, clean the place you are leaving and prepare the one you are moving into.
+            </p>
+            <img
+              src={heroImages.movers.src}
+              alt={heroImages.movers.alt}
+              width={1600}
+              height={1000}
+              loading="lazy"
+              className="mt-5 w-full rounded-md object-cover"
+            />
+            <CheckList
+              className="mt-5"
+              columns={2}
+              items={[
+                "Moving only",
+                "Moving + move-out cleaning",
+                "Moving + move-in cleaning",
+                "Moving + cleaning + fumigation",
+              ]}
+            />
+            <Link
+              to="/movers"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
+            >
+              Moving Services <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      {/* FUMIGATION STRIP */}
+      <Section tone="muted">
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <img
+            src={heroImages.fumigation.src}
+            alt={heroImages.fumigation.alt}
+            width={1600}
+            height={1000}
+            loading="lazy"
+            className="w-full rounded-lg object-cover shadow-card"
+          />
+          <div>
+            <SectionHead
+              eyebrow="Fumigation"
+              title="Pest Problems Handled Properly"
+              intro="Bedbugs, cockroaches, termites, rats and mosquitoes. We inspect first, treat the affected areas, tell you when it is safe to return, and advise on keeping them away."
+            />
+            <Link
+              to="/fumigation"
+              className="mt-6 inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+            >
+              View Service
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      {/* OUR WORK */}
+      <Section>
+        <SectionHead
+          eyebrow="Our Work"
+          title="Recent Work"
+          intro="Photos and details of completed jobs are added here as they become available."
+        />
+        <Link
+          to="/our-work"
+          className="mt-6 inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+        >
+          View Our Work
+        </Link>
+      </Section>
 
       <CTABand
-        title="Tell us what needs doing"
-        text="Share the property, the problem or the moving date. We will advise on the next step and confirm the price before any work starts."
+        title="What Do You Need Done?"
+        text="Tell us about the property, the pest problem or the move. We will advise on the next step and confirm the price before any work starts."
       />
     </>
   );

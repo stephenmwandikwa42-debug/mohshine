@@ -20,6 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { heroImages } from "@/lib/images";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -114,7 +115,8 @@ function Page() {
   return (
     <>
       <PageHero
-        compact
+        image={heroImages.contact.src}
+        imageAlt={heroImages.contact.alt}
         eyebrow="Contact"
         title="Contact"
         intro="Need cleaning, fumigation, cleaning staff, cleaning products or moving services? Tell us what you need and our team will guide you on the next step."
@@ -126,25 +128,18 @@ function Page() {
             {submitted ? (
               <div className="rounded-lg border border-border bg-card p-8 shadow-card">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2
-                    className="mt-0.5 size-7 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
+                  <CheckCircle2 className="mt-0.5 size-7 shrink-0 text-primary" aria-hidden="true" />
                   <div>
-                    <h2 className="font-display text-xl font-semibold text-foreground">
-                      Message Sent
-                    </h2>
-                    <p className="mt-2 text-base leading-relaxed text-muted-foreground">
+                    <h2 className="font-display text-xl font-bold text-foreground">Message Sent</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       Thank you for getting in touch. Our team will review your message and respond.
                     </p>
                     <div className="mt-5 flex flex-wrap gap-3">
                       <a
-                        href={whatsappLink(
-                          "Hello MOH SHINE, I have just sent a message through your website.",
-                        )}
+                        href={whatsappLink("Hello MOH SHINE, I have just sent a message through your website.")}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+                        className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
                       >
                         <MessageCircle className="size-4" aria-hidden="true" /> Continue on WhatsApp
                       </a>
@@ -158,9 +153,7 @@ function Page() {
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
                 <div className="rounded-lg border border-border bg-card p-6 shadow-card sm:p-8">
-                  <h2 className="font-display text-lg font-semibold text-foreground">
-                    Send a Message
-                  </h2>
+                  <h2 className="font-display text-lg font-bold text-foreground">Send a Message</h2>
                   <div className="mt-5 grid gap-5 sm:grid-cols-2">
                     <div>
                       <Label htmlFor="name">Name *</Label>
@@ -214,11 +207,7 @@ function Page() {
                         value={service}
                         onValueChange={(v) => setValue("service", v, { shouldValidate: true })}
                       >
-                        <SelectTrigger
-                          id="service"
-                          className="mt-1.5"
-                          aria-invalid={!!errors.service}
-                        >
+                        <SelectTrigger id="service" className="mt-1.5" aria-invalid={!!errors.service}>
                           <SelectValue placeholder="Select a service" />
                         </SelectTrigger>
                         <SelectContent>
@@ -270,12 +259,12 @@ function Page() {
                       type="submit"
                       size="lg"
                       disabled={isSubmitting}
-                      className="h-12 px-8 text-sm font-semibold"
+                      className="h-12 px-8 text-sm font-bold uppercase tracking-wide"
                     >
                       {isSubmitting ? "Sending..." : "Send Message"}
                     </Button>
                     <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                      For an immediate response, call or WhatsApp us.
+                      For an immediate response, please call or WhatsApp us directly.
                     </p>
                   </div>
                 </div>
@@ -288,18 +277,12 @@ function Page() {
               <ul className="space-y-4">
                 <li className="flex gap-2.5">
                   <Phone className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                  <a
-                    href={site.phoneHref}
-                    className="font-semibold text-foreground hover:text-primary"
-                  >
+                  <a href={site.phoneHref} className="font-semibold text-foreground hover:text-primary">
                     {site.phoneDisplay}
                   </a>
                 </li>
                 <li className="flex gap-2.5">
-                  <MessageCircle
-                    className="mt-0.5 size-4 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
+                  <MessageCircle className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                   <a
                     href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
                     target="_blank"

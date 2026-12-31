@@ -30,13 +30,7 @@ import {
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(120),
   phone: z.string().trim().min(7, "Please enter a valid phone number").max(40),
-  email: z
-    .string()
-    .trim()
-    .email("Please enter a valid email")
-    .max(255)
-    .optional()
-    .or(z.literal("")),
+  email: z.string().trim().email("Please enter a valid email").max(255).optional().or(z.literal("")),
   location: z.string().trim().min(2, "Please provide a location").max(200),
   preferredDate: z.string().optional(),
   details: z.string().trim().min(5, "Please add a few details about the job").max(2000),
@@ -139,7 +133,7 @@ export function ServiceRequestDialog({
                     href={whatsappLink(waMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+                    className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
                   >
                     <MessageCircle className="size-4" aria-hidden="true" /> Continue on WhatsApp
                   </a>
@@ -219,12 +213,7 @@ export function ServiceRequestDialog({
                 </div>
                 <div>
                   <Label htmlFor="sr-date">Preferred Date</Label>
-                  <Input
-                    id="sr-date"
-                    type="date"
-                    className="mt-1.5"
-                    {...register("preferredDate")}
-                  />
+                  <Input id="sr-date" type="date" className="mt-1.5" {...register("preferredDate")} />
                 </div>
                 <div>
                   <Label htmlFor="sr-contact">Preferred Contact Method *</Label>
@@ -232,11 +221,7 @@ export function ServiceRequestDialog({
                     value={contactMethod}
                     onValueChange={(v) => setValue("contactMethod", v, { shouldValidate: true })}
                   >
-                    <SelectTrigger
-                      id="sr-contact"
-                      className="mt-1.5"
-                      aria-invalid={!!errors.contactMethod}
-                    >
+                    <SelectTrigger id="sr-contact" className="mt-1.5" aria-invalid={!!errors.contactMethod}>
                       <SelectValue placeholder="Select an option" />
                     </SelectTrigger>
                     <SelectContent>
@@ -246,9 +231,7 @@ export function ServiceRequestDialog({
                     </SelectContent>
                   </Select>
                   {errors.contactMethod ? (
-                    <p className="mt-1.5 text-xs text-destructive">
-                      {errors.contactMethod.message}
-                    </p>
+                    <p className="mt-1.5 text-xs text-destructive">{errors.contactMethod.message}</p>
                   ) : null}
                 </div>
               </div>
@@ -270,7 +253,7 @@ export function ServiceRequestDialog({
                 type="submit"
                 size="lg"
                 disabled={isSubmitting}
-                className="h-12 w-full text-sm font-semibold"
+                className="h-12 w-full text-sm font-bold uppercase tracking-wide"
               >
                 {isSubmitting ? "Submitting..." : "Submit Request"}
               </Button>

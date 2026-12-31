@@ -75,10 +75,10 @@ function Page() {
 
         <div className="mt-10 rounded-lg border border-dashed border-border bg-card p-8 text-center shadow-card">
           <Camera className="mx-auto size-8 text-primary" aria-hidden="true" />
-          <h3 className="mt-4 font-display text-xl font-semibold text-foreground">
+          <h3 className="mt-4 font-display text-xl font-bold text-foreground">
             Project Photographs Being Prepared
           </h3>
-          <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
             We are collecting before and after photographs from recent assignments, with client
             permission, before publishing them here. If you would like to see examples of work
             similar to your own requirement, ask us and we will share what is available.

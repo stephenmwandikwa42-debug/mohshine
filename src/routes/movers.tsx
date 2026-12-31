@@ -134,9 +134,7 @@ function Page() {
         />
         <div className="mt-10 grid gap-12 lg:grid-cols-2">
           <div id="domestic-movers" className="scroll-mt-32">
-            <h2 className="font-display text-2xl font-semibold text-primary-dark">
-              Domestic Movers
-            </h2>
+            <h2 className="font-display text-2xl font-bold text-primary-dark">Domestic Movers</h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {domesticMoves.map((item) => (
                 <div key={item.title} id={item.id} className="scroll-mt-32">
@@ -146,9 +144,7 @@ function Page() {
             </div>
           </div>
           <div id="industrial-movers" className="scroll-mt-32">
-            <h2 className="font-display text-2xl font-semibold text-primary-dark">
-              Industrial Movers
-            </h2>
+            <h2 className="font-display text-2xl font-bold text-primary-dark">Industrial Movers</h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {industrialMoves.map((item) => (
                 <div key={item.title} id={item.id} className="scroll-mt-32">
@@ -183,7 +179,7 @@ function Page() {
         />
         <ul className="mt-8 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {quoteQuestions.map((question) => (
-            <li key={question} className="text-base leading-relaxed text-foreground">
+            <li key={question} className="text-sm leading-relaxed text-foreground">
               • {question}
             </li>
           ))}

@@ -1,6 +1,8 @@
 import heroHome from "@/assets/hero-home.jpg";
 import heroAbout from "@/assets/hero-about.jpg";
 import heroCleaning from "@/assets/hero-cleaning.jpg";
+import heroDomestic from "@/assets/hero-domestic.jpg";
+import heroCommercial from "@/assets/hero-commercial.jpg";
 import heroIndustrial from "@/assets/hero-industrial.jpg";
 import heroPostConstruction from "@/assets/hero-postconstruction.jpg";
 import heroSpecialist from "@/assets/hero-specialist.jpg";
@@ -49,12 +51,12 @@ export const heroImages = {
     alt: "Cleaners mopping the tiled lobby of a commercial building in Nairobi",
   },
   domestic: {
-    src: placeApartments,
-    alt: "Cleaner mopping the corridor of an apartment block",
+    src: heroDomestic,
+    alt: "Cleaner cleaning the living room of a Nairobi apartment",
   },
   commercial: {
-    src: indOffices,
-    alt: "Cleaner wiping desks in a bright open-plan office",
+    src: heroCommercial,
+    alt: "Cleaners wiping desks in an office after working hours",
   },
   industrial: {
     src: heroIndustrial,
