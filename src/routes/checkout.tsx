@@ -60,7 +60,8 @@ function Page() {
       cart.clear();
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Your order could not be placed.");
+      console.error(error);
+      toast.error("Your order was not sent. Please call or WhatsApp us instead.");
     } finally {
       setPending(false);
     }

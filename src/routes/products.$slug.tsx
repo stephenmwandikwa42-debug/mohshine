@@ -5,7 +5,7 @@ import { toast } from "sonner";
 
 import { CTABand, RelatedServices, Section, SectionHead } from "@/components/site/ui";
 import { formatKes, useCart } from "@/lib/cart";
-import { productImageByKey } from "@/lib/images";
+import { productPicture } from "@/lib/images";
 import { getProduct, listProducts } from "@/lib/shop.functions";
 
 export const Route = createFileRoute("/products/$slug")({
@@ -56,7 +56,7 @@ function Page() {
   const { product, related } = Route.useLoaderData();
   const cart = useCart();
   const [quantity, setQuantity] = useState(1);
-  const picture = productImageByKey[product.image_key] ?? productImageByKey["hygiene"]!;
+  const picture = productPicture(product);
 
   function addToCart() {
     cart.add(
@@ -135,7 +135,7 @@ function Page() {
                 onClick={addToCart}
                 className="inline-flex h-12 items-center rounded-md bg-brand-red px-7 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
               >
-                Buy Product
+                Add to basket
               </button>
               <Link
                 to="/checkout"
@@ -182,7 +182,7 @@ function Page() {
           <SectionHead eyebrow="More Products" title="You May Also Need" />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => {
-              const image = productImageByKey[item.image_key] ?? productImageByKey["hygiene"]!;
+              const image = productPicture(item);
               return (
                 <div
                   key={item.slug}

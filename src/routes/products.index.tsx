@@ -1,9 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { MessageCircle } from "lucide-react";
 
-import { CTABand, PageHero, RelatedServices, Section, SectionHead } from "@/components/site/ui";
-import { formatKes } from "@/lib/cart";
-import { heroImages, productImageByKey } from "@/lib/images";
+import { BasketBar, ProductShop } from "@/components/site/ProductShop";
+import {
+  CTABand,
+  CheckList,
+  PageHero,
+  RelatedServices,
+  Section,
+  SectionHead,
+} from "@/components/site/ui";
+import { heroImages } from "@/lib/images";
 import { listProducts } from "@/lib/shop.functions";
+import { whatsappLink } from "@/lib/site";
 
 export const Route = createFileRoute("/products/")({
   loader: () => listProducts(),
@@ -35,7 +44,19 @@ const bulkTargets = [
   "Property managers",
   "Factories",
   "Institutions",
-  "Retailers",
+];
+
+const orderSteps = [
+  { title: "Fill Your Basket", text: "Add products and set the quantities you need." },
+  { title: "Send the Order", text: "Check out on the website, or send your basket on WhatsApp." },
+  {
+    title: "We Confirm",
+    text: "We contact you to confirm the price, the delivery and your location.",
+  },
+  {
+    title: "Pay and Receive",
+    text: "Pay by M-Pesa once confirmed. We dispatch after payment is received.",
+  },
 ];
 
 function Page() {
@@ -48,92 +69,80 @@ function Page() {
         imageAlt={heroImages.products.alt}
         eyebrow="Products"
         title="Products"
-        intro="Cleaning detergents and hygiene products manufactured and supplied for homes, businesses, institutions and professional cleaning operations."
+        intro="Detergents and hygiene products we make ourselves, for homes, businesses and institutions. Order online or on WhatsApp."
       />
 
-      <Section>
+      <Section id="shop">
         <SectionHead
           eyebrow="Shop"
           title="Our Products"
-          intro="Browse the range, open a product to read what it is used for, and order online for M-Pesa payment."
+          intro="Choose where you are cleaning, or search for the job. Add what you need straight to your basket."
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => {
-            const image = productImageByKey[product.image_key] ?? productImageByKey["hygiene"]!;
-            return (
-              <div
-                key={product.slug}
-                className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lift"
-              >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  width={900}
-                  height={700}
-                  loading="lazy"
-                  className="h-44 w-full object-cover"
-                />
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-display text-lg font-bold text-foreground">{product.name}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {product.summary}
-                  </p>
-                  <p className="mt-4 font-display text-xl font-extrabold text-primary">
-                    {formatKes(Number(product.price_kes))}
-                    <span className="ml-1.5 text-xs font-semibold text-muted-foreground">
-                      / {product.pack_size}
-                    </span>
-                  </p>
-                  <Link
-                    to="/products/$slug"
-                    params={{ slug: product.slug }}
-                    className="mt-5 inline-flex h-11 items-center justify-center rounded-md bg-brand-red px-5 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
-                  >
-                    View &amp; Buy
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <ProductShop products={products} />
       </Section>
 
       <Section tone="muted">
-        <SectionHead
-          eyebrow="Bulk Supply"
-          title="Bulk Supply"
-          intro="MOH SHINE can supply cleaning products to businesses and organizations that require regular or larger-volume cleaning products."
-        />
-        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-start">
-          <ul className="grid gap-2.5 sm:grid-cols-2">
-            {bulkTargets.map((target) => (
-              <li key={target} className="text-sm leading-relaxed text-foreground">
-                • {target}
-              </li>
-            ))}
-          </ul>
-          <Link
-            to="/quote"
-            className="inline-flex h-12 w-fit items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
-          >
-            Request Bulk Quote
-          </Link>
-        </div>
+        <SectionHead eyebrow="How Ordering Works" title="From Basket to Your Door" />
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {orderSteps.map((step, index) => (
+            <li key={step.title} className="rounded-lg border-l-4 border-primary bg-card p-5">
+              <span className="font-display text-xs font-extrabold tracking-widest text-brand-red">
+                STEP {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-1.5 font-display text-base font-bold text-foreground">
+                {step.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+            </li>
+          ))}
+        </ol>
       </Section>
 
       <Section>
         <SectionHead
-          eyebrow="Resellers"
-          title="Reseller Supply"
-          intro="For retailers or businesses interested in purchasing MOH SHINE cleaning products for resale."
+          eyebrow="Business Orders"
+          title="Buying for a Business?"
+          intro="Larger volumes are quoted separately. Tell us the products and quantities you need."
         />
-        <div className="mt-6">
-          <Link
-            to="/quote"
-            className="inline-flex h-12 items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
-          >
-            Ask About Reseller Supply
-          </Link>
+        <div className="mt-10 grid gap-5 lg:grid-cols-2">
+          <div className="flex flex-col rounded-lg border border-border bg-card p-7 shadow-card">
+            <h3 className="font-display text-xl font-bold text-foreground">Bulk Supply</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Regular or larger-volume supply for organisations that clean every day.
+            </p>
+            <CheckList className="mt-5 flex-1" columns={2} items={bulkTargets} />
+            <Link
+              to="/quote"
+              className="mt-7 inline-flex h-12 w-fit items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
+            >
+              Request Bulk Quote
+            </Link>
+          </div>
+          <div className="flex flex-col rounded-lg border border-border bg-secondary p-7">
+            <h3 className="font-display text-xl font-bold text-foreground">Reseller Supply</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              For shops and businesses that want to stock MOH SHINE cleaning products. To get a
+              useful answer quickly, share:
+            </p>
+            <CheckList
+              className="mt-5 flex-1"
+              items={[
+                "The products you want to sell",
+                "The quantities you expect to order",
+                "Your shop or business location",
+              ]}
+            />
+            <a
+              href={whatsappLink(
+                "Hello MOH SHINE, I would like to resell your cleaning products. Products: ____. Quantities: ____. Location: ____.",
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-7 inline-flex h-12 w-fit items-center gap-2 rounded-md bg-primary px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" /> Ask About Reselling
+            </a>
+          </div>
         </div>
       </Section>
 
@@ -161,6 +170,7 @@ function Page() {
         title="Request a Quote"
         text="Tell us the products and quantities you need and we will respond with the next step."
       />
+      <BasketBar />
     </>
   );
 }

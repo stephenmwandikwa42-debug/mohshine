@@ -1,0 +1,297 @@
+import { Link } from "@tanstack/react-router";
+import { Check, MessageCircle, Search, ShoppingCart } from "lucide-react";
+import { useState } from "react";
+
+import { formatKes, useCart } from "@/lib/cart";
+import { productPicture } from "@/lib/images";
+import type { ProductRow } from "@/lib/shop.functions";
+import { whatsappLink } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+/** Where each product is used. A product missing from this list still shows under "All products". */
+const areas: { label: string; slugs: string[] }[] = [
+  {
+    label: "Kitchen",
+    slugs: ["dishwashing-liquid", "multipurpose-cleaner", "degreaser", "disinfectant"],
+  },
+  { label: "Washrooms", slugs: ["toilet-cleaner", "hand-wash", "disinfectant"] },
+  {
+    label: "Floors & surfaces",
+    slugs: ["floor-cleaner", "multipurpose-cleaner", "glass-cleaner", "disinfectant"],
+  },
+  { label: "Laundry", slugs: ["laundry-products"] },
+  { label: "Factory & workshop", slugs: ["degreaser", "heavy-duty-cleaner"] },
+];
+
+type Sort = "range" | "low" | "high";
+
+function matches(product: ProductRow, query: string) {
+  const text = [product.name, product.summary, product.description, ...product.uses]
+    .join(" ")
+    .toLowerCase();
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .every((word) => text.includes(word));
+}
+
+function ProductCard({ product }: { product: ProductRow }) {
+  const cart = useCart();
+  const picture = productPicture(product);
+  const price = Number(product.price_kes);
+  const inBasket = cart.lines.find((line) => line.slug === product.slug)?.quantity ?? 0;
+
+  return (
+    <li className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lift">
+      <Link
+        to="/products/$slug"
+        params={{ slug: product.slug }}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="relative block"
+      >
+        <img
+          src={picture.src}
+          alt=""
+          width={900}
+          height={700}
+          loading="lazy"
+          className="h-52 w-full object-cover"
+        />
+        <span className="absolute left-3 top-3 rounded-md bg-white px-2.5 py-1 text-xs font-bold text-primary-dark">
+          {product.pack_size}
+        </span>
+      </Link>
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="font-display text-lg font-bold text-foreground">
+          <Link to="/products/$slug" params={{ slug: product.slug }} className="hover:text-primary">
+            {product.name}
+          </Link>
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{product.summary}</p>
+        <ul className="mt-4 flex-1 space-y-1.5">
+          {product.uses.slice(0, 3).map((use) => (
+            <li key={use} className="flex items-start gap-2 text-sm text-foreground">
+              <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+              {use}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-5 flex items-baseline justify-between gap-3 border-t border-border pt-5">
+          <p className="font-display text-xl font-extrabold text-primary">{formatKes(price)}</p>
+          <Link
+            to="/products/$slug"
+            params={{ slug: product.slug }}
+            aria-label={`Details for ${product.name}`}
+            className="text-sm font-bold text-primary hover:text-primary-dark"
+          >
+            View details
+          </Link>
+        </div>
+        {inBasket > 0 ? (
+          <div className="mt-4 flex h-11 items-center justify-between rounded-md border border-primary bg-accent">
+            <button
+              type="button"
+              aria-label={`Remove one ${product.name}`}
+              onClick={() => cart.setQuantity(product.slug, inBasket - 1)}
+              className="h-full w-12 text-lg font-bold text-primary-dark"
+            >
+              −
+            </button>
+            <span className="text-sm font-bold text-primary-dark" aria-live="polite">
+              {inBasket} in basket
+            </span>
+            <button
+              type="button"
+              aria-label={`Add one more ${product.name}`}
+              onClick={() => cart.setQuantity(product.slug, inBasket + 1)}
+              className="h-full w-12 text-lg font-bold text-primary-dark"
+            >
+              +
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            aria-label={`Add ${product.name} to basket`}
+            onClick={() =>
+              cart.add({
+                slug: product.slug,
+                name: product.name,
+                packSize: product.pack_size,
+                price,
+              })
+            }
+            className="mt-4 inline-flex h-11 items-center justify-center gap-2 rounded-md bg-brand-red px-5 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
+          >
+            <ShoppingCart className="size-4" aria-hidden="true" /> Add to basket
+          </button>
+        )}
+      </div>
+    </li>
+  );
+}
+
+export function ProductShop({ products }: { products: ProductRow[] }) {
+  const [area, setArea] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<Sort>("range");
+
+  const slugs = areas.find((item) => item.label === area)?.slugs;
+  const shown = products
+    .filter((product) => !slugs || slugs.includes(product.slug))
+    .filter((product) => !query.trim() || matches(product, query.trim()));
+  if (sort !== "range") {
+    shown.sort((a, b) => (Number(a.price_kes) - Number(b.price_kes)) * (sort === "low" ? 1 : -1));
+  }
+
+  const pill = (on: boolean) =>
+    cn(
+      "min-h-10 rounded-full border px-5 py-2 text-sm font-bold transition-colors",
+      on
+        ? "border-primary bg-primary text-primary-foreground"
+        : "border-border bg-card text-foreground hover:border-primary",
+    );
+
+  return (
+    <div>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="relative flex-1">
+          <Search
+            className="pointer-events-none absolute left-3.5 top-1/2 size-4.5 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            aria-label="Search products"
+            placeholder="Search by product or job, e.g. grease, tiles, mirrors"
+            className="h-12 w-full rounded-md border border-input bg-background pl-11 pr-3.5 text-base text-foreground outline-none transition-colors focus:border-primary sm:text-sm"
+          />
+        </div>
+        <select
+          value={sort}
+          onChange={(event) => setSort(event.target.value as Sort)}
+          aria-label="Sort products"
+          className="h-12 rounded-md border border-input bg-background px-3.5 text-base font-semibold text-foreground outline-none focus:border-primary sm:text-sm"
+        >
+          <option value="range">Our range</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </div>
+
+      <div
+        className="mt-4 flex flex-wrap gap-2"
+        role="group"
+        aria-label="Filter by where you use it"
+      >
+        <button
+          type="button"
+          aria-pressed={area === null}
+          onClick={() => setArea(null)}
+          className={pill(area === null)}
+        >
+          All products
+        </button>
+        {areas.map((item) => (
+          <button
+            key={item.label}
+            type="button"
+            aria-pressed={area === item.label}
+            onClick={() => setArea(item.label)}
+            className={pill(area === item.label)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <p className="mt-5 text-sm text-muted-foreground" aria-live="polite">
+        {shown.length} {shown.length === 1 ? "product" : "products"}
+        {products.some((product) => !product.price_confirmed)
+          ? ". Prices are indicative and confirmed with you before delivery."
+          : ""}
+      </p>
+
+      {shown.length > 0 ? (
+        <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.map((product) => (
+            <ProductCard key={product.slug} product={product} />
+          ))}
+        </ul>
+      ) : (
+        <div className="mt-5 rounded-lg border border-border bg-secondary p-8 text-center">
+          <p className="font-display text-lg font-bold text-foreground">No product matches that</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Try another word, or tell us what you are cleaning and we will suggest a product.
+          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setArea(null);
+              }}
+              className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+            >
+              Show all products
+            </button>
+            <a
+              href={whatsappLink("Hello MOH SHINE, which cleaning product should I use for ____?")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-md border border-border bg-card px-5 text-sm font-semibold"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" /> Ask on WhatsApp
+            </a>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Stays in view while shopping, once something is in the basket. */
+export function BasketBar() {
+  const { lines, count, total } = useCart();
+  if (count === 0) return null;
+
+  const order = lines
+    .map((line) => `${line.quantity} x ${line.name} (${line.packSize})`)
+    .join("\n");
+  const message = `Hello MOH SHINE, I would like to order:\n${order}\nTotal shown on the website: ${formatKes(total)}\nMy delivery location is ____.`;
+
+  return (
+    <div className="sticky bottom-0 z-30 border-t border-border bg-background shadow-lift">
+      <div className="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 pr-22 sm:pr-24">
+        <p className="text-sm font-semibold text-foreground" aria-live="polite">
+          {count} {count === 1 ? "item" : "items"}
+          <span className="ml-2 font-display text-lg font-extrabold text-primary">
+            {formatKes(total)}
+          </span>
+        </p>
+        <div className="flex gap-2">
+          <a
+            href={whatsappLink(message)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center gap-2 rounded-md border border-border px-4 text-sm font-semibold text-foreground hover:bg-secondary"
+          >
+            <MessageCircle className="size-4" aria-hidden="true" />
+            <span>
+              <span className="hidden sm:inline">Order on </span>WhatsApp
+            </span>
+          </a>
+          <Link
+            to="/checkout"
+            className="inline-flex h-11 items-center rounded-md bg-brand-red px-5 text-sm font-bold text-brand-red-foreground hover:bg-brand-red/90"
+          >
+            Checkout
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}

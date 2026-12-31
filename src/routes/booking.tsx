@@ -87,7 +87,8 @@ function Page() {
       form.reset();
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Your booking could not be sent.");
+      console.error(error);
+      toast.error("Your booking was not sent. Please call or WhatsApp us instead.");
     } finally {
       setPending(false);
     }

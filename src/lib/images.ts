@@ -188,3 +188,11 @@ export const placeImages: Record<string, Picture> = {
     alt: "Cleaner polishing the glass entrance of a commercial building",
   },
 };
+
+/** Best photo for a stored product: matched by name first, then by its image key. */
+export function productPicture(product: { name: string; image_key: string }): Picture {
+  return (
+    productImages[product.name] ??
+    productImageByKey[product.image_key] ?? { src: prodHygiene, alt: "Cleaning products" }
+  );
+}
