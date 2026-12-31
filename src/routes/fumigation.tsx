@@ -152,14 +152,14 @@ function Page() {
         <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-start">
           <ul className="grid gap-2.5 sm:grid-cols-2">
             {preparationPoints.map((point) => (
-              <li key={point} className="text-sm leading-relaxed text-foreground">
+              <li key={point} className="text-base leading-relaxed text-foreground">
                 • {point}
               </li>
             ))}
           </ul>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            MOH SHINE will confirm the specific instructions relevant to the treatment being
-            carried out at your property.
+          <p className="text-base leading-relaxed text-muted-foreground">
+            MOH SHINE will confirm the specific instructions relevant to the treatment being carried
+            out at your property.
           </p>
         </div>
       </Section>

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, MessageCircle, Phone } from "lucide-react";
+import { Check, MessageCircle, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { serviceImages } from "@/lib/images";
@@ -21,7 +21,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "py-16 lg:py-22",
+        "py-16 lg:py-28",
         tone === "muted" && "bg-secondary",
         tone === "dark" && "bg-primary-dark text-white",
         className,
@@ -33,12 +33,12 @@ export function Section({
 }
 
 export function SectionHead({
-  eyebrow,
   title,
   intro,
   align = "left",
   invert = false,
 }: {
+  /** Kept so existing pages can describe the section; it is not displayed. */
   eyebrow?: string;
   title: string;
   intro?: string;
@@ -47,12 +47,9 @@ export function SectionHead({
 }) {
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}>
-      {eyebrow ? (
-        <p className={cn("eyebrow", invert && "text-brand-gold")}>{eyebrow}</p>
-      ) : null}
       <h2
         className={cn(
-          "mt-2 text-3xl font-extrabold leading-tight text-foreground sm:text-4xl",
+          "text-3xl font-semibold leading-[1.08] text-foreground sm:text-4xl lg:text-5xl",
           invert && "text-white",
         )}
       >
@@ -61,8 +58,8 @@ export function SectionHead({
       {intro ? (
         <p
           className={cn(
-            "mt-4 text-base leading-relaxed text-muted-foreground",
-            invert && "text-white/75",
+            "mt-5 max-w-[62ch] text-lg leading-relaxed text-muted-foreground",
+            invert && "text-white/80",
           )}
         >
           {intro}
@@ -78,51 +75,69 @@ export function PageHero({
   intro,
   image,
   imageAlt,
+  compact = false,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
   image?: string;
   imageAlt?: string;
+  /** For pages that are a form: title and intro only, so the form is on the first screen. */
+  compact?: boolean;
 }) {
-  return (
-    <section className="relative overflow-hidden bg-primary-dark text-white">
-      {image ? (
-        <img
-          src={image}
-          alt={imageAlt ?? ""}
-          className="absolute inset-0 size-full object-cover opacity-25"
-          loading="eager"
-        />
-      ) : null}
-      <div className="relative container-page py-16 lg:py-24">
-        <p className="eyebrow text-brand-gold">{eyebrow}</p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] sm:text-5xl">
-          {title}
-        </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">{intro}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            to="/quote"
-            className="inline-flex h-12 items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
-          >
-            Get Quote
-          </Link>
-          <a
-            href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-md border border-white/30 px-6 text-sm font-semibold transition-colors hover:bg-white/10"
-          >
-            <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp Us
-          </a>
-          <a
-            href={site.phoneHref}
-            className="inline-flex h-12 items-center gap-2 rounded-md border border-white/30 px-6 text-sm font-semibold transition-colors hover:bg-white/10"
-          >
-            <Phone className="size-4" aria-hidden="true" /> {site.phoneDisplay}
-          </a>
+  if (compact) {
+    return (
+      <section className="bg-primary-dark text-white">
+        <div className="container-page py-12 lg:py-16">
+          <h1 className="text-4xl font-semibold leading-[1.02] sm:text-5xl lg:text-6xl">{title}</h1>
+          <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-white/80">{intro}</p>
         </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="bg-primary-dark text-white">
+      <div className={cn("grid", image && "lg:grid-cols-2")}>
+        <div className="flex flex-col justify-center px-5 py-14 lg:py-24 lg:pl-[max(2.5rem,calc((100vw-84rem)/2+2.5rem))] lg:pr-16">
+          {eyebrow !== title ? <p className="text-white/70">{eyebrow}</p> : null}
+          <h1 className="mt-2 text-4xl font-semibold leading-[1.02] sm:text-5xl lg:text-6xl">
+            {title}
+          </h1>
+          <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-white/80">{intro}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link to="/quote" className="btn bg-brand-red text-white hover:bg-[#b32226]">
+              Get a quote
+            </Link>
+            <a
+              href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn border border-white/40 hover:bg-white/10"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp us
+            </a>
+          </div>
+          <p className="mt-6 text-white/70">
+            Or call{" "}
+            <a
+              href={site.phoneHref}
+              className="font-semibold text-white underline underline-offset-4"
+            >
+              {site.phoneDisplay}
+            </a>
+          </p>
+        </div>
+        {image ? (
+          <img
+            src={image}
+            alt={imageAlt ?? ""}
+            width={1600}
+            height={1000}
+            className="h-72 w-full object-cover sm:h-96 lg:h-full lg:max-h-[42rem]"
+            loading="eager"
+          />
+        ) : null}
       </div>
     </section>
   );
@@ -140,8 +155,8 @@ export function CheckList({
   return (
     <ul className={cn("grid gap-2.5", columns === 2 && "sm:grid-cols-2", className)}>
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed">
-          <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+        <li key={item} className="flex items-start gap-2.5 text-base leading-relaxed">
+          <Check className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
           <span>{item}</span>
         </li>
       ))}
@@ -159,14 +174,9 @@ export function InfoCard({
   className?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "rounded-lg border border-border bg-card p-6 shadow-card transition-shadow hover:shadow-lift",
-        className,
-      )}
-    >
-      <h3 className="font-display text-lg font-bold text-foreground">{title}</h3>
-      <div className="mt-3 text-sm leading-relaxed text-muted-foreground">{children}</div>
+    <div className={cn("border-t-2 border-primary-dark pt-5", className)}>
+      <h3 className="font-display text-xl font-semibold text-foreground">{title}</h3>
+      <div className="mt-3 text-base leading-relaxed text-muted-foreground">{children}</div>
     </div>
   );
 }
@@ -187,28 +197,29 @@ export function LinkCard({
   imageAlt?: string | undefined;
 }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lift">
+    <Link to={to} className="group flex flex-col">
       {image ? (
-        <img
-          src={image}
-          alt={imageAlt ?? ""}
-          width={900}
-          height={600}
-          loading="lazy"
-          className="h-44 w-full object-cover"
-        />
+        <span className="block overflow-hidden bg-secondary">
+          <img
+            src={image}
+            alt={imageAlt ?? ""}
+            width={900}
+            height={600}
+            loading="lazy"
+            className="aspect-[4/3] w-full object-cover"
+          />
+        </span>
       ) : null}
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-lg font-bold text-foreground">{title}</h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
-        <Link
-          to={to}
-          className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:gap-2.5 hover:text-primary-dark"
-        >
-          {cta} <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
-      </div>
-    </div>
+      <span className="flex flex-1 flex-col pt-5">
+        <span className="font-display text-xl font-semibold tracking-tight text-foreground">
+          {title}
+        </span>
+        <span className="mt-2 flex-1 text-base leading-relaxed text-muted-foreground">{text}</span>
+        <span className="mt-4 font-semibold text-primary underline decoration-primary/30 underline-offset-4 group-hover:decoration-primary">
+          {cta}
+        </span>
+      </span>
+    </Link>
   );
 }
 
@@ -224,7 +235,7 @@ export function RelatedServices({
         title="Services You May Also Need"
         intro="Related work can be arranged with the same team instead of dealing with several providers."
       />
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
           <LinkCard
             key={item.to}
@@ -248,33 +259,27 @@ export function CTABand({
   showSiteVisit?: boolean;
 }) {
   return (
-    <section className="bg-primary py-14 text-primary-foreground">
-      <div className="container-page flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-        <div className="max-w-2xl">
-          <h2 className="text-2xl font-extrabold sm:text-3xl">{title}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-white/85 sm:text-base">{text}</p>
+    <section className="bg-primary-dark py-16 text-white lg:py-24">
+      <div className="container-page grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <h2 className="text-3xl font-semibold leading-[1.05] sm:text-4xl lg:text-5xl">{title}</h2>
+          <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-white/80">{text}</p>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            to="/quote"
-            className="inline-flex h-12 items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
-          >
-            Get Quote
+        <div className="flex flex-wrap gap-3 lg:justify-end">
+          <Link to="/quote" className="btn bg-brand-red text-white hover:bg-[#b32226]">
+            Get a quote
           </Link>
           {showSiteVisit ? (
             <Link
               to="/quote"
               hash="quote-form"
-              className="inline-flex h-12 items-center rounded-md bg-white px-6 text-sm font-bold text-primary-dark transition-colors hover:bg-white/90"
+              className="btn bg-white text-primary-dark hover:bg-secondary"
             >
-              Request Site Visit
+              Request a site visit
             </Link>
           ) : null}
-          <a
-            href={site.phoneHref}
-            className="inline-flex h-12 items-center gap-2 rounded-md border border-white/40 px-6 text-sm font-semibold transition-colors hover:bg-white/10"
-          >
-            <Phone className="size-4" aria-hidden="true" /> Call
+          <a href={site.phoneHref} className="btn border border-white/40 hover:bg-white/10">
+            <Phone className="size-4" aria-hidden="true" /> {site.phoneDisplay}
           </a>
         </div>
       </div>
@@ -282,16 +287,42 @@ export function CTABand({
   );
 }
 
-export function WhatsAppFab() {
+/** Phones get a fixed call / WhatsApp / quote bar; larger screens get one WhatsApp button. */
+export function ContactBar() {
+  const chat = whatsappLink("Hello MOH SHINE, I would like to ask about your services.");
   return (
-    <a
-      href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with MOH SHINE on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 flex size-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition-transform hover:scale-105"
-    >
-      <MessageCircle className="size-6" aria-hidden="true" />
-    </a>
+    <>
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] md:hidden">
+        <a
+          href={site.phoneHref}
+          className="flex min-h-14 items-center justify-center gap-2 font-semibold text-foreground"
+        >
+          <Phone className="size-4" aria-hidden="true" /> Call
+        </a>
+        <a
+          href={chat}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-14 items-center justify-center gap-2 border-x border-border font-semibold text-foreground"
+        >
+          <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
+        </a>
+        <Link
+          to="/quote"
+          className="flex min-h-14 items-center justify-center bg-brand-red font-semibold text-white"
+        >
+          Get a quote
+        </Link>
+      </div>
+      <a
+        href={chat}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with MOH SHINE on WhatsApp"
+        className="fixed bottom-6 right-6 z-40 hidden size-14 items-center justify-center rounded-full bg-[#0f7a3d] text-white shadow-lift hover:bg-[#0b6331] md:flex"
+      >
+        <MessageCircle className="size-6" aria-hidden="true" />
+      </a>
+    </>
   );
 }

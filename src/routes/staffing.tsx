@@ -111,8 +111,8 @@ function Page() {
                   />
                 ) : null}
                 <div className="p-6">
-                  <h3 className="font-display text-lg font-bold text-foreground">{place}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <h3 className="font-display text-lg font-semibold text-foreground">{place}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">
                     Cleaning personnel supplied for {place.toLowerCase()}.
                   </p>
                 </div>
@@ -143,9 +143,9 @@ function Page() {
           {howItWorks.map((step, index) => (
             <li
               key={step}
-              className="flex items-start gap-3 rounded-lg border border-border bg-card p-5 text-sm leading-relaxed text-foreground shadow-card"
+              className="flex items-start gap-3 rounded-lg border border-border bg-card p-5 text-base leading-relaxed text-foreground shadow-card"
             >
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
                 {index + 1}
               </span>
               <span>{step}</span>

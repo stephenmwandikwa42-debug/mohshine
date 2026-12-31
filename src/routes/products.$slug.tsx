@@ -45,7 +45,7 @@ function ProductNotFound() {
         title="This product is not available"
         intro="The product you are looking for may have been renamed or withdrawn."
       />
-      <Link to="/products" className="mt-6 inline-flex text-sm font-bold text-primary">
+      <Link to="/products" className="mt-6 inline-flex text-sm font-semibold text-primary">
         Back to all products
       </Link>
     </Section>
@@ -91,13 +91,15 @@ function Page() {
           />
 
           <div>
-            <h1 className="font-display text-3xl font-extrabold leading-tight text-foreground sm:text-4xl">
+            <h1 className="font-display text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
               {product.name}
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">{product.summary}</p>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+              {product.summary}
+            </p>
 
             <div className="mt-6 flex flex-wrap items-baseline gap-3">
-              <span className="font-display text-3xl font-extrabold text-primary">
+              <span className="font-display text-3xl font-semibold text-primary">
                 {formatKes(Number(product.price_kes))}
               </span>
               <span className="text-sm font-semibold text-muted-foreground">
@@ -116,16 +118,16 @@ function Page() {
                   type="button"
                   aria-label="Reduce quantity"
                   onClick={() => setQuantity((value) => Math.max(1, value - 1))}
-                  className="h-full w-11 text-lg font-bold text-foreground"
+                  className="h-full w-11 text-lg font-semibold text-foreground"
                 >
                   −
                 </button>
-                <span className="w-10 text-center text-sm font-bold">{quantity}</span>
+                <span className="w-10 text-center text-sm font-semibold">{quantity}</span>
                 <button
                   type="button"
                   aria-label="Increase quantity"
                   onClick={() => setQuantity((value) => Math.min(999, value + 1))}
-                  className="h-full w-11 text-lg font-bold text-foreground"
+                  className="h-full w-11 text-lg font-semibold text-foreground"
                 >
                   +
                 </button>
@@ -133,7 +135,7 @@ function Page() {
               <button
                 type="button"
                 onClick={addToCart}
-                className="inline-flex h-12 items-center rounded-md bg-brand-red px-7 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
+                className="inline-flex h-12 items-center rounded-md bg-brand-red px-7 text-sm font-semibold text-brand-red-foreground transition-colors hover:bg-brand-red/90"
               >
                 Buy Product
               </button>
@@ -146,17 +148,19 @@ function Page() {
             </div>
 
             <div className="mt-9 rounded-lg border border-border bg-card p-6 shadow-card">
-              <h2 className="font-display text-lg font-bold text-foreground">Description</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              <h2 className="font-display text-lg font-semibold text-foreground">Description</h2>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                 {product.description}
               </p>
             </div>
 
             <div className="mt-5 rounded-lg border border-border bg-secondary p-6">
-              <h2 className="font-display text-lg font-bold text-foreground">What it is used for</h2>
+              <h2 className="font-display text-lg font-semibold text-foreground">
+                What it is used for
+              </h2>
               <ul className="mt-4 grid gap-2.5">
                 {product.uses.map((use) => (
-                  <li key={use} className="flex items-start gap-2.5 text-sm leading-relaxed">
+                  <li key={use} className="flex items-start gap-2.5 text-base leading-relaxed">
                     <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                     <span>{use}</span>
                   </li>
@@ -165,11 +169,11 @@ function Page() {
             </div>
 
             <div className="mt-5 rounded-lg border border-border bg-card p-6 shadow-card">
-              <h2 className="font-display text-lg font-bold text-foreground">Bulk supply</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              <h2 className="font-display text-lg font-semibold text-foreground">Bulk supply</h2>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                 Larger volumes for businesses, institutions and resellers are arranged separately.
               </p>
-              <Link to="/quote" className="mt-4 inline-flex text-sm font-bold text-primary">
+              <Link to="/quote" className="mt-4 inline-flex text-sm font-semibold text-primary">
                 Request a bulk quote
               </Link>
             </div>
@@ -197,14 +201,16 @@ function Page() {
                     className="h-44 w-full object-cover"
                   />
                   <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-lg font-bold text-foreground">{item.name}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    <h3 className="font-display text-lg font-semibold text-foreground">
+                      {item.name}
+                    </h3>
+                    <p className="mt-2 flex-1 text-base leading-relaxed text-muted-foreground">
                       {item.summary}
                     </p>
                     <Link
                       to="/products/$slug"
                       params={{ slug: item.slug }}
-                      className="mt-4 text-sm font-bold text-primary"
+                      className="mt-4 text-sm font-semibold text-primary"
                     >
                       View product
                     </Link>

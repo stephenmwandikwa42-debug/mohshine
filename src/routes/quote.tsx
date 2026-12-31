@@ -7,6 +7,7 @@ import { CheckCircle2, MapPin, MessageCircle, Phone } from "lucide-react";
 import { toast } from "sonner";
 
 import { PageHero, Section, SectionHead, InfoCard } from "@/components/site/ui";
+import { createServiceRequest } from "@/lib/service-requests.functions";
 import { site, whatsappLink } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,9 +21,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { heroImages } from "@/lib/images";
+
+const searchSchema = z.object({
+  service: z.string().max(40).optional().catch(undefined),
+  property: z.string().max(80).optional().catch(undefined),
+  details: z.string().max(500).optional().catch(undefined),
+});
 
 export const Route = createFileRoute("/quote")({
+  validateSearch: searchSchema,
   head: () => ({
     meta: [
       { title: "Get a Quote | Moh-Shine Cleaners Movers & Fumigation" },
@@ -43,6 +50,7 @@ export const Route = createFileRoute("/quote")({
 });
 
 const serviceOptions = [
+  { value: "combined", label: "Several services together" },
   { value: "domestic", label: "Domestic Cleaning" },
   { value: "commercial", label: "Commercial Cleaning" },
   { value: "industrial", label: "Industrial Cleaning" },
@@ -69,7 +77,8 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>;
 
 function Page() {
-  const [submitted, setSubmitted] = useState(false);
+  const plan = Route.useSearch();
+  const [reference, setReference] = useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -80,12 +89,12 @@ function Page() {
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
-      service: "",
-      propertyType: "",
+      service: serviceOptions.some((s) => s.value === plan.service) ? (plan.service ?? "") : "",
+      propertyType: plan.property ?? "",
       location: "",
       preferredDate: "",
       siteVisit: false,
-      details: "",
+      details: plan.details ?? "",
       name: "",
       phone: "",
       email: "",
@@ -97,10 +106,27 @@ function Page() {
   const contactMethod = watch("contactMethod");
 
   const onSubmit = async (values: FormValues) => {
-    await new Promise((resolve) => setTimeout(resolve, 400));
-    toast.success("Request received — we'll be in touch shortly.");
-    setSubmitted(true);
-    reset();
+    const label = serviceOptions.find((s) => s.value === values.service)?.label ?? values.service;
+    try {
+      const result = await createServiceRequest({
+        data: {
+          serviceSlug: `quote-${values.service}`,
+          serviceTitle: `Quote: ${label}`,
+          name: values.name,
+          phone: values.phone,
+          email: values.email ?? "",
+          location: values.location,
+          preferredDate: values.preferredDate ?? "",
+          details: `Property: ${values.propertyType}\nSite visit: ${values.siteVisit ? "yes" : "no"}\n${values.details}`,
+          contactMethod: values.contactMethod,
+        },
+      });
+      setReference(result.reference);
+      reset();
+    } catch (error) {
+      console.error(error);
+      toast.error("Your request was not sent. Please call or WhatsApp us instead.");
+    }
   };
 
   const waMessage = service
@@ -112,36 +138,40 @@ function Page() {
   return (
     <>
       <PageHero
-        image={heroImages.quote.src}
-        imageAlt={heroImages.quote.alt}
-        eyebrow="Get Quote"
-        title="Get Quote"
-        intro="Tell us what you need. The form will ask only for information relevant to the selected service."
+        compact
+        eyebrow="Get a quote"
+        title="Get a quote"
+        intro="Tell us what you need. We will confirm the scope and price with you before any work starts."
       />
 
       <Section id="quote-form">
         <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
           <div>
-            {submitted ? (
+            {reference ? (
               <div className="rounded-lg border border-border bg-card p-8 shadow-card">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 size-7 shrink-0 text-primary" aria-hidden="true" />
+                  <CheckCircle2
+                    className="mt-0.5 size-7 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
                   <div>
-                    <h2 className="font-display text-xl font-bold text-foreground">Thank You</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      Your request has been received. Our team will review the information and
-                      contact you about the next step.
+                    <h2 className="font-display text-xl font-semibold text-foreground">
+                      Thank You
+                    </h2>
+                    <p className="mt-2 text-base leading-relaxed text-muted-foreground">
+                      Your request has been received. Your reference is {reference}. Our team will
+                      review the information and contact you about the next step.
                     </p>
                     <div className="mt-5 flex flex-wrap gap-3">
                       <a
                         href={whatsappLink(waMessage)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+                        className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
                       >
                         <MessageCircle className="size-4" aria-hidden="true" /> Continue on WhatsApp
                       </a>
-                      <Button variant="outline" onClick={() => setSubmitted(false)}>
+                      <Button variant="outline" onClick={() => setReference(null)}>
                         Submit another request
                       </Button>
                     </div>
@@ -151,12 +181,21 @@ function Page() {
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-8">
                 <div className="rounded-lg border border-border bg-card p-6 shadow-card sm:p-8">
-                  <h2 className="font-display text-lg font-bold text-foreground">What Do You Need?</h2>
+                  <h2 className="font-display text-lg font-semibold text-foreground">
+                    What Do You Need?
+                  </h2>
                   <div className="mt-5 grid gap-5 sm:grid-cols-2">
                     <div>
                       <Label htmlFor="service">Service *</Label>
-                      <Select value={service} onValueChange={(v) => setValue("service", v, { shouldValidate: true })}>
-                        <SelectTrigger id="service" className="mt-1.5" aria-invalid={!!errors.service}>
+                      <Select
+                        value={service}
+                        onValueChange={(v) => setValue("service", v, { shouldValidate: true })}
+                      >
+                        <SelectTrigger
+                          id="service"
+                          className="mt-1.5"
+                          aria-invalid={!!errors.service}
+                        >
                           <SelectValue placeholder="Select a service" />
                         </SelectTrigger>
                         <SelectContent>
@@ -183,7 +222,9 @@ function Page() {
                         {...register("propertyType")}
                       />
                       {errors.propertyType ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.propertyType.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {errors.propertyType.message}
+                        </p>
                       ) : null}
                     </div>
 
@@ -242,7 +283,9 @@ function Page() {
                 </div>
 
                 <div className="rounded-lg border border-border bg-card p-6 shadow-card sm:p-8">
-                  <h2 className="font-display text-lg font-bold text-foreground">Your Details</h2>
+                  <h2 className="font-display text-lg font-semibold text-foreground">
+                    Your Details
+                  </h2>
                   <div className="mt-5 grid gap-5 sm:grid-cols-2">
                     <div>
                       <Label htmlFor="name">Name *</Label>
@@ -294,9 +337,15 @@ function Page() {
                       <Label htmlFor="contactMethod">Preferred Contact Method *</Label>
                       <Select
                         value={contactMethod}
-                        onValueChange={(v) => setValue("contactMethod", v, { shouldValidate: true })}
+                        onValueChange={(v) =>
+                          setValue("contactMethod", v, { shouldValidate: true })
+                        }
                       >
-                        <SelectTrigger id="contactMethod" className="mt-1.5" aria-invalid={!!errors.contactMethod}>
+                        <SelectTrigger
+                          id="contactMethod"
+                          className="mt-1.5"
+                          aria-invalid={!!errors.contactMethod}
+                        >
                           <SelectValue placeholder="Select an option" />
                         </SelectTrigger>
                         <SelectContent>
@@ -306,19 +355,25 @@ function Page() {
                         </SelectContent>
                       </Select>
                       {errors.contactMethod ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.contactMethod.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {errors.contactMethod.message}
+                        </p>
                       ) : null}
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <Button type="submit" size="lg" disabled={isSubmitting} className="h-12 px-8 text-sm font-bold uppercase tracking-wide">
-                    {isSubmitting ? "Submitting..." : "Submit Request"}
+                  <Button
+                    type="submit"
+                    size="lg"
+                    disabled={isSubmitting}
+                    className="h-12 px-8 text-sm font-semibold"
+                  >
+                    {isSubmitting ? "Sending..." : "Send request"}
                   </Button>
                   <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                    Note: this form is not yet connected to a mailbox. For an immediate response,
-                    please call or WhatsApp us directly.
+                    We confirm the scope and price with you before any work starts.
                   </p>
                 </div>
               </form>
@@ -329,18 +384,18 @@ function Page() {
             <InfoCard title="What Happens Next">
               <ol className="space-y-3">
                 <li className="flex gap-2.5">
-                  <span className="font-bold text-primary">1.</span>
+                  <span className="font-semibold text-primary">1.</span>
                   <span>Our team reviews the details you've submitted.</span>
                 </li>
                 <li className="flex gap-2.5">
-                  <span className="font-bold text-primary">2.</span>
+                  <span className="font-semibold text-primary">2.</span>
                   <span>
-                    We contact you by your preferred method to confirm scope and, if needed,
-                    arrange a site visit.
+                    We contact you by your preferred method to confirm scope and, if needed, arrange
+                    a site visit.
                   </span>
                 </li>
                 <li className="flex gap-2.5">
-                  <span className="font-bold text-primary">3.</span>
+                  <span className="font-semibold text-primary">3.</span>
                   <span>We provide a quotation based on the actual work required.</span>
                 </li>
               </ol>
@@ -351,7 +406,7 @@ function Page() {
               <div className="mt-4 flex flex-col gap-3">
                 <a
                   href={site.phoneHref}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
                 >
                   <Phone className="size-4" aria-hidden="true" /> {site.phoneDisplay}
                 </a>
@@ -371,8 +426,8 @@ function Page() {
                 <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                 <p>
                   Industrial cleaning, commercial contracts, post-construction cleaning, large
-                  properties and staffing contracts are best assessed on site. Tick "Request a
-                  site visit" above and we'll arrange a convenient time.
+                  properties and staffing contracts are best assessed on site. Tick "Request a site
+                  visit" above and we'll arrange a convenient time.
                 </p>
               </div>
             </InfoCard>

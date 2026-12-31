@@ -19,7 +19,10 @@ export const Route = createFileRoute("/cleaning/specialist")({
         content:
           "Specialist cleaning services from MOH SHINE, arranged around the specific surfaces and items that need attention.",
       },
-      { property: "og:title", content: "Specialist Cleaning | Moh-Shine Cleaners Movers & Fumigation" },
+      {
+        property: "og:title",
+        content: "Specialist Cleaning | Moh-Shine Cleaners Movers & Fumigation",
+      },
       {
         property: "og:description",
         content:

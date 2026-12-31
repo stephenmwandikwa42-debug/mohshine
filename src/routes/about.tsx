@@ -63,7 +63,7 @@ function Page() {
 
       <Section>
         <SectionHead eyebrow="Company" title="Who We Are" />
-        <div className="mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground">
+        <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-muted-foreground">
           <p>
             MOH SHINE helps homeowners, businesses, institutions and property managers maintain
             cleaner and more manageable spaces.
@@ -72,19 +72,22 @@ function Page() {
             Our work ranges from individual home cleaning to commercial contracts, industrial
             cleaning, pest control, cleaning staff supply and relocation support.
           </p>
-          <p>Because these requirements often overlap, MOH SHINE brings them together under one company.</p>
+          <p>
+            Because these requirements often overlap, MOH SHINE brings them together under one
+            company.
+          </p>
         </div>
       </Section>
 
       <Section tone="muted">
         <div className="grid gap-8 lg:grid-cols-2">
           <InfoCard title="Mission">
-            To provide dependable cleaning, hygiene and facility-support services that help
-            clients maintain clean, safe and well-managed environments.
+            To provide dependable cleaning, hygiene and facility-support services that help clients
+            maintain clean, safe and well-managed environments.
           </InfoCard>
           <InfoCard title="Vision">
-            To build a trusted service company known for reliable cleaning, pest control,
-            staffing, cleaning products and facility-support solutions.
+            To build a trusted service company known for reliable cleaning, pest control, staffing,
+            cleaning products and facility-support solutions.
           </InfoCard>
         </div>
       </Section>

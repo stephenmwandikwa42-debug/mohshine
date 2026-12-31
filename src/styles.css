@@ -1,6 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/funnel-display";
+@import "@fontsource-variable/funnel-sans";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -11,8 +13,8 @@
  */
 
 @theme inline {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Funnel Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Funnel Display Variable", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -53,52 +55,52 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --shadow-card: 0 1px 2px oklch(0.25 0.05 240 / 6%), 0 8px 24px oklch(0.25 0.05 240 / 6%);
-  --shadow-lift: 0 4px 12px oklch(0.25 0.05 240 / 10%), 0 18px 40px oklch(0.25 0.05 240 / 10%);
+  --shadow-card: 0 0 0 0 transparent;
+  --shadow-lift: 0 24px 48px -24px rgb(10 45 74 / 28%);
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.375rem;
 
   --background: oklch(1 0 0);
-  --foreground: oklch(0.24 0.028 254);
+  --foreground: #0a2338;
 
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.24 0.028 254);
+  --card-foreground: #0a2338;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.24 0.028 254);
+  --popover-foreground: #0a2338;
 
   /* Bright blue / cyan */
-  --primary: oklch(0.6415 0.1356 237.07);
-  --primary-foreground: oklch(0.99 0.005 240);
-  --primary-dark: oklch(0.3993 0.0973 245.4);
+  --primary: #0a6cb0;
+  --primary-foreground: #ffffff;
+  --primary-dark: #0a2d4a;
 
-  --secondary: oklch(0.96 0.012 240);
-  --secondary-foreground: oklch(0.3 0.05 250);
+  --secondary: #edf4f9;
+  --secondary-foreground: #123a5a;
 
-  --muted: oklch(0.965 0.008 240);
-  --muted-foreground: oklch(0.52 0.025 250);
+  --muted: #edf4f9;
+  --muted-foreground: #4a6073;
 
-  --accent: oklch(0.95 0.03 235);
-  --accent-foreground: oklch(0.33 0.098 250);
+  --accent: #e2eef7;
+  --accent-foreground: #0a2d4a;
 
   /* Red — main CTAs, alerts, highlights */
-  --brand-red: oklch(0.5916 0.2247 26.24);
-  --brand-red-foreground: oklch(0.99 0.005 60);
+  --brand-red: #cf2a2e;
+  --brand-red-foreground: #ffffff;
 
   /* Orange / gold — icons, badges, small accents */
-  --brand-gold: oklch(0.7837 0.1587 72.99);
+  --brand-gold: #f0a62f;
   --brand-gold-foreground: oklch(0.26 0.05 60);
 
-  --charcoal: oklch(0.26 0.022 252);
-  --charcoal-foreground: oklch(0.97 0.005 240);
+  --charcoal: #071f33;
+  --charcoal-foreground: #f3f8fb;
 
   --destructive: oklch(0.56 0.213 27);
   --destructive-foreground: oklch(0.99 0.005 60);
 
-  --border: oklch(0.915 0.012 246);
-  --input: oklch(0.915 0.012 246);
-  --ring: oklch(0.58 0.166 244);
+  --border: #d3e0ea;
+  --input: #b9cbd9;
+  --ring: #0a6cb0;
 
   --sidebar: oklch(0.98 0.006 247);
   --sidebar-foreground: oklch(0.24 0.028 254);
@@ -170,22 +172,92 @@
   h4,
   h5 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 }
 
 @utility container-page {
   width: 100%;
   margin-inline: auto;
-  max-width: 80rem;
-  padding-inline: 1rem;
+  max-width: 84rem;
+  padding-inline: 1.25rem;
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
 }
 
+/* Short plain label above a title. Sentence case, never shouted. */
 @utility eyebrow {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-primary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-muted-foreground);
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius);
+  padding: 0.625rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color 150ms,
+    color 150ms,
+    border-color 150ms;
+}
+
+/* The wipe in the homepage hero: a real range input laid over the photo. */
+.wipe-range {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.wipe-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 3.5rem;
+  height: 100%;
+}
+.wipe-range::-webkit-slider-runnable-track {
+  height: 100%;
+}
+.wipe-range::-moz-range-thumb {
+  width: 3.5rem;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+.wipe-range:focus-visible {
+  outline: none;
+}
+.wipe-range:focus-visible + .wipe-handle {
+  outline: 3px solid var(--color-brand-gold);
+  outline-offset: 2px;
+}
+
+:where(a, button, summary, [role="button"]):focus-visible {
+  outline: 3px solid var(--color-brand-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

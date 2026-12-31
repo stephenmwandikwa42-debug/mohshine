@@ -4,7 +4,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { CTABand, PageHero, RelatedServices, Section, SectionHead } from "@/components/site/ui";
-import { heroImages } from "@/lib/images";
 import { createBooking } from "@/lib/shop.functions";
 import { site } from "@/lib/site";
 
@@ -98,8 +97,7 @@ function Page() {
   return (
     <>
       <PageHero
-        image={heroImages.quote.src}
-        imageAlt={heroImages.quote.alt}
+        compact
         eyebrow="Booking"
         title="Book a Service"
         intro="Choose the service you need, pick a preferred date and time, and tell us where the work is. We confirm every booking before the team is dispatched."
@@ -108,19 +106,19 @@ function Page() {
       <Section>
         {reference ? (
           <div className="mx-auto max-w-2xl rounded-lg border border-primary/30 bg-secondary p-8 text-center shadow-card">
-            <h2 className="font-display text-2xl font-extrabold text-foreground">
+            <h2 className="font-display text-2xl font-semibold text-foreground">
               Booking request received
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
               Your booking reference is{" "}
-              <span className="font-bold text-primary">{reference}</span>. We will contact you on
-              the phone number you provided to confirm the date, time and details before the team is
-              assigned.
+              <span className="font-semibold text-primary">{reference}</span>. We will contact you
+              on the phone number you provided to confirm the date, time and details before the team
+              is assigned.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <a
                 href={site.phoneHref}
-                className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground"
+                className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground"
               >
                 Call {site.phoneDisplay}
               </a>
@@ -135,7 +133,10 @@ function Page() {
           </div>
         ) : (
           <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-start">
-            <form onSubmit={onSubmit} className="rounded-lg border border-border bg-card p-6 shadow-card sm:p-8">
+            <form
+              onSubmit={onSubmit}
+              className="rounded-lg border border-border bg-card p-6 shadow-card sm:p-8"
+            >
               <SectionHead eyebrow="Booking Form" title="Tell Us What You Need" />
 
               <div className="mt-8 grid gap-5 sm:grid-cols-2">
@@ -250,7 +251,7 @@ function Page() {
               <button
                 type="submit"
                 disabled={pending}
-                className="mt-8 inline-flex h-12 items-center rounded-md bg-brand-red px-7 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90 disabled:opacity-60"
+                className="mt-8 inline-flex h-12 items-center rounded-md bg-brand-red px-7 text-sm font-semibold text-brand-red-foreground transition-colors hover:bg-brand-red/90 disabled:opacity-60"
               >
                 {pending ? "Sending…" : "Request Booking"}
               </button>
@@ -262,8 +263,10 @@ function Page() {
 
             <aside className="space-y-5">
               <div className="rounded-lg border border-border bg-card p-6 shadow-card">
-                <h3 className="font-display text-lg font-bold text-foreground">How Booking Works</h3>
-                <ol className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+                <h3 className="font-display text-lg font-semibold text-foreground">
+                  How Booking Works
+                </h3>
+                <ol className="mt-4 space-y-3 text-base leading-relaxed text-muted-foreground">
                   <li>1. Send the booking request with your preferred date and time.</li>
                   <li>2. We review the job and call you to confirm the details.</li>
                   <li>3. The date and time are confirmed and the team is assigned.</li>
@@ -271,25 +274,29 @@ function Page() {
                 </ol>
               </div>
               <div className="rounded-lg border border-border bg-secondary p-6">
-                <h3 className="font-display text-lg font-bold text-foreground">Prefer to talk?</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                <h3 className="font-display text-lg font-semibold text-foreground">
+                  Prefer to talk?
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                   Call or WhatsApp us and we can take the booking over the phone.
                 </p>
                 <a
                   href={site.phoneHref}
-                  className="mt-4 inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground"
+                  className="mt-4 inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground"
                 >
                   {site.phoneDisplay}
                 </a>
               </div>
               <div className="rounded-lg border border-border bg-card p-6 shadow-card">
-                <h3 className="font-display text-lg font-bold text-foreground">Need products instead?</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                <h3 className="font-display text-lg font-semibold text-foreground">
+                  Need products instead?
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                   Cleaning detergents and hygiene products can be ordered and paid for online.
                 </p>
                 <Link
                   to="/products"
-                  className="mt-4 inline-flex items-center text-sm font-bold text-primary"
+                  className="mt-4 inline-flex items-center text-sm font-semibold text-primary"
                 >
                   Shop products
                 </Link>

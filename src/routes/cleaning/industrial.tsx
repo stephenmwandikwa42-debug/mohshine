@@ -19,7 +19,10 @@ export const Route = createFileRoute("/cleaning/industrial")({
         content:
           "Heavy-duty industrial cleaning for factories, warehouses, workshops and production facilities from MOH SHINE.",
       },
-      { property: "og:title", content: "Industrial Cleaning | Moh-Shine Cleaners Movers & Fumigation" },
+      {
+        property: "og:title",
+        content: "Industrial Cleaning | Moh-Shine Cleaners Movers & Fumigation",
+      },
       {
         property: "og:description",
         content:
@@ -102,13 +105,13 @@ function Page() {
           intro="Industrial cleaning should be planned according to the actual facility."
         />
         <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-start">
-          <p className="text-sm leading-relaxed text-muted-foreground">
+          <p className="text-base leading-relaxed text-muted-foreground">
             Before larger assignments, MOH SHINE should assess the site to confirm the right team,
             equipment and schedule for the work.
           </p>
           <ul className="grid gap-2.5 sm:grid-cols-2">
             {assessmentPoints.map((point) => (
-              <li key={point} className="text-sm leading-relaxed text-foreground">
+              <li key={point} className="text-base leading-relaxed text-foreground">
                 • {point}
               </li>
             ))}

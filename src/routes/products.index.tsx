@@ -74,11 +74,13 @@ function Page() {
                   className="h-44 w-full object-cover"
                 />
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-display text-lg font-bold text-foreground">{product.name}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  <h3 className="font-display text-lg font-semibold text-foreground">
+                    {product.name}
+                  </h3>
+                  <p className="mt-2 flex-1 text-base leading-relaxed text-muted-foreground">
                     {product.summary}
                   </p>
-                  <p className="mt-4 font-display text-xl font-extrabold text-primary">
+                  <p className="mt-4 font-display text-xl font-semibold text-primary">
                     {formatKes(Number(product.price_kes))}
                     <span className="ml-1.5 text-xs font-semibold text-muted-foreground">
                       / {product.pack_size}
@@ -87,7 +89,7 @@ function Page() {
                   <Link
                     to="/products/$slug"
                     params={{ slug: product.slug }}
-                    className="mt-5 inline-flex h-11 items-center justify-center rounded-md bg-brand-red px-5 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
+                    className="mt-5 inline-flex h-11 items-center justify-center rounded-md bg-brand-red px-5 text-sm font-semibold text-brand-red-foreground transition-colors hover:bg-brand-red/90"
                   >
                     View &amp; Buy
                   </Link>
@@ -107,14 +109,14 @@ function Page() {
         <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-start">
           <ul className="grid gap-2.5 sm:grid-cols-2">
             {bulkTargets.map((target) => (
-              <li key={target} className="text-sm leading-relaxed text-foreground">
+              <li key={target} className="text-base leading-relaxed text-foreground">
                 • {target}
               </li>
             ))}
           </ul>
           <Link
             to="/quote"
-            className="inline-flex h-12 w-fit items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
+            className="inline-flex h-12 w-fit items-center rounded-md bg-brand-red px-6 text-sm font-semibold text-brand-red-foreground transition-colors hover:bg-brand-red/90"
           >
             Request Bulk Quote
           </Link>
@@ -130,7 +132,7 @@ function Page() {
         <div className="mt-6">
           <Link
             to="/quote"
-            className="inline-flex h-12 items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
+            className="inline-flex h-12 items-center rounded-md bg-brand-red px-6 text-sm font-semibold text-brand-red-foreground transition-colors hover:bg-brand-red/90"
           >
             Ask About Reseller Supply
           </Link>
