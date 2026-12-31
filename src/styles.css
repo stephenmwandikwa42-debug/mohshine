@@ -53,12 +53,12 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --shadow-card: 0 1px 2px oklch(0.25 0.05 240 / 6%), 0 8px 24px oklch(0.25 0.05 240 / 6%);
+  --shadow-card: 0 1px 2px oklch(0.25 0.05 240 / 5%), 0 10px 30px -12px oklch(0.25 0.05 240 / 14%);
   --shadow-lift: 0 4px 12px oklch(0.25 0.05 240 / 10%), 0 18px 40px oklch(0.25 0.05 240 / 10%);
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 
   --background: oklch(1 0 0);
   --foreground: oklch(0.24 0.028 254);
@@ -69,7 +69,8 @@
   --popover-foreground: oklch(0.24 0.028 254);
 
   /* Bright blue / cyan */
-  --primary: oklch(0.6415 0.1356 237.07);
+  /* A little deeper than the logo blue, so white text and links are easy to read. */
+  --primary: oklch(0.56 0.128 240);
   --primary-foreground: oklch(0.99 0.005 240);
   --primary-dark: oklch(0.3993 0.0973 245.4);
 
@@ -90,7 +91,7 @@
   --brand-gold: oklch(0.7837 0.1587 72.99);
   --brand-gold-foreground: oklch(0.26 0.05 60);
 
-  --charcoal: oklch(0.26 0.022 252);
+  --charcoal: oklch(0.235 0.05 247);
   --charcoal-foreground: oklch(0.97 0.005 240);
 
   --destructive: oklch(0.56 0.213 27);
@@ -188,4 +189,35 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-primary);
+}
+
+/* On phones, a long set of cards becomes one row to swipe, with the next card peeking in. */
+@utility swipe-row {
+  @media (width < 40rem) {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    margin-inline: -1rem;
+    padding: 0 1rem 1rem;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x mandatory;
+    & > * {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+  }
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 3px solid var(--color-brand-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

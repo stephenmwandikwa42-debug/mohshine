@@ -14,7 +14,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-import { heroImages, industryImages, serviceImages } from "@/lib/images";
+import { heroImages, industryImages, productImages, serviceImages } from "@/lib/images";
 import { industries, services } from "@/lib/site";
 import { CTABand, CheckList, LinkCard, Section, SectionHead } from "@/components/site/ui";
 import { PackagesSection, ServiceFinder } from "@/components/site/ServiceFinder";
@@ -157,6 +157,8 @@ const productCategories = [
   "Heavy-Duty Cleaning Products",
 ];
 
+const productPicks = ["Floor Cleaner", "Toilet Cleaner"];
+
 const heroServiceGroups = [
   {
     icon: House,
@@ -206,16 +208,16 @@ function Home() {
                 )}
               </p>
 
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-7 flex gap-3">
                 <Link
                   to="/booking"
-                  className="inline-flex h-12 items-center rounded-md bg-primary-dark px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-dark/90"
+                  className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-md sm:flex-none bg-primary-dark px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-dark/90"
                 >
                   {tx("Book a Service")}
                 </Link>
                 <Link
                   to="/quote"
-                  className="inline-flex h-12 items-center rounded-md border border-border bg-background px-6 text-sm font-bold text-foreground transition-colors hover:bg-secondary"
+                  className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-md border border-border bg-background px-6 sm:flex-none text-sm font-bold text-foreground transition-colors hover:bg-secondary"
                 >
                   {tx("Get a Quote")}
                 </Link>
@@ -224,7 +226,7 @@ function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={tx("Ask about our services on WhatsApp")}
-                  className="inline-flex size-12 items-center justify-center rounded-md border border-border text-primary-dark transition-colors hover:bg-secondary"
+                  className="hidden size-12 items-center justify-center rounded-md border sm:inline-flex border-border text-primary-dark transition-colors hover:bg-secondary"
                 >
                   <MessageCircle className="size-5" aria-hidden="true" />
                 </a>
@@ -237,8 +239,10 @@ function Home() {
                 <div className="mt-5 grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-4">
                   {heroServiceGroups.map(({ icon: Icon, title, detail, to }) => (
                     <Link key={title} to={to} className="group min-w-0">
-                      <Icon className="size-6 text-primary" strokeWidth={1.8} aria-hidden="true" />
-                      <span className="mt-2 block text-sm font-bold text-foreground group-hover:text-primary">
+                      <span className="flex size-11 items-center justify-center rounded-md bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <Icon className="size-5.5" strokeWidth={1.8} aria-hidden="true" />
+                      </span>
+                      <span className="mt-3 block text-sm font-bold text-foreground group-hover:text-primary">
                         {tx(title)}
                       </span>
                       <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
@@ -276,8 +280,8 @@ function Home() {
       </section>
 
       {/* TRUST STRIP */}
-      <div className="border-y border-border bg-secondary">
-        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-5 text-sm font-semibold text-foreground sm:px-6 lg:grid-cols-4">
+      <div className="border-y border-border bg-background">
+        <ul className="container-page grid grid-cols-2 gap-4 py-5 text-sm font-semibold text-foreground lg:grid-cols-4">
           {[
             "Trained, uniformed teams",
             "Our own manufactured products",
@@ -295,7 +299,7 @@ function Home() {
       <ServiceFinder />
 
       {/* SERVICES */}
-      <Section id="services">
+      <Section id="services" tone="muted">
         <SectionHead
           eyebrow="What We Do"
           title="Services"
@@ -374,18 +378,23 @@ function Home() {
           title="Services That Work Together"
           intro="Pick the package closest to your situation. We adjust it to your property and confirm the price before work starts."
         />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 swipe-row gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-3">
           {packages.map((pack) => (
             <div
               key={pack.title}
-              className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-card transition-shadow hover:shadow-lift"
+              className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-card transition-shadow last:sm:col-span-full last:lg:grid last:lg:grid-cols-[1fr_1.6fr_auto] last:lg:items-center last:lg:gap-x-10 hover:shadow-lift"
             >
-              <h3 className="font-display text-lg font-bold text-foreground">{tx(pack.title)}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{tx(pack.suitable)}</p>
-              <CheckList className="mt-4 flex-1" items={pack.includes} />
+              <div>
+                <h3 className="font-display text-lg font-bold text-foreground">{tx(pack.title)}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{tx(pack.suitable)}</p>
+              </div>
+              <CheckList
+                className="mt-4 flex-1 [:last-child>&]:lg:mt-0 [:last-child>&]:lg:grid-cols-2"
+                items={pack.includes}
+              />
               <Link
                 to="/quote"
-                className="mt-5 inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="mt-5 inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 [:last-child>&]:lg:mt-0"
               >
                 {tx(pack.cta)}
               </Link>
@@ -399,8 +408,10 @@ function Home() {
         <SectionHead eyebrow="Why MOH SHINE" title="Reliable From Start to Finish" />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {whyUs.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-lg border border-border bg-card p-6">
-              <Icon className="size-6 text-brand-gold" aria-hidden="true" />
+            <div key={title} className="rounded-lg border border-border bg-card p-6 shadow-card">
+              <span className="flex size-12 items-center justify-center rounded-md bg-brand-gold/15 text-brand-gold-foreground">
+                <Icon className="size-6" aria-hidden="true" />
+              </span>
               <h3 className="mt-4 font-display text-base font-bold text-foreground">{tx(title)}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{tx(text)}</p>
             </div>
@@ -459,7 +470,7 @@ function Home() {
                 {tx("Support can include")}
               </h3>
               <CheckList
-                className="mt-3 text-white/85"
+                className="mt-3 text-white/85 [&_svg]:text-brand-gold"
                 items={[
                   "Routine cleaning",
                   "Dedicated cleaners",
@@ -499,7 +510,7 @@ function Home() {
       {/* INDUSTRIES */}
       <Section>
         <SectionHead eyebrow="Who We Serve" title="Industries" />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {industries.map((industry) => (
             <div
               key={industry.title}
@@ -512,14 +523,14 @@ function Home() {
                   width={900}
                   height={700}
                   loading="lazy"
-                  className="h-40 w-full object-cover"
+                  className="h-28 w-full object-cover sm:h-44"
                 />
               ) : null}
-              <div className="p-6">
-                <h3 className="font-display text-lg font-bold text-foreground">
+              <div className="p-4 sm:p-6">
+                <h3 className="font-display text-base font-bold text-foreground sm:text-lg">
                   {tx(industry.title)}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-3 hidden text-sm sm:block leading-relaxed text-muted-foreground">
                   {tx(industry.text)}
                 </p>
               </div>
@@ -631,6 +642,19 @@ function Home() {
                 {tx("Request Bulk Quote")}
               </Link>
             </div>
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5">
+              {productPicks.map((name) => (
+                <Img
+                  key={name}
+                  src={productImages[name]?.src}
+                  alt={productImages[name]?.alt ?? ""}
+                  width={900}
+                  height={700}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full rounded-lg object-cover"
+                />
+              ))}
+            </div>
           </div>
           <div className="rounded-lg border border-border bg-secondary p-7">
             <p className="eyebrow">{tx("Movers")}</p>
@@ -699,17 +723,29 @@ function Home() {
 
       {/* OUR WORK */}
       <Section>
-        <SectionHead
-          eyebrow="Our Work"
-          title="Recent Work"
-          intro="Photos and details of completed jobs are added here as they become available."
-        />
-        <Link
-          to="/our-work"
-          className="mt-6 inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
-        >
-          {tx("View Our Work")}
-        </Link>
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <SectionHead
+              eyebrow="Our Work"
+              title="Recent Work"
+              intro="Photos and details of completed jobs are added here as they become available."
+            />
+            <Link
+              to="/our-work"
+              className="mt-6 inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+            >
+              {tx("View Our Work")}
+            </Link>
+          </div>
+          <Img
+            src={heroImages.ourWork.src}
+            alt={heroImages.ourWork.alt}
+            width={1600}
+            height={1000}
+            loading="lazy"
+            className="w-full rounded-lg object-cover shadow-card"
+          />
+        </div>
       </Section>
 
       <CTABand

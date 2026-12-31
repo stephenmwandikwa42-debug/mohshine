@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 import { finder, packages } from "@/lib/service-extras";
 import { getServiceBySlug } from "@/lib/service-catalogue";
@@ -58,31 +58,31 @@ export function ServiceFinder() {
 export function PackagesSection() {
   const tx = useText();
   return (
-    <Section tone="muted">
+    <Section>
       <SectionHead
         eyebrow="Combined Packages"
         title="One Team. One Booking."
         intro="Cleaning, fumigation and moving combined — so you deal with one company instead of three."
       />
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 swipe-row gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-4">
         {packages.map((p) => (
           <div
             key={p.name}
-            className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-card"
+            className="flex flex-col rounded-lg border border-border border-t-4 border-t-primary bg-card p-6 shadow-card transition-shadow hover:shadow-lift"
           >
             <h3 className="font-display text-xl font-bold text-foreground">{tx(p.name)}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{tx(p.forWho)}</p>
             <ul className="mt-4 flex-1 space-y-2 text-sm text-foreground">
               {p.includes.map((i) => (
                 <li key={i} className="flex gap-2">
-                  <span className="text-primary">✓</span>
+                  <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                   {tx(i)}
                 </li>
               ))}
             </ul>
             <Link
               to="/quote"
-              className="mt-6 inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+              className="mt-6 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/90"
             >
               {tx("Request Package")}
             </Link>

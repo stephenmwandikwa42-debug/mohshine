@@ -57,11 +57,11 @@ function Wordmark() {
         height={52}
         className="size-10 shrink-0 object-contain sm:size-12"
       />
-      <span className="hidden leading-tight sm:block">
+      <span className="block leading-tight">
         <span className="block whitespace-nowrap font-display text-base font-extrabold text-primary-dark lg:text-lg">
           {tx("MOH SHINE")}
         </span>
-        <span className="block whitespace-nowrap text-[10px] font-semibold uppercase text-muted-foreground">
+        <span className="hidden whitespace-nowrap text-[10px] sm:block font-semibold uppercase text-muted-foreground">
           {tx("Cleaners Movers & Fumigation")}
         </span>
       </span>

@@ -1,5 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
+import { ChevronDown } from "lucide-react";
+
 import { CheckList, CTABand, PageHero, Section, SectionHead } from "@/components/site/ui";
 import { ServiceRequestDialog } from "@/components/site/ServiceRequestDialog";
 import { getServiceBySlug, serviceCatalogue } from "@/lib/service-catalogue";
@@ -75,7 +77,7 @@ function ServicePage() {
       />
 
       <div className="border-b border-border bg-background">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-5 sm:px-6">
+        <div className="container-page flex flex-wrap items-center gap-4 py-5">
           <ServiceRequestDialog
             serviceSlug={service.slug}
             serviceTitle={service.title}
@@ -153,8 +155,12 @@ function ServicePage() {
         <div className="mt-8 divide-y divide-border rounded-lg border border-border">
           {extras.faqs.map((f) => (
             <details key={f.q} className="group p-5">
-              <summary className="cursor-pointer list-none font-display font-bold text-foreground">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display font-bold text-foreground [&::-webkit-details-marker]:hidden">
                 {tx(f.q)}
+                <ChevronDown
+                  className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180"
+                  aria-hidden="true"
+                />
               </summary>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{tx(f.a)}</p>
             </details>

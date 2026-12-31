@@ -93,11 +93,16 @@ export function PageHero({
         <Img
           src={image}
           alt={imageAlt ?? ""}
-          className="absolute inset-0 size-full object-cover opacity-25"
+          className="absolute inset-0 size-full object-cover"
           loading="eager"
         />
       ) : null}
-      <div className="relative container-page py-16 lg:py-24">
+      {/* Solid behind the words, clearing towards the photo. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-t from-primary-dark via-primary-dark/85 to-primary-dark/45 md:bg-linear-to-r md:via-primary-dark/80 md:via-45% md:to-primary-dark/5"
+      />
+      <div className="relative container-page py-16 lg:py-28">
         <p className="eyebrow text-brand-gold">{tx(eyebrow)}</p>
         <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] sm:text-5xl">
           {tx(title)}
@@ -116,13 +121,13 @@ export function PageHero({
             href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-md border border-white/30 px-6 text-sm font-semibold transition-colors hover:bg-white/10"
+            className="inline-flex h-12 items-center gap-2 rounded-md border border-white/40 bg-primary-dark/40 px-6 text-sm font-semibold transition-colors hover:bg-primary-dark/70"
           >
             <MessageCircle className="size-4" aria-hidden="true" /> {tx("WhatsApp Us")}
           </a>
           <a
             href={site.phoneHref}
-            className="inline-flex h-12 items-center gap-2 rounded-md border border-white/30 px-6 text-sm font-semibold transition-colors hover:bg-white/10"
+            className="inline-flex h-12 items-center gap-2 rounded-md border border-white/40 bg-primary-dark/40 px-6 text-sm font-semibold transition-colors hover:bg-primary-dark/70"
           >
             <Phone className="size-4" aria-hidden="true" /> {site.phoneDisplay}
           </a>
@@ -143,7 +148,7 @@ export function CheckList({
 }) {
   const tx = useText();
   return (
-    <ul className={cn("grid gap-2.5", columns === 2 && "sm:grid-cols-2", className)}>
+    <ul className={cn("grid content-start gap-2.5", columns === 2 && "sm:grid-cols-2", className)}>
       {items.map((item) => (
         <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed">
           <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
@@ -194,7 +199,7 @@ export function LinkCard({
 }) {
   const tx = useText();
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lift">
+    <div className="group relative flex overflow-hidden rounded-lg border border-border bg-card shadow-card transition-[box-shadow,border-color] hover:border-primary/40 hover:shadow-lift sm:flex-col">
       {image ? (
         <Img
           src={image}
@@ -202,17 +207,23 @@ export function LinkCard({
           width={900}
           height={600}
           loading="lazy"
-          className="h-44 w-full object-cover"
+          className="w-32 shrink-0 object-cover sm:h-48 sm:w-full"
         />
       ) : null}
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
         <h3 className="font-display text-lg font-bold text-foreground">{tx(title)}</h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{tx(text)}</p>
+        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground sm:mt-3 sm:line-clamp-none">
+          {tx(text)}
+        </p>
         <Link
           to={to}
-          className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:gap-2.5 hover:text-primary-dark"
+          className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-primary after:absolute after:inset-0 sm:mt-5"
         >
-          {tx(cta)} <ArrowRight className="size-4" aria-hidden="true" />
+          {tx(cta)}{" "}
+          <ArrowRight
+            className="size-4 transition-transform group-hover:translate-x-1"
+            aria-hidden="true"
+          />
         </Link>
       </div>
     </div>
@@ -257,10 +268,10 @@ export function CTABand({
   const tx = useText();
   const { site } = useSite();
   return (
-    <section className="bg-primary py-14 text-primary-foreground">
+    <section className="bg-primary-dark bg-linear-to-r from-primary-dark to-primary py-16 text-primary-foreground lg:py-20">
       <div className="container-page flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
         <div className="max-w-2xl">
-          <h2 className="text-2xl font-extrabold sm:text-3xl">{tx(title)}</h2>
+          <h2 className="text-3xl font-extrabold sm:text-4xl">{tx(title)}</h2>
           <p className="mt-2 text-sm leading-relaxed text-white/85 sm:text-base">{tx(text)}</p>
         </div>
         <div className="flex flex-wrap gap-3">
