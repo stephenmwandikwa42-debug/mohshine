@@ -237,7 +237,10 @@ export function Header() {
             >
               <ShoppingCart className="size-4.5" aria-hidden="true" />
               {count > 0 ? (
-                <span className="absolute -right-1.5 -top-1.5 flex min-w-5 items-center justify-center rounded-full bg-brand-red px-1 text-[10px] font-bold text-brand-red-foreground">
+                <span
+                  key={count}
+                  className="motion-pop absolute -right-1.5 -top-1.5 flex min-w-5 items-center justify-center rounded-full bg-brand-red px-1 text-[10px] font-bold text-brand-red-foreground"
+                >
                   {count}
                 </span>
               ) : null}
@@ -267,7 +270,7 @@ export function Header() {
       </div>
 
       {open ? (
-        <div className="fixed inset-0 z-50 bg-background lg:hidden">
+        <div className="fixed inset-0 z-50 bg-background duration-200 animate-in fade-in slide-in-from-right-6 lg:hidden">
           <div className="flex h-16 items-center justify-between border-b border-border px-4">
             <Wordmark />
             <button

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import type { CSSProperties } from "react";
 import {
   ArrowRight,
   Boxes,
@@ -219,19 +220,21 @@ function Home() {
         <div className="container-page">
           <div className="overflow-hidden rounded-lg border border-border bg-card shadow-lift lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(22rem,2fr)]">
             <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-14 lg:py-14">
-              <p className="eyebrow">{tx("Cleaning, fumigation and moving in Nairobi")}</p>
-              <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-[1.08] text-foreground sm:text-5xl">
+              <p className="motion-rise eyebrow">
+                {tx("Cleaning, fumigation and moving in Nairobi")}
+              </p>
+              <h1 className="motion-rise mt-4 max-w-2xl text-4xl [--step:1] font-extrabold leading-[1.08] text-foreground sm:text-5xl">
                 {tx("Complete Cleaning.")}
                 <br />
                 <span className="text-primary">{tx("One Reliable Team.")}</span>
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="motion-rise mt-5 max-w-xl text-base [--step:2] leading-relaxed text-muted-foreground sm:text-lg">
                 {tx(
                   "We clean, fumigate and move homes, offices and large facilities, and we make the cleaning products our teams use.",
                 )}
               </p>
 
-              <div className="mt-7 flex gap-2 sm:gap-3">
+              <div className="motion-rise mt-7 flex gap-2 [--step:3] sm:gap-3">
                 <Link
                   to="/booking"
                   className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-md sm:flex-none bg-primary-dark px-2 sm:px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-dark/90"
@@ -260,8 +263,13 @@ function Home() {
                   {tx("Our service range")}
                 </p>
                 <div className="mt-5 grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-4">
-                  {heroServiceGroups.map(({ icon: Icon, title, detail, to }) => (
-                    <Link key={title} to={to} className="group min-w-0">
+                  {heroServiceGroups.map(({ icon: Icon, title, detail, to }, index) => (
+                    <Link
+                      key={title}
+                      to={to}
+                      className="motion-rise group min-w-0"
+                      style={{ "--step": index + 4 } as CSSProperties}
+                    >
                       <span className="flex size-11 items-center justify-center rounded-md bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                         <Icon className="size-5.5" strokeWidth={1.8} aria-hidden="true" />
                       </span>
@@ -284,8 +292,9 @@ function Home() {
                 fetchPriority="high"
                 width={1600}
                 height={1000}
-                className="absolute inset-0 size-full object-cover"
+                className="motion-settle absolute inset-0 size-full object-cover"
               />
+              <div className="motion-shine" aria-hidden="true" />
               <div
                 className="absolute inset-0 bg-gradient-to-t from-primary-dark/80 via-primary-dark/10 to-transparent"
                 aria-hidden="true"

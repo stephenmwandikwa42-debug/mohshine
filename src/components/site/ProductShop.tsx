@@ -38,14 +38,16 @@ function ProductCard({ product }: { product: ProductRow }) {
         aria-hidden="true"
         className="relative block"
       >
-        <Img
-          src={picture.src}
-          alt=""
-          width={900}
-          height={700}
-          loading="lazy"
-          className="h-52 w-full object-cover"
-        />
+        <span className="block h-52 overflow-hidden">
+          <Img
+            src={picture.src}
+            alt=""
+            width={900}
+            height={700}
+            loading="lazy"
+            className="size-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+        </span>
         <span className="absolute left-3 top-3 rounded-md bg-white px-2.5 py-1 text-xs font-bold text-primary-dark">
           {product.pack_size}
         </span>

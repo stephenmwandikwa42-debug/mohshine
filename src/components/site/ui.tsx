@@ -92,12 +92,12 @@ export function PageHero({
   const tx = useText();
   const { site, whatsappLink } = useSite();
   return (
-    <section className="relative overflow-hidden bg-primary-dark text-white">
+    <section key={title} className="relative overflow-hidden bg-primary-dark text-white">
       {image ? (
         <Img
           src={image}
           alt={imageAlt ?? ""}
-          className="absolute inset-0 size-full object-cover"
+          className="motion-settle absolute inset-0 size-full object-cover"
           loading="eager"
           fetchPriority="high"
         />
@@ -108,14 +108,19 @@ export function PageHero({
         className="absolute inset-0 bg-linear-to-t from-primary-dark via-primary-dark/85 to-primary-dark/45 md:bg-linear-to-r md:via-primary-dark/80 md:via-45% md:to-primary-dark/5"
       />
       <div className={cn("relative container-page py-12 sm:py-16 lg:py-28", form && "max-sm:py-8")}>
-        <p className="eyebrow text-brand-gold">{tx(eyebrow)}</p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] sm:text-5xl">
+        <p className="motion-rise eyebrow text-brand-gold">{tx(eyebrow)}</p>
+        <h1 className="motion-rise mt-3 max-w-3xl text-4xl [--step:1] font-extrabold leading-[1.05] sm:text-5xl">
           {tx(title)}
         </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
+        <p className="motion-rise mt-5 max-w-2xl text-base leading-relaxed text-white/80 [--step:2] sm:text-lg">
           {tx(intro)}
         </p>
-        <div className={cn("mt-8 flex flex-wrap gap-3", form && "max-sm:hidden")}>
+        <div
+          className={cn(
+            "motion-rise mt-8 flex flex-wrap gap-3 [--step:3]",
+            form && "max-sm:hidden",
+          )}
+        >
           <Link
             to="/quote"
             className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-md sm:flex-none bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
@@ -206,14 +211,16 @@ export function LinkCard({
   return (
     <div className="group relative flex overflow-hidden rounded-lg border border-border bg-card shadow-card transition-[box-shadow,border-color] hover:border-primary/40 hover:shadow-lift sm:flex-col">
       {image ? (
-        <Img
-          src={image}
-          alt={imageAlt ?? ""}
-          width={900}
-          height={600}
-          loading="lazy"
-          className="w-32 shrink-0 object-cover sm:h-48 sm:w-full"
-        />
+        <div className="w-32 shrink-0 overflow-hidden sm:h-48 sm:w-full">
+          <Img
+            src={image}
+            alt={imageAlt ?? ""}
+            width={900}
+            height={600}
+            loading="lazy"
+            className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
       ) : null}
       <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
         <h3 className="font-display text-lg font-bold text-foreground">{tx(title)}</h3>
@@ -319,7 +326,7 @@ export function WhatsAppFab() {
       rel="noopener noreferrer"
       aria-label={tx("Chat with MOH SHINE on WhatsApp")}
       className={cn(
-        "fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition-transform hover:scale-105 sm:right-5 sm:size-13",
+        "motion-ring fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition-transform hover:scale-105 sm:right-5 sm:size-13",
         // On phones it would sit on top of the fields; the basket bar has its own WhatsApp button.
         /^\/(booking|quote|checkout|contact|track|estimate)/.test(path) && "max-sm:hidden",
         path === "/products" && count > 0 && "hidden",
