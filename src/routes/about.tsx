@@ -3,24 +3,17 @@ import { createFileRoute } from "@tanstack/react-router";
 import { heroImages } from "@/lib/images";
 import { CTABand, InfoCard, PageHero, Section, SectionHead } from "@/components/site/ui";
 import { useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Moh-Shine Cleaners Movers & Fumigation provides cleaning, pest control, cleaning products, cleaning personnel and moving services for residential, commercial and industrial clients.",
-      },
-      { property: "og:title", content: "About | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        property: "og:description",
-        content:
-          "Moh-Shine Cleaners Movers & Fumigation provides cleaning, pest control, cleaning products, cleaning personnel and moving services for residential, commercial and industrial clients.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/about",
+      title: "About MOH SHINE | Cleaners & Movers in Nairobi",
+      description:
+        "MOH SHINE is a Nairobi company offering cleaning, pest control, moving, cleaning staff and cleaning products to homes, businesses and industry.",
+      crumbs: [{ name: "About", path: "/about" }],
+    }),
   component: Page,
 });
 

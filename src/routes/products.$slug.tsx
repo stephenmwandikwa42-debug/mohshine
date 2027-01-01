@@ -8,6 +8,7 @@ import { formatKes, useCart } from "@/lib/cart";
 import { productPicture } from "@/lib/images";
 import { getProduct, listProducts } from "@/lib/shop.functions";
 import { Img, useText } from "@/lib/content";
+import { absoluteUrl, businessId, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: async ({ params }) => {
@@ -24,15 +25,36 @@ export const Route = createFileRoute("/products/$slug")({
         meta: [{ title: "Product not found | MOH SHINE" }, { name: "robots", content: "noindex" }],
       };
     }
-    const title = `${loaderData.product.name} | MOH SHINE Cleaning Products`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: loaderData.product.summary },
-        { property: "og:title", content: title },
-        { property: "og:description", content: loaderData.product.summary },
+    const { product } = loaderData;
+    const path = `/products/${product.slug}`;
+    return seo({
+      path,
+      title: `${product.name} (${product.pack_size}) in Nairobi | MOH SHINE`,
+      description: `${product.summary} ${product.pack_size} from MOH SHINE in Nairobi. Order online or on WhatsApp.`,
+      crumbs: [
+        { name: "Products", path: "/products" },
+        { name: product.name, path },
       ],
-    };
+      // Google shows this price to shoppers, so only a confirmed price is sent.
+      data: product.price_confirmed
+        ? [
+            {
+              "@type": "Product",
+              name: product.name,
+              description: product.description || product.summary,
+              image: product.image_url || absoluteUrl(productPicture(product).src),
+              brand: { "@type": "Brand", name: "MOH SHINE" },
+              offers: {
+                "@type": "Offer",
+                url: absoluteUrl(path),
+                price: Number(product.price_kes),
+                priceCurrency: "KES",
+                seller: { "@id": businessId },
+              },
+            },
+          ]
+        : [],
+    });
   },
   component: Page,
   notFoundComponent: ProductNotFound,

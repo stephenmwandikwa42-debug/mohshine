@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { CheckList, CTABand, PageHero, Section, SectionHead } from "@/components/site/ui";
 import { ServiceRequestDialog } from "@/components/site/ServiceRequestDialog";
 import { getServiceBySlug, serviceCatalogue } from "@/lib/service-catalogue";
-import { defaultSettings, phoneDigits, type SiteContent } from "@/lib/site-content";
+import { absoluteUrl, businessId, seo } from "@/lib/seo";
 import { serviceExtras } from "@/lib/service-extras";
 import { useText } from "@/lib/content";
 
@@ -15,44 +15,37 @@ export const Route = createFileRoute("/services/$slug")({
     if (!service) throw notFound();
     return service;
   },
-  head: ({ loaderData, matches }) => {
+  head: ({ loaderData }) => {
     if (!loaderData) {
       return {
         meta: [{ title: "Service Not Found | MOH SHINE" }, { name: "robots", content: "noindex" }],
       };
     }
-    const content = matches.find((match) => String(match.routeId) === "__root__")
-      ?.loaderData as unknown as SiteContent | undefined;
-    const title = `${loaderData.title} | MOH SHINE`;
-    const url = `${import.meta.env["VITE_SITE_URL"] ?? ""}/services/${loaderData.slug}`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: loaderData.intro },
-        { property: "og:title", content: title },
-        { property: "og:description", content: loaderData.intro },
-        { property: "og:type", content: "website" },
-        { property: "og:url", content: url },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-      links: [{ rel: "canonical", href: url }],
-      scripts: [
+    const { slug, title, intro } = loaderData;
+    const path = `/services/${slug}`;
+    const parent = {
+      Cleaning: { name: "Cleaning", path: "/cleaning" },
+      Fumigation: { name: "Fumigation", path: "/fumigation" },
+      "Domestic Movers": { name: "Movers", path: "/movers" },
+      "Industrial Movers": { name: "Movers", path: "/movers" },
+    }[loaderData.category];
+    return seo({
+      path,
+      title: `${title} in Nairobi | MOH SHINE`,
+      description: `${intro} Call or WhatsApp MOH SHINE in Nairobi for a quote.`,
+      crumbs: [parent, { name: title, path }],
+      data: [
         {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            name: loaderData.title,
-            description: loaderData.intro,
-            provider: {
-              "@type": "LocalBusiness",
-              name: "Moh-Shine Cleaners Movers & Fumigation",
-              telephone: `+${phoneDigits(content?.settings?.phone || defaultSettings.phone)}`,
-            },
-          }),
+          "@type": "Service",
+          name: title,
+          serviceType: title,
+          description: intro,
+          url: absoluteUrl(path),
+          areaServed: { "@type": "City", name: "Nairobi" },
+          provider: { "@id": businessId },
         },
       ],
-    };
+    });
   },
   notFoundComponent: ServiceNotFound,
   component: ServicePage,

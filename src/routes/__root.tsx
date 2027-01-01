@@ -21,6 +21,8 @@ import { EditorBridge } from "../components/site/EditorBridge";
 import { CartProvider } from "../lib/cart";
 import { ContentProvider } from "../lib/content";
 import { getSiteContent } from "../lib/content.functions";
+import { absoluteUrl, businessData, businessId, jsonLd } from "../lib/seo";
+import type { SiteContent } from "../lib/site-content";
 
 function NotFoundComponent() {
   return (
@@ -86,19 +88,28 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   loader: () => getSiteContent(),
   staleTime: 60_000,
-  head: () => ({
+  head: ({ loaderData }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Cleaning, fumigation, cleaning products, cleaning staff and moving services for homes, offices, institutions and industrial facilities.",
-      },
-      { name: "author", content: "Moh-Shine Cleaners Movers & Fumigation" },
-      { property: "og:type", content: "website" },
+      { title: "MOH SHINE | Cleaning, Fumigation & Movers in Nairobi" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:site_name", content: "MOH SHINE" },
+      { property: "og:locale", content: "en_KE" },
+      { property: "og:image", content: absoluteUrl("/og.jpg") },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#064a78" },
+    ],
+    scripts: [
+      jsonLd(businessData(loaderData as SiteContent | undefined)),
+      jsonLd({
+        "@type": "WebSite",
+        name: "MOH SHINE",
+        url: absoluteUrl("/"),
+        publisher: { "@id": businessId },
+      }),
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -108,7 +119,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap",
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "192x192" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -119,7 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-KE">
       <head>
         <HeadContent />
       </head>

@@ -10,27 +10,20 @@ import {
 } from "@/components/site/ui";
 import { heroImages } from "@/lib/images";
 import { useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/cleaning/post-construction")({
-  head: () => ({
-    meta: [
-      { title: "Post-Construction Cleaning | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Post-construction cleaning for newly built, renovated or refurbished properties before inspection, occupation or handover.",
-      },
-      {
-        property: "og:title",
-        content: "Post-Construction Cleaning | Moh-Shine Cleaners Movers & Fumigation",
-      },
-      {
-        property: "og:description",
-        content:
-          "Post-construction cleaning for newly built, renovated or refurbished properties before inspection, occupation or handover.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/cleaning/post-construction",
+      title: "Cleaning After Construction in Nairobi | MOH SHINE",
+      description:
+        "Cleaning of new, renovated or refurbished buildings in Nairobi before inspection, handover or moving in. Dust, paint and cement marks removed.",
+      crumbs: [
+        { name: "Cleaning", path: "/cleaning" },
+        { name: "Post-Construction Cleaning", path: "/cleaning/post-construction" },
+      ],
+    }),
   component: Page,
 });
 

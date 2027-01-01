@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, Phone, Mail, MessageCircle, ChevronDown, X, ShoppingCart } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import brandMark from "@/assets/moh-shine-mark.png";
+import brandMark from "@/assets/moh-shine-mark.webp";
 import { useCart } from "@/lib/cart";
 import { mainNav, type NavItem } from "@/lib/site";
 import { cn } from "@/lib/utils";

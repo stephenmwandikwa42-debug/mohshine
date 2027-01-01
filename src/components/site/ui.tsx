@@ -99,6 +99,7 @@ export function PageHero({
           alt={imageAlt ?? ""}
           className="absolute inset-0 size-full object-cover"
           loading="eager"
+          fetchPriority="high"
         />
       ) : null}
       {/* Solid behind the words, clearing towards the photo. */}

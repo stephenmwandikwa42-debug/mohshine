@@ -10,24 +10,17 @@ import {
   SectionHead,
 } from "@/components/site/ui";
 import { useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/fumigation")({
-  head: () => ({
-    meta: [
-      { title: "Fumigation | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Pest inspection and treatment for homes, offices, restaurants, warehouses, businesses and other properties from MOH SHINE.",
-      },
-      { property: "og:title", content: "Fumigation | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        property: "og:description",
-        content:
-          "Pest inspection and treatment for homes, offices, restaurants, warehouses, businesses and other properties from MOH SHINE.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/fumigation",
+      title: "Fumigation & Pest Control in Nairobi | MOH SHINE",
+      description:
+        "Treatment for bedbugs, cockroaches, termites, rats and mosquitoes in homes, offices, restaurants and warehouses in Nairobi. Ask MOH SHINE for a quote.",
+      crumbs: [{ name: "Fumigation", path: "/fumigation" }],
+    }),
   component: Page,
 });
 
@@ -109,7 +102,7 @@ function Page() {
     <>
       <PageHero
         eyebrow="Fumigation"
-        title="Fumigation"
+        title="Fumigation and Pest Control in Nairobi"
         intro="Pest inspection and treatment for homes, offices, restaurants, warehouses, businesses and other properties."
         image={heroImages.fumigation.src}
         imageAlt={heroImages.fumigation.alt}

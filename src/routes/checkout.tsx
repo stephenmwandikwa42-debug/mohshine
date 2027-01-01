@@ -10,25 +10,17 @@ import { heroImages } from "@/lib/images";
 import { createOrder } from "@/lib/shop.functions";
 
 import { useSite, useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({
-    meta: [
-      { title: "Checkout | MOH SHINE Cleaning Products" },
-      {
-        name: "description",
-        content:
-          "Review your cleaning product order, enter your delivery details and place the order for M-Pesa payment.",
-      },
-      { property: "og:title", content: "Checkout | MOH SHINE Cleaning Products" },
-      {
-        property: "og:description",
-        content:
-          "Review your cleaning product order, enter your delivery details and place the order for M-Pesa payment.",
-      },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/checkout",
+      title: "Checkout | MOH SHINE Cleaning Products",
+      description:
+        "Review your cleaning product order, enter your delivery details and place the order for M-Pesa payment.",
+      noindex: true,
+    }),
   component: Page,
 });
 

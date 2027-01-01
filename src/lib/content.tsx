@@ -46,7 +46,7 @@ export function useSite() {
   }, [settings]);
 }
 
-const assets = import.meta.glob<string>("../assets/*.{jpg,png}", {
+const assets = import.meta.glob<string>("../assets/*.webp", {
   eager: true,
   query: "?url",
   import: "default",

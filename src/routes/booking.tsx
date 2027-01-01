@@ -8,24 +8,17 @@ import { heroImages } from "@/lib/images";
 import { createBooking } from "@/lib/shop.functions";
 
 import { useSite, useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/booking")({
-  head: () => ({
-    meta: [
-      { title: "Book a Service | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Book cleaning, fumigation, staffing or moving services online. Choose a service, pick a date and time slot, and we confirm the booking with you.",
-      },
-      { property: "og:title", content: "Book a Service | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        property: "og:description",
-        content:
-          "Book cleaning, fumigation, staffing or moving services online. Choose a service, pick a date and time slot, and we confirm the booking with you.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/booking",
+      title: "Book Cleaning, Fumigation or Movers in Nairobi | MOH SHINE",
+      description:
+        "Book a cleaner, fumigation visit or moving team online. Choose the service, date and time, and we call you to confirm before anyone is sent.",
+      crumbs: [{ name: "Book a Service", path: "/booking" }],
+    }),
   component: Page,
 });
 

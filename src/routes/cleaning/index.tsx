@@ -2,24 +2,17 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { heroImages, serviceImages } from "@/lib/images";
 import { CTABand, LinkCard, PageHero, Section, SectionHead } from "@/components/site/ui";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/cleaning/")({
-  head: () => ({
-    meta: [
-      { title: "Cleaning | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Cleaning for homes, businesses, industrial facilities and newly completed properties from MOH SHINE.",
-      },
-      { property: "og:title", content: "Cleaning | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        property: "og:description",
-        content:
-          "Cleaning for homes, businesses, industrial facilities and newly completed properties from MOH SHINE.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/cleaning",
+      title: "Cleaning Services in Nairobi, Kenya | MOH SHINE",
+      description:
+        "Cleaning services in Nairobi for homes, offices, factories and new buildings, plus sofa, carpet and mattress cleaning. Get a quote from MOH SHINE.",
+      crumbs: [{ name: "Cleaning", path: "/cleaning" }],
+    }),
   component: Page,
 });
 
@@ -56,7 +49,7 @@ function Page() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Cleaning"
+        title="Cleaning Services in Nairobi"
         intro="Cleaning for homes, businesses, industrial facilities and newly completed properties."
         image={heroImages.cleaning.src}
         imageAlt={heroImages.cleaning.alt}

@@ -10,27 +10,20 @@ import {
   SectionHead,
 } from "@/components/site/ui";
 import { useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/cleaning/domestic")({
-  head: () => ({
-    meta: [
-      { title: "Domestic Cleaning | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Domestic cleaning for houses, apartments and rental properties, including routine, deep, move-in and move-out cleaning from MOH SHINE.",
-      },
-      {
-        property: "og:title",
-        content: "Domestic Cleaning | Moh-Shine Cleaners Movers & Fumigation",
-      },
-      {
-        property: "og:description",
-        content:
-          "Domestic cleaning for houses, apartments and rental properties, including routine, deep, move-in and move-out cleaning from MOH SHINE.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/cleaning/domestic",
+      title: "House Cleaning Services in Nairobi | MOH SHINE",
+      description:
+        "House and apartment cleaning in Nairobi: regular cleaning, deep cleaning, move-in and move-out cleaning. Call or WhatsApp MOH SHINE for a quote.",
+      crumbs: [
+        { name: "Cleaning", path: "/cleaning" },
+        { name: "Domestic Cleaning", path: "/cleaning/domestic" },
+      ],
+    }),
   component: Page,
 });
 
@@ -86,7 +79,7 @@ function Page() {
     <>
       <PageHero
         eyebrow="Cleaning Services"
-        title="Domestic Cleaning"
+        title="House Cleaning in Nairobi"
         intro="Cleaning for houses, apartments and rental properties, whether you need routine cleaning, deep cleaning or property preparation before moving."
         image={heroImages.domestic.src}
         imageAlt={heroImages.domestic.alt}

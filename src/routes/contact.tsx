@@ -22,24 +22,17 @@ import {
 } from "@/components/ui/select";
 import { heroImages } from "@/lib/images";
 import { useSite, useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Us | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Contact MOH SHINE for cleaning, fumigation, cleaning staff, cleaning products or moving services. Call, WhatsApp or send us a message.",
-      },
-      { property: "og:title", content: "Contact Us | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        property: "og:description",
-        content:
-          "Call, WhatsApp or message MOH SHINE about cleaning, fumigation, staffing, products or moving services.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/contact",
+      title: "Contact MOH SHINE | Cleaning & Fumigation Nairobi",
+      description:
+        "Call, WhatsApp or message MOH SHINE in Nairobi about cleaning, fumigation, movers, cleaning staff or cleaning products.",
+      crumbs: [{ name: "Contact", path: "/contact" }],
+    }),
   component: Page,
 });
 

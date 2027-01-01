@@ -19,24 +19,16 @@ import { industries, services } from "@/lib/site";
 import { CTABand, CheckList, LinkCard, Section, SectionHead } from "@/components/site/ui";
 import { PackagesSection, ServiceFinder } from "@/components/site/ServiceFinder";
 import { Img, useSite, useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "MOH SHINE | Cleaning, Fumigation, Staffing & Movers" },
-      {
-        name: "description",
-        content:
-          "MOH SHINE provides cleaning, fumigation, cleaning products, outsourced cleaning staff and moving services for homes, offices, institutions, construction sites and factories.",
-      },
-      { property: "og:title", content: "MOH SHINE | Cleaning, Fumigation, Staffing & Movers" },
-      {
-        property: "og:description",
-        content:
-          "Cleaning, pest control, cleaning products, cleaning personnel and moving services for homes, businesses and industrial facilities.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/",
+      title: "Cleaning, Fumigation & Movers in Nairobi | MOH SHINE",
+      description:
+        "House and office cleaning, fumigation, movers, cleaning staff and cleaning products in Nairobi. One team for the whole job. Call or WhatsApp MOH SHINE for a quote.",
+    }),
   component: Home,
 });
 
@@ -196,7 +188,7 @@ function Home() {
         <div className="container-page">
           <div className="overflow-hidden rounded-lg border border-border bg-card shadow-lift lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(22rem,2fr)]">
             <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-14 lg:py-14">
-              <p className="eyebrow">{tx("Cleaning, fumigation and moving in Kenya")}</p>
+              <p className="eyebrow">{tx("Cleaning, fumigation and moving in Nairobi")}</p>
               <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-[1.08] text-foreground sm:text-5xl">
                 {tx("Complete Cleaning.")}
                 <br />
@@ -258,6 +250,7 @@ function Home() {
               <Img
                 src={heroImages.home.src}
                 alt={heroImages.home.alt}
+                fetchPriority="high"
                 width={1600}
                 height={1000}
                 className="absolute inset-0 size-full object-cover"

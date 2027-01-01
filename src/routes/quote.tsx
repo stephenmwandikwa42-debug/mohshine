@@ -23,24 +23,17 @@ import {
 } from "@/components/ui/select";
 import { heroImages } from "@/lib/images";
 import { useSite, useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/quote")({
-  head: () => ({
-    meta: [
-      { title: "Get a Quote | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Request a quote for domestic, commercial or industrial cleaning, fumigation, cleaning products, staffing or moving services from MOH SHINE.",
-      },
-      { property: "og:title", content: "Get a Quote | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        property: "og:description",
-        content:
-          "Request a quote for domestic, commercial or industrial cleaning, fumigation, cleaning products, staffing or moving services from MOH SHINE.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/quote",
+      title: "Get a Cleaning, Fumigation or Moving Quote | MOH SHINE",
+      description:
+        "Tell MOH SHINE what you need and get a quote for cleaning, fumigation, movers, cleaning staff or cleaning products in Nairobi.",
+      crumbs: [{ name: "Get a Quote", path: "/quote" }],
+    }),
   component: Page,
 });
 

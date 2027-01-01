@@ -10,27 +10,20 @@ import {
   SectionHead,
 } from "@/components/site/ui";
 import { useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/cleaning/commercial")({
-  head: () => ({
-    meta: [
-      { title: "Commercial Cleaning | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Scheduled commercial cleaning for offices, shops, institutions and commercial premises from MOH SHINE.",
-      },
-      {
-        property: "og:title",
-        content: "Commercial Cleaning | Moh-Shine Cleaners Movers & Fumigation",
-      },
-      {
-        property: "og:description",
-        content:
-          "Scheduled commercial cleaning for offices, shops, institutions and commercial premises from MOH SHINE.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/cleaning/commercial",
+      title: "Commercial Cleaning Services in Nairobi | MOH SHINE",
+      description:
+        "Scheduled cleaning for shops, institutions, apartment blocks and business premises in Nairobi, planned around your opening hours.",
+      crumbs: [
+        { name: "Cleaning", path: "/cleaning" },
+        { name: "Commercial Cleaning", path: "/cleaning/commercial" },
+      ],
+    }),
   component: Page,
 });
 
@@ -76,7 +69,7 @@ function Page() {
     <>
       <PageHero
         eyebrow="Cleaning Services"
-        title="Commercial Cleaning"
+        title="Commercial Cleaning in Nairobi"
         intro="Scheduled cleaning for offices, shops, institutions and commercial premises that need consistent cleaning without interfering with normal operations."
         image={heroImages.commercial.src}
         imageAlt={heroImages.commercial.alt}

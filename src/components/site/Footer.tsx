@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 
-import brandMark from "@/assets/moh-shine-mark.png";
+import brandMark from "@/assets/moh-shine-mark.webp";
 import { industries, services } from "@/lib/site";
 import { Img, useSite, useText } from "@/lib/content";
 

@@ -4,27 +4,17 @@ import { ArrowRight } from "lucide-react";
 import { CTABand, PageHero, Section, SectionHead } from "@/components/site/ui";
 import { heroImages, industryImages } from "@/lib/images";
 import { Img, useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/industries")({
-  head: () => ({
-    meta: [
-      { title: "Industries We Serve | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Cleaning, fumigation, staffing and hygiene support for homes, offices, factories, warehouses, construction sites, property managers, hospitality and schools.",
-      },
-      {
-        property: "og:title",
-        content: "Industries We Serve | Moh-Shine Cleaners Movers & Fumigation",
-      },
-      {
-        property: "og:description",
-        content:
-          "Cleaning, fumigation, staffing and hygiene support adapted to different working environments.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/industries",
+      title: "Cleaning for Offices, Schools & Factories | MOH SHINE",
+      description:
+        "Cleaning, fumigation, staffing and hygiene support for homes, offices, factories, warehouses, schools, hotels and property managers in Nairobi.",
+      crumbs: [{ name: "Industries", path: "/industries" }],
+    }),
   component: Page,
 });
 

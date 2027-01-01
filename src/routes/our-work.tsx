@@ -4,24 +4,17 @@ import { Camera } from "lucide-react";
 import { CTABand, InfoCard, PageHero, Section, SectionHead } from "@/components/site/ui";
 import { heroImages } from "@/lib/images";
 import { useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/our-work")({
-  head: () => ({
-    meta: [
-      { title: "Our Work | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Selected cleaning, fumigation and facility-support assignments completed by MOH SHINE, shown with before and after photographs.",
-      },
-      { property: "og:title", content: "Our Work | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        property: "og:description",
-        content:
-          "Selected cleaning, fumigation and facility-support assignments completed by MOH SHINE.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/our-work",
+      title: "Our Work | MOH SHINE",
+      description:
+        "How MOH SHINE records completed cleaning, fumigation and moving jobs, with before and after photographs.",
+      noindex: true,
+    }),
   component: Page,
 });
 

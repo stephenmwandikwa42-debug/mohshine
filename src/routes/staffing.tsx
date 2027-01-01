@@ -10,24 +10,17 @@ import {
 } from "@/components/site/ui";
 import { heroImages, placeImages } from "@/lib/images";
 import { Img, useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/staffing")({
-  head: () => ({
-    meta: [
-      { title: "Staffing | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Dependable cleaning personnel supplied to offices, apartments, factories, warehouses, schools, hotels and other premises.",
-      },
-      { property: "og:title", content: "Staffing | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        property: "og:description",
-        content:
-          "Dependable cleaning personnel supplied to offices, apartments, factories, warehouses, schools, hotels and other premises.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/staffing",
+      title: "Cleaning Staff & Cleaners for Hire in Nairobi | MOH SHINE",
+      description:
+        "Cleaners supplied to offices, apartments, factories, schools and hotels in Nairobi, for daily, temporary or contract work.",
+      crumbs: [{ name: "Cleaning Staff", path: "/staffing" }],
+    }),
   component: Page,
 });
 
@@ -84,7 +77,7 @@ function Page() {
         image={heroImages.staffing.src}
         imageAlt={heroImages.staffing.alt}
         eyebrow="Staffing"
-        title="Staffing"
+        title="Cleaning Staff in Nairobi"
         intro="Cleaning personnel for organizations that need dependable cleaners without handling the entire cleaning function internally."
       />
 

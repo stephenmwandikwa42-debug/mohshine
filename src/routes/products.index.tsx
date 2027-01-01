@@ -14,25 +14,18 @@ import { heroImages } from "@/lib/images";
 import { listProducts } from "@/lib/shop.functions";
 
 import { useSite, useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/products/")({
   loader: () => listProducts(),
-  head: () => ({
-    meta: [
-      { title: "Products | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Cleaning detergents and hygiene products manufactured and supplied for homes, businesses, institutions and professional cleaning operations by MOH SHINE.",
-      },
-      { property: "og:title", content: "Products | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        property: "og:description",
-        content:
-          "Cleaning detergents and hygiene products manufactured and supplied for homes, businesses, institutions and professional cleaning operations by MOH SHINE.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/products",
+      title: "Cleaning Products & Detergents in Nairobi | MOH SHINE",
+      description:
+        "Buy detergents, disinfectant, hand wash, floor cleaner and degreaser in Nairobi for home, business and industrial use. Order online or on WhatsApp.",
+      crumbs: [{ name: "Products", path: "/products" }],
+    }),
   component: Page,
 });
 
@@ -71,7 +64,7 @@ function Page() {
         image={heroImages.products.src}
         imageAlt={heroImages.products.alt}
         eyebrow="Products"
-        title="Products"
+        title="Cleaning Products in Nairobi"
         intro="Detergents and hygiene products we make ourselves, for homes, businesses and institutions. Order online or on WhatsApp."
       />
 

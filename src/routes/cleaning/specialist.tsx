@@ -10,27 +10,20 @@ import {
 } from "@/components/site/ui";
 import { heroImages } from "@/lib/images";
 import { useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/cleaning/specialist")({
-  head: () => ({
-    meta: [
-      { title: "Specialist Cleaning | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Specialist cleaning services from MOH SHINE, arranged around the specific surfaces and items that need attention.",
-      },
-      {
-        property: "og:title",
-        content: "Specialist Cleaning | Moh-Shine Cleaners Movers & Fumigation",
-      },
-      {
-        property: "og:description",
-        content:
-          "Specialist cleaning services from MOH SHINE, arranged around the specific surfaces and items that need attention.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/cleaning/specialist",
+      title: "Sofa, Carpet & Specialist Cleaning Nairobi | MOH SHINE",
+      description:
+        "Specialist cleaning in Nairobi for sofas, carpets, mattresses, windows, vehicles and other surfaces that need extra attention.",
+      crumbs: [
+        { name: "Cleaning", path: "/cleaning" },
+        { name: "Specialist Cleaning", path: "/cleaning/specialist" },
+      ],
+    }),
   component: Page,
 });
 
@@ -113,7 +106,7 @@ function Page() {
         image={heroImages.specialist.src}
         imageAlt={heroImages.specialist.alt}
         eyebrow="Cleaning Services"
-        title="Specialist Cleaning"
+        title="Specialist Cleaning in Nairobi"
         intro="Specialist cleaning for specific surfaces and items, arranged separately or alongside other cleaning services."
       />
 

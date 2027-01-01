@@ -2,6 +2,7 @@ import { ExternalLink, Monitor, MousePointerClick, RotateCcw, Smartphone } from 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { articles } from "@/lib/articles";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,6 +34,7 @@ const pages = [
   ["/quote", "Get a quote"],
   ["/booking", "Book a service"],
   ["/checkout", "Checkout"],
+  ...articles.map((article) => [`/blog/${article.slug}`, `Blog: ${article.title}`] as const),
 ] as const;
 
 type Picked = Extract<FromPage, { type: "text" | "photo" }>;

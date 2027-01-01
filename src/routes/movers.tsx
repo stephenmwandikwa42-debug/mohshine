@@ -10,24 +10,17 @@ import {
   SectionHead,
 } from "@/components/site/ui";
 import { useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/movers")({
-  head: () => ({
-    meta: [
-      { title: "Movers | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Residential and commercial moving services for clients relocating between homes, apartments, offices and business premises.",
-      },
-      { property: "og:title", content: "Movers | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        property: "og:description",
-        content:
-          "Residential and commercial moving services for clients relocating between homes, apartments, offices and business premises.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/movers",
+      title: "Movers in Nairobi | House & Office Moving | MOH SHINE",
+      description:
+        "House, apartment and office movers in Nairobi. Packing, loading, transport and unloading, with cleaning or fumigation of the new place if you need it.",
+      crumbs: [{ name: "Movers", path: "/movers" }],
+    }),
   component: Page,
 });
 
@@ -122,7 +115,7 @@ function Page() {
     <>
       <PageHero
         eyebrow="Movers"
-        title="Movers"
+        title="Movers in Nairobi"
         intro="Residential and commercial moving services for clients relocating between homes, apartments, offices and business premises."
         image={heroImages.movers.src}
         imageAlt={heroImages.movers.alt}

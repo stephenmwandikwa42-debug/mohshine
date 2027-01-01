@@ -10,27 +10,20 @@ import {
   SectionHead,
 } from "@/components/site/ui";
 import { useText } from "@/lib/content";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/cleaning/industrial")({
-  head: () => ({
-    meta: [
-      { title: "Industrial Cleaning | Moh-Shine Cleaners Movers & Fumigation" },
-      {
-        name: "description",
-        content:
-          "Heavy-duty industrial cleaning for factories, warehouses, workshops and production facilities from MOH SHINE.",
-      },
-      {
-        property: "og:title",
-        content: "Industrial Cleaning | Moh-Shine Cleaners Movers & Fumigation",
-      },
-      {
-        property: "og:description",
-        content:
-          "Heavy-duty industrial cleaning for factories, warehouses, workshops and production facilities from MOH SHINE.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/cleaning/industrial",
+      title: "Industrial Cleaning Services in Nairobi | MOH SHINE",
+      description:
+        "Heavy-duty cleaning for factories, warehouses, workshops and production areas in Nairobi, planned around your shifts.",
+      crumbs: [
+        { name: "Cleaning", path: "/cleaning" },
+        { name: "Industrial Cleaning", path: "/cleaning/industrial" },
+      ],
+    }),
   component: Page,
 });
 
@@ -79,7 +72,7 @@ function Page() {
     <>
       <PageHero
         eyebrow="Cleaning Services"
-        title="Industrial Cleaning"
+        title="Industrial Cleaning in Nairobi"
         intro="Heavy-duty cleaning for factories, warehouses, workshops and production facilities where dust, grease and heavy traffic require a more intensive approach."
         image={heroImages.industrial.src}
         imageAlt={heroImages.industrial.alt}
