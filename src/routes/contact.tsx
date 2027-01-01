@@ -104,7 +104,7 @@ function Page() {
       reset();
     } catch (error) {
       console.error(error);
-      toast.error("Your message was not sent. Please call or WhatsApp us instead.");
+      toast.error(tx("Your message was not sent. Please call or WhatsApp us instead."));
     }
   };
 
@@ -174,7 +174,9 @@ function Page() {
                         {...register("name")}
                       />
                       {errors.name ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.name.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {tx(errors.name.message ?? "")}
+                        </p>
                       ) : null}
                     </div>
 
@@ -190,7 +192,9 @@ function Page() {
                         {...register("phone")}
                       />
                       {errors.phone ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.phone.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {tx(errors.phone.message ?? "")}
+                        </p>
                       ) : null}
                     </div>
 
@@ -206,7 +210,9 @@ function Page() {
                         {...register("email")}
                       />
                       {errors.email ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.email.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {tx(errors.email.message ?? "")}
+                        </p>
                       ) : null}
                     </div>
 
@@ -221,7 +227,7 @@ function Page() {
                           className="mt-1.5"
                           aria-invalid={!!errors.service}
                         >
-                          <SelectValue placeholder="Select a service" />
+                          <SelectValue placeholder={tx("Select a service")} />
                         </SelectTrigger>
                         <SelectContent>
                           {serviceOptions.map((option) => (
@@ -232,7 +238,9 @@ function Page() {
                         </SelectContent>
                       </Select>
                       {errors.service ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.service.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {tx(errors.service.message ?? "")}
+                        </p>
                       ) : null}
                     </div>
 
@@ -241,13 +249,15 @@ function Page() {
                       <Input
                         id="location"
                         className="mt-1.5"
-                        placeholder="Area / town"
+                        placeholder={tx("Area / town")}
                         autoComplete="address-level2"
                         aria-invalid={!!errors.location}
                         {...register("location")}
                       />
                       {errors.location ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.location.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {tx(errors.location.message ?? "")}
+                        </p>
                       ) : null}
                     </div>
 
@@ -257,12 +267,14 @@ function Page() {
                         id="message"
                         rows={5}
                         className="mt-1.5"
-                        placeholder="Tell us what you need and when you need it."
+                        placeholder={tx("Tell us what you need and when you need it.")}
                         aria-invalid={!!errors.message}
                         {...register("message")}
                       />
                       {errors.message ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.message.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {tx(errors.message.message ?? "")}
+                        </p>
                       ) : null}
                     </div>
                   </div>

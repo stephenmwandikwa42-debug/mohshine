@@ -1,12 +1,37 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, Phone, Mail, MessageCircle, ChevronDown, X, ShoppingCart } from "lucide-react";
+import {
+  Menu,
+  Phone,
+  Mail,
+  MessageCircle,
+  ChevronDown,
+  X,
+  ShoppingCart,
+  Languages,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 
 import brandMark from "@/assets/moh-shine-mark.webp";
 import { useCart } from "@/lib/cart";
 import { mainNav, type NavItem } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { Img, useSite, useText } from "@/lib/content";
+import { Img, useLanguage, useSite, useText } from "@/lib/content";
+
+function LanguageSwitch({ className }: { className?: string }) {
+  const { language, setLanguage } = useLanguage();
+  const next = language === "en" ? "sw" : "en";
+  return (
+    <button
+      type="button"
+      lang={next}
+      onClick={() => setLanguage(next)}
+      className={cn("flex items-center gap-1.5", className)}
+    >
+      <Languages className="size-4" aria-hidden="true" />
+      {next === "sw" ? "Kiswahili" : "English"}
+    </button>
+  );
+}
 
 function TopBar() {
   const tx = useText();
@@ -14,7 +39,7 @@ function TopBar() {
   return (
     <div className="hidden bg-primary-dark text-xs text-white/85 md:block">
       <div className="container-page flex h-9 items-center justify-between gap-4">
-        <p className="font-medium tracking-wide">{site.serviceStrip}</p>
+        <p className="font-medium tracking-wide">{tx(site.serviceStrip)}</p>
         <div className="flex items-center gap-5">
           <a href={site.phoneHref} className="flex items-center gap-1.5 hover:text-white">
             <Phone className="size-3.5 text-brand-gold" aria-hidden="true" />
@@ -35,6 +60,7 @@ function TopBar() {
             <MessageCircle className="size-3.5 text-brand-gold" aria-hidden="true" />
             {tx("WhatsApp")}
           </a>
+          <LanguageSwitch className="h-9 font-semibold hover:text-white" />
         </div>
       </div>
     </div>
@@ -218,13 +244,13 @@ export function Header() {
             </Link>
             <Link
               to="/booking"
-              className="hidden h-10 items-center justify-center rounded-md border border-primary px-3 text-sm font-bold uppercase tracking-wide text-primary transition-colors hover:bg-accent xl:inline-flex"
+              className="hidden h-10 items-center justify-center rounded-md border border-primary whitespace-nowrap px-3 text-sm font-bold uppercase tracking-wide text-primary transition-colors hover:bg-accent xl:inline-flex"
             >
               {tx("Book Now")}
             </Link>
             <Link
               to="/quote"
-              className="hidden h-10 items-center justify-center rounded-md bg-brand-red px-3 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90 xl:inline-flex"
+              className="hidden h-10 items-center justify-center rounded-md bg-brand-red whitespace-nowrap px-3 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90 xl:inline-flex"
             >
               {tx("Get Quote")}
             </Link>
@@ -257,6 +283,7 @@ export function Header() {
             aria-label={tx("Mobile")}
             className="h-[calc(100dvh-8.5rem)] overflow-y-auto overscroll-contain px-4 py-3"
           >
+            <LanguageSwitch className="min-h-12 w-full border-b border-border/70 text-base font-bold text-primary" />
             {mainNav.map((item) => (
               <div key={item.to} className="border-b border-border/70">
                 <div className="flex items-center justify-between">

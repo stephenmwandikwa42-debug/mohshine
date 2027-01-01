@@ -84,7 +84,7 @@ function Page() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
       console.error(error);
-      toast.error("Your booking was not sent. Please call or WhatsApp us instead.");
+      toast.error(tx("Your booking was not sent. Please call or WhatsApp us instead."));
     } finally {
       setPending(false);
     }

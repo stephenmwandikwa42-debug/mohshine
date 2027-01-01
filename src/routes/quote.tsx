@@ -126,7 +126,7 @@ function Page() {
       reset();
     } catch (error) {
       console.error(error);
-      toast.error("Your request was not sent. Please call or WhatsApp us instead.");
+      toast.error(tx("Your request was not sent. Please call or WhatsApp us instead."));
     }
   };
 
@@ -207,7 +207,7 @@ function Page() {
                           className="mt-1.5"
                           aria-invalid={!!errors.service}
                         >
-                          <SelectValue placeholder="Select a service" />
+                          <SelectValue placeholder={tx("Select a service")} />
                         </SelectTrigger>
                         <SelectContent>
                           {serviceOptions.map((opt) => (
@@ -218,7 +218,9 @@ function Page() {
                         </SelectContent>
                       </Select>
                       {errors.service ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.service.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {tx(errors.service.message ?? "")}
+                        </p>
                       ) : null}
                     </div>
 
@@ -227,14 +229,14 @@ function Page() {
                       <Input
                         id="propertyType"
                         className="mt-1.5"
-                        placeholder="e.g. Apartment, Office, Warehouse"
+                        placeholder={tx("e.g. Apartment, Office, Warehouse")}
                         autoComplete="off"
                         aria-invalid={!!errors.propertyType}
                         {...register("propertyType")}
                       />
                       {errors.propertyType ? (
                         <p className="mt-1.5 text-xs text-destructive">
-                          {errors.propertyType.message}
+                          {tx(errors.propertyType.message ?? "")}
                         </p>
                       ) : null}
                     </div>
@@ -244,13 +246,15 @@ function Page() {
                       <Input
                         id="location"
                         className="mt-1.5"
-                        placeholder="Area / town"
+                        placeholder={tx("Area / town")}
                         autoComplete="address-level2"
                         aria-invalid={!!errors.location}
                         {...register("location")}
                       />
                       {errors.location ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.location.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {tx(errors.location.message ?? "")}
+                        </p>
                       ) : null}
                     </div>
 
@@ -285,12 +289,16 @@ function Page() {
                       id="details"
                       className="mt-1.5"
                       rows={5}
-                      placeholder="Describe the work — size, condition, number of rooms/floors, frequency, pest type, quantities, moving details, etc."
+                      placeholder={tx(
+                        "Describe the work — size, condition, number of rooms/floors, frequency, pest type, quantities, moving details, etc.",
+                      )}
                       aria-invalid={!!errors.details}
                       {...register("details")}
                     />
                     {errors.details ? (
-                      <p className="mt-1.5 text-xs text-destructive">{errors.details.message}</p>
+                      <p className="mt-1.5 text-xs text-destructive">
+                        {tx(errors.details.message ?? "")}
+                      </p>
                     ) : null}
                   </div>
                 </div>
@@ -310,7 +318,9 @@ function Page() {
                         {...register("name")}
                       />
                       {errors.name ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.name.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {tx(errors.name.message ?? "")}
+                        </p>
                       ) : null}
                     </div>
 
@@ -326,7 +336,9 @@ function Page() {
                         {...register("phone")}
                       />
                       {errors.phone ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.phone.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {tx(errors.phone.message ?? "")}
+                        </p>
                       ) : null}
                     </div>
 
@@ -342,7 +354,9 @@ function Page() {
                         {...register("email")}
                       />
                       {errors.email ? (
-                        <p className="mt-1.5 text-xs text-destructive">{errors.email.message}</p>
+                        <p className="mt-1.5 text-xs text-destructive">
+                          {tx(errors.email.message ?? "")}
+                        </p>
                       ) : null}
                     </div>
 
@@ -359,7 +373,7 @@ function Page() {
                           className="mt-1.5"
                           aria-invalid={!!errors.contactMethod}
                         >
-                          <SelectValue placeholder="Select an option" />
+                          <SelectValue placeholder={tx("Select an option")} />
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="phone">{tx("Phone")}</SelectItem>
@@ -369,7 +383,7 @@ function Page() {
                       </Select>
                       {errors.contactMethod ? (
                         <p className="mt-1.5 text-xs text-destructive">
-                          {errors.contactMethod.message}
+                          {tx(errors.contactMethod.message ?? "")}
                         </p>
                       ) : null}
                     </div>

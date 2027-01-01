@@ -97,7 +97,7 @@ function Page() {
                   : "border-border bg-card text-foreground hover:border-primary",
               )}
             >
-              {tx(item)}
+              {tx(item === "Home" ? "My home" : "My office")}
             </button>
           ))}
         </div>

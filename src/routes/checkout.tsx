@@ -58,7 +58,7 @@ function Page() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
       console.error(error);
-      toast.error("Your order was not sent. Please call or WhatsApp us instead.");
+      toast.error(tx("Your order was not sent. Please call or WhatsApp us instead."));
     } finally {
       setPending(false);
     }
@@ -280,7 +280,7 @@ function Page() {
                 disabled={pending}
                 className="mt-6 inline-flex h-12 items-center rounded-md bg-brand-red px-7 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90 disabled:opacity-60"
               >
-                {pending ? tx("Placing order…") : `Place order · ${formatKes(cart.total)}`}
+                {pending ? tx("Placing order…") : `${tx("Place order")} · ${formatKes(cart.total)}`}
               </button>
             </form>
           </div>
