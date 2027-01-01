@@ -206,23 +206,6 @@
   }
 }
 
-/* On phones, a long set of cards becomes one row to swipe, with the next card peeking in. */
-@utility swipe-row {
-  @media (width < 40rem) {
-    display: flex;
-    gap: 1rem;
-    overflow-x: auto;
-    margin-inline: -1rem;
-    padding: 0 1rem 1rem;
-    scroll-padding-inline: 1rem;
-    scroll-snap-type: x mandatory;
-    & > * {
-      flex: 0 0 82%;
-      scroll-snap-align: start;
-    }
-  }
-}
-
 :where(a, button, summary):focus-visible {
   outline: 3px solid var(--color-brand-gold);
   outline-offset: 2px;

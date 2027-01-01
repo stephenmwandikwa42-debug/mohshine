@@ -64,7 +64,7 @@ export function PackagesSection() {
         title="One Team. One Booking."
         intro="Cleaning, fumigation and moving combined — so you deal with one company instead of three."
       />
-      <div className="mt-10 swipe-row gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {packages.map((p) => (
           <div
             key={p.name}

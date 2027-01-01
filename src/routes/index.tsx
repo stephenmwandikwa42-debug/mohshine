@@ -378,7 +378,7 @@ function Home() {
           title="Services That Work Together"
           intro="Pick the package closest to your situation. We adjust it to your property and confirm the price before work starts."
         />
-        <div className="mt-10 swipe-row gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {packages.map((pack) => (
             <div
               key={pack.title}
