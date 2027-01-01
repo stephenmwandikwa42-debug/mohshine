@@ -125,7 +125,7 @@ function Page() {
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {specialistCategories.map((item) => (
-            <div key={item.title} id={item.id} className="scroll-mt-32">
+            <div key={item.title} id={item.id}>
               <InfoCard title={item.title}>{tx(item.text)}</InfoCard>
             </div>
           ))}

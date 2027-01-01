@@ -123,13 +123,13 @@ export function ServiceRequestDialog({
           {tx(triggerLabel)}
         </button>
       </DialogTrigger>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+      <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-lg">
         {reference ? (
           <div className="py-4">
             <div className="flex items-start gap-3">
               <CheckCircle2 className="mt-0.5 size-7 shrink-0 text-primary" aria-hidden="true" />
               <div>
-                <DialogHeader>
+                <DialogHeader className="px-7 sm:px-0 sm:pr-7">
                   <DialogTitle>{tx("Thank You")}</DialogTitle>
                   <DialogDescription>
                     {tx("Your request for")} {tx(serviceTitle)} {tx("has been received (ref")}{" "}
@@ -156,7 +156,7 @@ export function ServiceRequestDialog({
           </div>
         ) : (
           <>
-            <DialogHeader>
+            <DialogHeader className="px-7 sm:px-0 sm:pr-7">
               <DialogTitle>
                 {tx("Request")} {tx(serviceTitle)}
               </DialogTitle>

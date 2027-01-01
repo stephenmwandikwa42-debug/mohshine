@@ -155,6 +155,12 @@
 
   html {
     scroll-behavior: smooth;
+    /* Jumping to a section leaves room for the header that stays on top. */
+    scroll-padding-top: 6rem;
+
+    @media (width >= 48rem) {
+      scroll-padding-top: 8rem;
+    }
   }
 
   body {
@@ -189,6 +195,15 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-primary);
+}
+
+/* A text link that is comfortable to tap on phones and tablets. */
+@utility tap {
+  @media (width < 64rem) {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
 }
 
 /* On phones, a long set of cards becomes one row to swipe, with the next card peeking in. */

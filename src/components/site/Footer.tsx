@@ -10,8 +10,8 @@ export function Footer() {
   const { site, whatsappLink } = useSite();
   return (
     <footer className="mt-0 bg-charcoal text-charcoal-foreground">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
-        <div>
+      <div className="container-page grid grid-cols-2 gap-x-6 gap-y-8 py-12 lg:grid-cols-4 lg:gap-10 lg:py-14">
+        <div className="col-span-2 md:col-span-1">
           <Link
             to="/"
             className="inline-flex items-center gap-3"
@@ -46,16 +46,16 @@ export function Footer() {
           <h2 className="font-display text-sm font-bold uppercase tracking-wider">
             {tx("Services")}
           </h2>
-          <ul className="mt-4 space-y-2 text-sm text-white/70">
+          <ul className="mt-2 text-sm lg:mt-4 lg:space-y-2 text-white/70">
             {services.map((service) => (
               <li key={service.to}>
-                <Link to={service.to} className="transition-colors hover:text-white">
+                <Link to={service.to} className="tap transition-colors hover:text-white">
                   {tx(service.title)}
                 </Link>
               </li>
             ))}
             <li>
-              <Link to="/cleaning/specialist" className="transition-colors hover:text-white">
+              <Link to="/cleaning/specialist" className="tap transition-colors hover:text-white">
                 {tx("Specialist Cleaning")}
               </Link>
             </li>
@@ -66,10 +66,10 @@ export function Footer() {
           <h2 className="font-display text-sm font-bold uppercase tracking-wider">
             {tx("Industries")}
           </h2>
-          <ul className="mt-4 space-y-2 text-sm text-white/70">
+          <ul className="mt-2 text-sm lg:mt-4 lg:space-y-2 text-white/70">
             {industries.map((industry) => (
               <li key={industry.title}>
-                <Link to="/industries" className="transition-colors hover:text-white">
+                <Link to="/industries" className="tap transition-colors hover:text-white">
                   {tx(industry.title)}
                 </Link>
               </li>
@@ -77,14 +77,17 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <h2 className="font-display text-sm font-bold uppercase tracking-wider">
             {tx("Contact")}
           </h2>
-          <ul className="mt-4 space-y-3 text-sm text-white/70">
+          <ul className="mt-2 text-sm lg:mt-4 lg:space-y-3 text-white/70">
             <li>
-              <a href={site.phoneHref} className="flex items-start gap-2 hover:text-white">
-                <Phone className="mt-0.5 size-4 shrink-0 text-brand-gold" aria-hidden="true" />
+              <a
+                href={site.phoneHref}
+                className="flex min-h-11 items-center gap-2 hover:text-white lg:min-h-0"
+              >
+                <Phone className="size-4 shrink-0 text-brand-gold" aria-hidden="true" />
                 {site.phoneDisplay}
               </a>
             </li>
@@ -93,24 +96,21 @@ export function Footer() {
                 href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-2 hover:text-white"
+                className="flex min-h-11 items-center gap-2 hover:text-white lg:min-h-0"
               >
-                <MessageCircle
-                  className="mt-0.5 size-4 shrink-0 text-brand-gold"
-                  aria-hidden="true"
-                />
+                <MessageCircle className="size-4 shrink-0 text-brand-gold" aria-hidden="true" />
                 {tx("WhatsApp")} {site.whatsappDisplay}
               </a>
             </li>
             {site.emailHref ? (
-              <li className="flex items-start gap-2">
-                <Mail className="mt-0.5 size-4 shrink-0 text-brand-gold" aria-hidden="true" />
+              <li className="flex min-h-11 items-center gap-2 lg:min-h-0">
+                <Mail className="size-4 shrink-0 text-brand-gold" aria-hidden="true" />
                 {site.emailDisplay}
               </li>
             ) : null}
             {!site.addressDisplay.includes("to be confirmed") ? (
-              <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-brand-gold" aria-hidden="true" />
+              <li className="flex min-h-11 items-center gap-2 lg:min-h-0">
+                <MapPin className="size-4 shrink-0 text-brand-gold" aria-hidden="true" />
                 {site.addressDisplay}
               </li>
             ) : null}
@@ -118,13 +118,13 @@ export function Footer() {
           <div className="mt-5 flex flex-wrap gap-2">
             <Link
               to="/quote"
-              className="inline-flex h-10 items-center rounded-md bg-brand-red px-4 text-sm font-bold text-brand-red-foreground transition-colors hover:bg-brand-red/90"
+              className="inline-flex h-11 items-center rounded-md bg-brand-red px-4 text-sm font-bold text-brand-red-foreground transition-colors hover:bg-brand-red/90"
             >
               {tx("Get Quote")}
             </Link>
             <Link
               to="/contact"
-              className="inline-flex h-10 items-center rounded-md border border-white/25 px-4 text-sm font-semibold transition-colors hover:bg-white/10"
+              className="inline-flex h-11 items-center rounded-md border border-white/25 px-4 text-sm font-semibold transition-colors hover:bg-white/10"
             >
               {tx("Contact")}
             </Link>
@@ -133,19 +133,19 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-2 py-5 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page flex flex-col gap-2 py-5 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
           <p>
             {tx("©")} {new Date().getFullYear()}{" "}
             {tx("Moh-Shine Cleaners Movers & Fumigation. All rights reserved.")}
           </p>
-          <div className="flex gap-4">
-            <Link to="/our-work" className="hover:text-white">
+          <div className="flex flex-wrap gap-x-5 pr-16">
+            <Link to="/our-work" className="tap hover:text-white">
               {tx("Our Work")}
             </Link>
-            <Link to="/blog" className="hover:text-white">
+            <Link to="/blog" className="tap hover:text-white">
               {tx("Blog")}
             </Link>
-            <Link to="/quote" className="hover:text-white">
+            <Link to="/quote" className="tap hover:text-white">
               {tx("Request Site Visit")}
             </Link>
           </div>

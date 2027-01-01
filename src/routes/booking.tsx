@@ -58,7 +58,7 @@ const propertyTypes = [
 
 const labelClass = "text-sm font-semibold text-foreground";
 const fieldClass =
-  "mt-2 h-12 w-full rounded-md border border-input bg-background px-3.5 text-sm text-foreground outline-none transition-colors focus:border-primary";
+  "mt-2 h-12 w-full rounded-md border border-input bg-background px-3.5 text-base text-foreground outline-none lg:text-sm transition-colors focus:border-primary";
 
 function Page() {
   const tx = useText();
@@ -102,6 +102,7 @@ function Page() {
   return (
     <>
       <PageHero
+        form
         image={heroImages.quote.src}
         imageAlt={heroImages.quote.alt}
         eyebrow="Booking"
@@ -252,7 +253,7 @@ function Page() {
                     placeholder={tx(
                       "Number of rooms, size of the premises, pest problem, or anything else we should know.",
                     )}
-                    className="mt-2 w-full rounded-md border border-input bg-background p-3.5 text-sm text-foreground outline-none transition-colors focus:border-primary"
+                    className="mt-2 w-full rounded-md border border-input bg-background p-3.5 text-base text-foreground outline-none lg:text-sm transition-colors focus:border-primary"
                   />
                 </div>
               </div>
@@ -308,7 +309,7 @@ function Page() {
                 </p>
                 <Link
                   to="/products"
-                  className="mt-4 inline-flex items-center text-sm font-bold text-primary"
+                  className="mt-4 tap inline-flex items-center text-sm font-bold text-primary"
                 >
                   {tx("Shop products")}
                 </Link>

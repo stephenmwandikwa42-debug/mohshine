@@ -123,7 +123,7 @@ function Page() {
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {pests.map((pest) => (
-            <div key={pest.title} id={pest.id} className="scroll-mt-32">
+            <div key={pest.title} id={pest.id}>
               <InfoCard title={pest.title}>{tx(pest.text)}</InfoCard>
             </div>
           ))}

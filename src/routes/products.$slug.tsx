@@ -47,7 +47,7 @@ function ProductNotFound() {
         title="This product is not available"
         intro="The product you are looking for may have been renamed or withdrawn."
       />
-      <Link to="/products" className="mt-6 inline-flex text-sm font-bold text-primary">
+      <Link to="/products" className="mt-6 tap inline-flex text-sm font-bold text-primary">
         {tx("Back to all products")}
       </Link>
     </Section>
@@ -78,7 +78,7 @@ function Page() {
     <>
       <Section>
         <nav aria-label={tx("Breadcrumb")} className="text-sm text-muted-foreground">
-          <Link to="/products" className="font-semibold text-primary">
+          <Link to="/products" className="tap font-semibold text-primary">
             {tx("Products")}
           </Link>{" "}
           / <span>{product.name}</span>
@@ -182,7 +182,7 @@ function Page() {
                   "Larger volumes for businesses, institutions and resellers are arranged separately.",
                 )}
               </p>
-              <Link to="/quote" className="mt-4 inline-flex text-sm font-bold text-primary">
+              <Link to="/quote" className="mt-4 tap inline-flex text-sm font-bold text-primary">
                 {tx("Request a bulk quote")}
               </Link>
             </div>
@@ -217,7 +217,7 @@ function Page() {
                     <Link
                       to="/products/$slug"
                       params={{ slug: item.slug }}
-                      className="mt-4 text-sm font-bold text-primary"
+                      className="tap mt-2 text-sm font-bold text-primary lg:mt-4"
                     >
                       {tx("View product")}
                     </Link>

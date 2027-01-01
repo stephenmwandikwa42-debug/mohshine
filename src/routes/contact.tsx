@@ -118,6 +118,7 @@ function Page() {
   return (
     <>
       <PageHero
+        form
         image={heroImages.contact.src}
         imageAlt={heroImages.contact.alt}
         eyebrow="Contact"
@@ -293,36 +294,33 @@ function Page() {
 
           <div className="space-y-6">
             <InfoCard title="Talk to Us">
-              <ul className="space-y-4">
-                <li className="flex gap-2.5">
-                  <Phone className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+              <ul className="lg:space-y-4">
+                <li className="flex min-h-11 items-center gap-2.5 lg:min-h-0">
+                  <Phone className="size-4 shrink-0 text-primary" aria-hidden="true" />
                   <a
                     href={site.phoneHref}
-                    className="font-semibold text-foreground hover:text-primary"
+                    className="tap font-semibold text-foreground hover:text-primary"
                   >
                     {site.phoneDisplay}
                   </a>
                 </li>
-                <li className="flex gap-2.5">
-                  <MessageCircle
-                    className="mt-0.5 size-4 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
+                <li className="flex min-h-11 items-center gap-2.5 lg:min-h-0">
+                  <MessageCircle className="size-4 shrink-0 text-primary" aria-hidden="true" />
                   <a
                     href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-foreground hover:text-primary"
+                    className="tap font-semibold text-foreground hover:text-primary"
                   >
                     {tx("WhatsApp")} {site.whatsappDisplay}
                   </a>
                 </li>
-                <li className="flex gap-2.5">
-                  <Mail className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                <li className="flex min-h-11 items-center gap-2.5 lg:min-h-0">
+                  <Mail className="size-4 shrink-0 text-primary" aria-hidden="true" />
                   {site.emailHref ? (
                     <a
                       href={site.emailHref}
-                      className="font-semibold text-foreground hover:text-primary"
+                      className="tap font-semibold text-foreground hover:text-primary"
                     >
                       {site.emailDisplay}
                     </a>
@@ -330,8 +328,8 @@ function Page() {
                     <span>{site.emailDisplay}</span>
                   )}
                 </li>
-                <li className="flex gap-2.5">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                <li className="flex min-h-11 items-center gap-2.5 lg:min-h-0">
+                  <MapPin className="size-4 shrink-0 text-primary" aria-hidden="true" />
                   <span>{site.addressDisplay}</span>
                 </li>
               </ul>

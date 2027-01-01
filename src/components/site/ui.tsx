@@ -1,10 +1,11 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Check, MessageCircle, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { serviceImages } from "@/lib/images";
 
 import { cn } from "@/lib/utils";
+import { useCart } from "@/lib/cart";
 import { Img, useSite, useText } from "@/lib/content";
 
 export function Section({
@@ -22,7 +23,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "py-16 lg:py-22",
+        "py-12 sm:py-16 lg:py-22",
         tone === "muted" && "bg-secondary",
         tone === "dark" && "bg-primary-dark text-white",
         className,
@@ -78,12 +79,15 @@ export function PageHero({
   intro,
   image,
   imageAlt,
+  form = false,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
   image?: string;
   imageAlt?: string;
+  /** The page is a form: on phones the banner stays short, so the form is close to the top. */
+  form?: boolean;
 }) {
   const tx = useText();
   const { site, whatsappLink } = useSite();
@@ -102,7 +106,7 @@ export function PageHero({
         aria-hidden="true"
         className="absolute inset-0 bg-linear-to-t from-primary-dark via-primary-dark/85 to-primary-dark/45 md:bg-linear-to-r md:via-primary-dark/80 md:via-45% md:to-primary-dark/5"
       />
-      <div className="relative container-page py-16 lg:py-28">
+      <div className={cn("relative container-page py-12 sm:py-16 lg:py-28", form && "max-sm:py-8")}>
         <p className="eyebrow text-brand-gold">{tx(eyebrow)}</p>
         <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.05] sm:text-5xl">
           {tx(title)}
@@ -110,10 +114,10 @@ export function PageHero({
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
           {tx(intro)}
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className={cn("mt-8 flex flex-wrap gap-3", form && "max-sm:hidden")}>
           <Link
             to="/quote"
-            className="inline-flex h-12 items-center rounded-md bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
+            className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-md sm:flex-none bg-brand-red px-6 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90"
           >
             {tx("Get Quote")}
           </Link>
@@ -121,13 +125,13 @@ export function PageHero({
             href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-md border border-white/40 bg-primary-dark/40 px-6 text-sm font-semibold transition-colors hover:bg-primary-dark/70"
+            className="inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-white/40 sm:flex-none bg-primary-dark/40 px-6 text-sm font-semibold transition-colors hover:bg-primary-dark/70"
           >
             <MessageCircle className="size-4" aria-hidden="true" /> {tx("WhatsApp Us")}
           </a>
           <a
             href={site.phoneHref}
-            className="inline-flex h-12 items-center gap-2 rounded-md border border-white/40 bg-primary-dark/40 px-6 text-sm font-semibold transition-colors hover:bg-primary-dark/70"
+            className="hidden h-12 items-center gap-2 rounded-md border border-white/40 bg-primary-dark/40 sm:inline-flex px-6 text-sm font-semibold transition-colors hover:bg-primary-dark/70"
           >
             <Phone className="size-4" aria-hidden="true" /> {site.phoneDisplay}
           </a>
@@ -268,7 +272,7 @@ export function CTABand({
   const tx = useText();
   const { site } = useSite();
   return (
-    <section className="bg-primary-dark bg-linear-to-r from-primary-dark to-primary py-16 text-primary-foreground lg:py-20">
+    <section className="bg-primary-dark bg-linear-to-r from-primary-dark to-primary py-12 text-primary-foreground sm:py-16 lg:py-20">
       <div className="container-page flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
         <div className="max-w-2xl">
           <h2 className="text-3xl font-extrabold sm:text-4xl">{tx(title)}</h2>
@@ -305,13 +309,20 @@ export function CTABand({
 export function WhatsAppFab() {
   const tx = useText();
   const { whatsappLink } = useSite();
+  const path = useRouterState({ select: (state) => state.location.pathname });
+  const { count } = useCart();
   return (
     <a
       href={whatsappLink("Hello MOH SHINE, I would like to ask about your services.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={tx("Chat with MOH SHINE on WhatsApp")}
-      className="fixed bottom-5 right-5 z-40 flex size-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition-transform hover:scale-105"
+      className={cn(
+        "fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition-transform hover:scale-105 sm:right-5 sm:size-13",
+        // On phones it would sit on top of the fields; the basket bar has its own WhatsApp button.
+        /^\/(booking|quote|checkout|contact)/.test(path) && "max-sm:hidden",
+        path === "/products" && count > 0 && "hidden",
+      )}
     >
       <MessageCircle className="size-6" aria-hidden="true" />
     </a>

@@ -163,7 +163,7 @@ function Page() {
                     <li key={service.label}>
                       <Link
                         to={service.to}
-                        className="inline-flex items-center gap-1.5 rounded-md bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                        className="inline-flex items-center gap-1.5 min-h-11 rounded-md bg-secondary px-3.5 py-1.5 text-sm font-semibold lg:min-h-0 lg:px-3 lg:text-xs text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
                       >
                         {tx(service.label)}
                         <ArrowRight className="size-3" aria-hidden="true" />

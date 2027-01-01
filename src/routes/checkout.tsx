@@ -34,7 +34,7 @@ export const Route = createFileRoute("/checkout")({
 
 const labelClass = "text-sm font-semibold text-foreground";
 const fieldClass =
-  "mt-2 h-12 w-full rounded-md border border-input bg-background px-3.5 text-sm text-foreground outline-none transition-colors focus:border-primary";
+  "mt-2 h-12 w-full rounded-md border border-input bg-background px-3.5 text-base text-foreground outline-none lg:text-sm transition-colors focus:border-primary";
 
 function Page() {
   const tx = useText();
@@ -73,6 +73,7 @@ function Page() {
   return (
     <>
       <PageHero
+        form
         image={heroImages.products.src}
         imageAlt={heroImages.products.alt}
         eyebrow="Checkout"
@@ -140,12 +141,12 @@ function Page() {
                       <p className="text-xs text-muted-foreground">
                         {line.packSize} · {formatKes(line.price)} {tx("each")}
                       </p>
-                      <div className="mt-3 flex h-9 w-fit items-center rounded-md border border-input">
+                      <div className="mt-3 flex h-11 w-fit items-center rounded-md lg:h-9 border border-input">
                         <button
                           type="button"
                           aria-label={`Reduce ${line.name}`}
                           onClick={() => cart.setQuantity(line.slug, line.quantity - 1)}
-                          className="h-full w-9 font-bold"
+                          className="h-full w-11 font-bold lg:w-9"
                         >
                           −
                         </button>
@@ -154,7 +155,7 @@ function Page() {
                           type="button"
                           aria-label={`Increase ${line.name}`}
                           onClick={() => cart.setQuantity(line.slug, line.quantity + 1)}
-                          className="h-full w-9 font-bold"
+                          className="h-full w-11 font-bold lg:w-9"
                         >
                           +
                         </button>
@@ -167,7 +168,7 @@ function Page() {
                       <button
                         type="button"
                         onClick={() => cart.remove(line.slug)}
-                        className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-brand-red"
+                        className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-brand-red lg:min-h-0 lg:text-xs"
                       >
                         <Trash2 className="size-3.5" aria-hidden="true" /> {tx("Remove")}
                       </button>

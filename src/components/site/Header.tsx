@@ -131,6 +131,16 @@ export function Header() {
   const { count } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  // The page behind stays still while the menu is open.
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [openSubgroup, setOpenSubgroup] = useState<string | null>(null);
 
@@ -243,7 +253,10 @@ export function Header() {
               <X className="size-5" aria-hidden="true" />
             </button>
           </div>
-          <nav aria-label={tx("Mobile")} className="h-[calc(100vh-8rem)] overflow-y-auto px-4 py-3">
+          <nav
+            aria-label={tx("Mobile")}
+            className="h-[calc(100dvh-8.5rem)] overflow-y-auto overscroll-contain px-4 py-3"
+          >
             {mainNav.map((item) => (
               <div key={item.to} className="border-b border-border/70">
                 <div className="flex items-center justify-between">
@@ -263,7 +276,7 @@ export function Header() {
                         setOpenGroup(openGroup === item.label ? null : item.label);
                         setOpenSubgroup(null);
                       }}
-                      className="flex size-9 items-center justify-center rounded-md text-muted-foreground"
+                      className="flex size-11 items-center justify-center rounded-md text-muted-foreground"
                     >
                       <ChevronDown
                         className={cn(
@@ -289,7 +302,7 @@ export function Header() {
                               {...(child.params ? { params: child.params } : {})}
                               {...(child.hash ? { hash: child.hash } : {})}
                               onClick={() => setOpen(false)}
-                              className="block flex-1 py-2.5 text-sm font-semibold text-foreground"
+                              className="block flex-1 py-3 text-base font-semibold text-foreground"
                             >
                               {tx(child.label)}
                             </Link>
@@ -300,7 +313,7 @@ export function Header() {
                               onClick={() =>
                                 setOpenSubgroup(openSubgroup === child.label ? null : child.label)
                               }
-                              className="flex size-9 items-center justify-center rounded-md text-muted-foreground"
+                              className="flex size-11 items-center justify-center rounded-md text-muted-foreground"
                             >
                               <ChevronDown
                                 className={cn(
@@ -320,7 +333,7 @@ export function Header() {
                                   {...(grandchild.params ? { params: grandchild.params } : {})}
                                   {...(grandchild.hash ? { hash: grandchild.hash } : {})}
                                   onClick={() => setOpen(false)}
-                                  className="block py-2 text-sm font-medium text-muted-foreground"
+                                  className="block py-3 text-base font-medium text-muted-foreground"
                                 >
                                   {tx(grandchild.label)}
                                 </Link>
@@ -335,7 +348,7 @@ export function Header() {
                           {...(child.params ? { params: child.params } : {})}
                           {...(child.hash ? { hash: child.hash } : {})}
                           onClick={() => setOpen(false)}
-                          className="block py-2 text-sm font-medium text-muted-foreground"
+                          className="block py-3 text-base font-medium text-muted-foreground"
                         >
                           {tx(child.label)}
                         </Link>
@@ -346,7 +359,7 @@ export function Header() {
               </div>
             ))}
           </nav>
-          <div className="fixed inset-x-0 bottom-0 grid grid-cols-4 gap-2 border-t border-border bg-background p-3">
+          <div className="fixed inset-x-0 bottom-0 grid grid-cols-4 gap-2 border-t border-border bg-background p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
             <a
               href={site.phoneHref}
               className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md border border-border text-sm font-semibold"

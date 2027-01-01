@@ -71,7 +71,7 @@ function ProductCard({ product }: { product: ProductRow }) {
             to="/products/$slug"
             params={{ slug: product.slug }}
             aria-label={`Details for ${product.name}`}
-            className="text-sm font-bold text-primary hover:text-primary-dark"
+            className="tap text-sm font-bold text-primary hover:text-primary-dark"
           >
             {tx("View details")}
           </Link>
@@ -139,7 +139,7 @@ export function ProductShop({ products }: { products: ProductRow[] }) {
 
   const pill = (on: boolean) =>
     cn(
-      "min-h-10 rounded-full border px-5 py-2 text-sm font-bold transition-colors",
+      "min-h-11 shrink-0 whitespace-nowrap rounded-full border px-5 py-2 text-sm font-bold transition-colors",
       on
         ? "border-primary bg-primary text-primary-foreground"
         : "border-border bg-card text-foreground hover:border-primary",
@@ -158,15 +158,15 @@ export function ProductShop({ products }: { products: ProductRow[] }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             aria-label={tx("Search products")}
-            placeholder={tx("Search by product or job, e.g. grease, tiles, mirrors")}
-            className="h-12 w-full rounded-md border border-input bg-background pl-11 pr-3.5 text-base text-foreground outline-none transition-colors focus:border-primary sm:text-sm"
+            placeholder={tx("Search by product or job")}
+            className="h-12 w-full rounded-md border border-input bg-background pl-11 pr-3.5 text-base text-foreground outline-none transition-colors focus:border-primary lg:text-sm"
           />
         </div>
         <select
           value={sort}
           onChange={(event) => setSort(event.target.value as Sort)}
           aria-label={tx("Sort products")}
-          className="h-12 rounded-md border border-input bg-background px-3.5 text-base font-semibold text-foreground outline-none focus:border-primary sm:text-sm"
+          className="h-12 rounded-md border border-input bg-background px-3.5 text-base font-semibold text-foreground outline-none focus:border-primary lg:text-sm"
         >
           <option value="range">{tx("Our range")}</option>
           <option value="low">{tx("Price: low to high")}</option>
@@ -175,7 +175,7 @@ export function ProductShop({ products }: { products: ProductRow[] }) {
       </div>
 
       <div
-        className="mt-4 flex flex-wrap gap-2"
+        className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
         role="group"
         aria-label={tx("Filter by where you use it")}
       >
@@ -263,19 +263,19 @@ export function BasketBar() {
 
   return (
     <div className="sticky bottom-0 z-30 border-t border-border bg-background shadow-lift">
-      <div className="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 pr-22 sm:pr-24">
+      <div className="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <p className="text-sm font-semibold text-foreground" aria-live="polite">
           {count} {count === 1 ? tx("item") : tx("items")}
           <span className="ml-2 font-display text-lg font-extrabold text-primary">
             {formatKes(total)}
           </span>
         </p>
-        <div className="flex gap-2">
+        <div className="flex gap-2 max-sm:w-full">
           <a
             href={whatsappLink(message)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-2 rounded-md border border-border px-4 text-sm font-semibold text-foreground hover:bg-secondary"
+            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md border border-border px-4 sm:flex-none text-sm font-semibold text-foreground hover:bg-secondary"
           >
             <MessageCircle className="size-4" aria-hidden="true" />
             <span>
@@ -285,7 +285,7 @@ export function BasketBar() {
           </a>
           <Link
             to="/checkout"
-            className="inline-flex h-11 items-center rounded-md bg-brand-red px-5 text-sm font-bold text-brand-red-foreground hover:bg-brand-red/90"
+            className="inline-flex h-11 flex-1 items-center justify-center rounded-md bg-brand-red px-5 sm:flex-none text-sm font-bold text-brand-red-foreground hover:bg-brand-red/90"
           >
             {tx("Checkout")}
           </Link>

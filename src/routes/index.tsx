@@ -208,16 +208,16 @@ function Home() {
                 )}
               </p>
 
-              <div className="mt-7 flex gap-3">
+              <div className="mt-7 flex gap-2 sm:gap-3">
                 <Link
                   to="/booking"
-                  className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-md sm:flex-none bg-primary-dark px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-dark/90"
+                  className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-md sm:flex-none bg-primary-dark px-2 sm:px-6 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-dark/90"
                 >
                   {tx("Book a Service")}
                 </Link>
                 <Link
                   to="/quote"
-                  className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-md border border-border bg-background px-6 sm:flex-none text-sm font-bold text-foreground transition-colors hover:bg-secondary"
+                  className="inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-md border border-border bg-background px-2 sm:flex-none sm:px-6 text-sm font-bold text-foreground transition-colors hover:bg-secondary"
                 >
                   {tx("Get a Quote")}
                 </Link>
@@ -355,7 +355,7 @@ function Home() {
             </div>
             <Link
               to="/about"
-              className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
+              className="mt-7 tap inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
             >
               {tx("About Us")} <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
@@ -408,12 +408,19 @@ function Home() {
         <SectionHead eyebrow="Why MOH SHINE" title="Reliable From Start to Finish" />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {whyUs.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-lg border border-border bg-card p-6 shadow-card">
-              <span className="flex size-12 items-center justify-center rounded-md bg-brand-gold/15 text-brand-gold-foreground">
+            <div
+              key={title}
+              className="flex gap-4 rounded-lg border border-border bg-card p-5 shadow-card sm:block sm:p-6"
+            >
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-brand-gold/15 text-brand-gold-foreground">
                 <Icon className="size-6" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 font-display text-base font-bold text-foreground">{tx(title)}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{tx(text)}</p>
+              <div>
+                <h3 className="font-display text-base sm:mt-4 font-bold text-foreground">
+                  {tx(title)}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{tx(text)}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -539,7 +546,7 @@ function Home() {
         </div>
         <Link
           to="/industries"
-          className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
+          className="mt-8 tap inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
         >
           {tx("View Industries")} <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
@@ -573,7 +580,7 @@ function Home() {
             />
             <Link
               to="/industries"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
+              className="mt-6 tap inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
             >
               {tx("Property Services")} <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
@@ -601,7 +608,7 @@ function Home() {
             />
             <Link
               to="/cleaning/post-construction"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
+              className="mt-6 tap inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
             >
               {tx("Request Site Visit")} <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
@@ -686,7 +693,7 @@ function Home() {
             />
             <Link
               to="/movers"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
+              className="mt-6 tap inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
             >
               {tx("Moving Services")} <ArrowRight className="size-4" aria-hidden="true" />
             </Link>

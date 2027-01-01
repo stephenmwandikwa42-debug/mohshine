@@ -154,15 +154,17 @@ function ServicePage() {
         <SectionHead eyebrow="Questions" title="Frequently Asked" />
         <div className="mt-8 divide-y divide-border rounded-lg border border-border">
           {extras.faqs.map((f) => (
-            <details key={f.q} className="group p-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display font-bold text-foreground [&::-webkit-details-marker]:hidden">
+            <details key={f.q} className="group">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display font-bold text-foreground [&::-webkit-details-marker]:hidden">
                 {tx(f.q)}
                 <ChevronDown
                   className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180"
                   aria-hidden="true"
                 />
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{tx(f.a)}</p>
+              <p className="px-5 pb-5 text-base leading-relaxed text-muted-foreground sm:text-sm">
+                {tx(f.a)}
+              </p>
             </details>
           ))}
         </div>

@@ -20,7 +20,7 @@ export function ServiceFinder() {
             role="tab"
             aria-selected={active === i}
             onClick={() => setActive(i)}
-            className={`rounded-full border px-5 py-2 text-sm font-bold transition-colors ${
+            className={`min-h-11 rounded-full border px-5 py-2 text-sm font-bold transition-colors ${
               active === i
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-card text-foreground hover:border-primary"

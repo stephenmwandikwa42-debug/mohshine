@@ -133,6 +133,7 @@ function Page() {
   return (
     <>
       <PageHero
+        form
         image={heroImages.quote.src}
         imageAlt={heroImages.quote.alt}
         eyebrow="Get Quote"
@@ -256,10 +257,11 @@ function Page() {
                   <div className="mt-5 flex items-start gap-2.5">
                     <Checkbox
                       id="siteVisit"
+                      className="mt-0.5 size-5"
                       checked={watch("siteVisit") ?? false}
                       onCheckedChange={(c) => setValue("siteVisit", c === true)}
                     />
-                    <Label htmlFor="siteVisit" className="text-sm font-normal leading-relaxed">
+                    <Label htmlFor="siteVisit" className="py-1 text-sm font-normal leading-relaxed">
                       {tx(
                         "Request a site visit (recommended for industrial, commercial contracts, post-construction, large properties and staffing contracts)",
                       )}

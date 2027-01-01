@@ -135,25 +135,25 @@ function Page() {
           intro="Moving support tailored to homes, apartments, offices, warehouses and business premises."
         />
         <div className="mt-10 grid gap-12 lg:grid-cols-2">
-          <div id="domestic-movers" className="scroll-mt-32">
+          <div id="domestic-movers">
             <h2 className="font-display text-2xl font-bold text-primary-dark">
               {tx("Domestic Movers")}
             </h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {domesticMoves.map((item) => (
-                <div key={item.title} id={item.id} className="scroll-mt-32">
+                <div key={item.title} id={item.id}>
                   <InfoCard title={item.title}>{tx(item.text)}</InfoCard>
                 </div>
               ))}
             </div>
           </div>
-          <div id="industrial-movers" className="scroll-mt-32">
+          <div id="industrial-movers">
             <h2 className="font-display text-2xl font-bold text-primary-dark">
               {tx("Industrial Movers")}
             </h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {industrialMoves.map((item) => (
-                <div key={item.title} id={item.id} className="scroll-mt-32">
+                <div key={item.title} id={item.id}>
                   <InfoCard title={item.title}>{tx(item.text)}</InfoCard>
                 </div>
               ))}
