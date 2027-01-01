@@ -46,6 +46,9 @@ export function useSite() {
   }, [settings]);
 }
 
+/** Reviews, job photos, areas, prices and offers entered in the admin area. */
+export const useExtras = () => useContext(ContentContext).extras;
+
 const assets = import.meta.glob<string>("../assets/*.webp", {
   eager: true,
   query: "?url",

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -25,7 +25,17 @@ import { heroImages } from "@/lib/images";
 import { useSite, useText } from "@/lib/content";
 import { seo } from "@/lib/seo";
 
+/** Other pages can fill in part of the form, for example from the price estimate. */
+type Prefill = { service?: string; property?: string; details?: string };
+
 export const Route = createFileRoute("/quote")({
+  validateSearch: (search: Record<string, unknown>): Prefill =>
+    Object.fromEntries(
+      ["service", "property", "details"].flatMap((key) => {
+        const value = search[key];
+        return typeof value === "string" ? [[key, value.slice(0, 1500)]] : [];
+      }),
+    ),
   head: () =>
     seo({
       path: "/quote",
@@ -66,6 +76,7 @@ type FormValues = z.infer<typeof schema>;
 function Page() {
   const tx = useText();
   const { site, whatsappLink } = useSite();
+  const prefill = Route.useSearch();
   const [reference, setReference] = useState<string | null>(null);
   const {
     register,
@@ -77,12 +88,14 @@ function Page() {
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
-      service: "",
-      propertyType: "",
+      service: serviceOptions.some((option) => option.value === prefill.service)
+        ? prefill.service!
+        : "",
+      propertyType: prefill.property ?? "",
       location: "",
       preferredDate: "",
       siteVisit: false,
-      details: "",
+      details: prefill.details ?? "",
       name: "",
       phone: "",
       email: "",
@@ -164,6 +177,11 @@ function Page() {
                         <MessageCircle className="size-4" aria-hidden="true" />{" "}
                         {tx("Continue on WhatsApp")}
                       </a>
+                      <Button asChild variant="outline" className="h-11">
+                        <Link to="/track" search={{ ref: reference }}>
+                          {tx("Track this request")}
+                        </Link>
+                      </Button>
                       <Button variant="outline" onClick={() => setReference(null)}>
                         {tx("Submit another request")}
                       </Button>

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { heroImages } from "@/lib/images";
 import {
@@ -183,6 +183,9 @@ function Page() {
             </li>
           ))}
         </ul>
+        <Link to="/moving-checklist" className="tap mt-6 text-sm font-bold text-primary">
+          {tx("Open the free moving checklist")}
+        </Link>
       </Section>
 
       <RelatedServices

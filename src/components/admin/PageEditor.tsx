@@ -34,6 +34,12 @@ const pages = [
   ["/quote", "Get a quote"],
   ["/booking", "Book a service"],
   ["/checkout", "Checkout"],
+  ["/estimate", "Price estimate"],
+  ["/plans", "Cleaning plans"],
+  ["/moving-checklist", "Moving checklist"],
+  ["/track", "Track a booking"],
+  ["/refer", "Tell a friend"],
+  ["/areas", "Areas we serve"],
   ...articles.map((article) => [`/blog/${article.slug}`, `Blog: ${article.title}`] as const),
 ] as const;
 

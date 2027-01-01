@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { articles } from "@/lib/articles";
+import { getSiteContent } from "@/lib/content.functions";
 import { absoluteUrl } from "@/lib/seo";
 import { serviceCatalogue } from "@/lib/service-catalogue";
+import { areaSlug } from "@/lib/site-content";
 import { listProducts } from "@/lib/shop.functions";
 
 // Left out on purpose: /checkout, /admin and /our-work (until it has real project photos).
@@ -24,6 +26,12 @@ const pages = [
   "/quote",
   "/booking",
   "/blog",
+  "/estimate",
+  "/plans",
+  "/moving-checklist",
+  "/track",
+  "/refer",
+  "/areas",
 ];
 
 export const Route = createFileRoute("/sitemap.xml")({
@@ -31,11 +39,16 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         // The rest of the list is still useful if the products cannot be read.
-        const products = await listProducts().catch(() => []);
+        const [products, { extras }] = await Promise.all([
+          listProducts().catch(() => []),
+          getSiteContent(),
+        ]);
         const urls = [
           ...pages.map((path) => ({ path, date: "" })),
           ...serviceCatalogue.map((service) => ({ path: `/services/${service.slug}`, date: "" })),
           ...products.map((product) => ({ path: `/products/${product.slug}`, date: "" })),
+          ...(extras.jobs.length ? [{ path: "/our-work", date: "" }] : []),
+          ...extras.areas.map((area) => ({ path: `/areas/${areaSlug(area.name)}`, date: "" })),
           ...articles.map((article) => ({ path: `/blog/${article.slug}`, date: article.date })),
         ];
         const body = urls

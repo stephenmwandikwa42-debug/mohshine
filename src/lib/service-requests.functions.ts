@@ -1,5 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 
+import { publicClient } from "@/integrations/supabase/public-client";
+import { newReference } from "@/lib/enquiries";
+
 function requireText(value: string, label: string, max = 500) {
   const trimmed = (value ?? "").trim();
   if (!trimmed) throw new Error(`${label} is required.`);
@@ -37,6 +40,7 @@ export const createServiceRequest = createServerFn({ method: "POST" })
     }
 
     const payload = {
+      reference: newReference("SR"),
       service_slug: requireText(data.serviceSlug, "Service", 120),
       service_title: requireText(data.serviceTitle, "Service", 200),
       name: requireText(data.name, "Name", 120),
@@ -48,12 +52,7 @@ export const createServiceRequest = createServerFn({ method: "POST" })
       contact_method: contactMethod,
     };
 
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: row, error } = await supabaseAdmin
-      .from("service_requests")
-      .insert(payload)
-      .select("reference")
-      .single();
+    const { error } = await publicClient().from("service_requests").insert(payload);
     if (error) throw new Error(error.message);
-    return { reference: row.reference as string };
+    return { reference: payload.reference };
   });

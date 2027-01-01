@@ -11,7 +11,7 @@ export function PhotoPicker({
   onUploaded,
 }: {
   src: string;
-  folder: "pages" | "products";
+  folder: "pages" | "products" | "jobs";
   onUploaded: (url: string) => void | Promise<void>;
 }) {
   const input = useRef<HTMLInputElement>(null);
@@ -32,11 +32,13 @@ export function PhotoPicker({
 
   return (
     <div>
-      <img
-        src={src}
-        alt=""
-        className="max-h-56 w-full rounded-md border border-border bg-secondary object-contain"
-      />
+      {src ? (
+        <img
+          src={src}
+          alt=""
+          className="max-h-56 w-full rounded-md border border-border bg-secondary object-contain"
+        />
+      ) : null}
       <input
         ref={input}
         type="file"

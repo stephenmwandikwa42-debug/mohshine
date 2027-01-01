@@ -321,7 +321,7 @@ export function WhatsAppFab() {
       className={cn(
         "fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition-transform hover:scale-105 sm:right-5 sm:size-13",
         // On phones it would sit on top of the fields; the basket bar has its own WhatsApp button.
-        /^\/(booking|quote|checkout|contact)/.test(path) && "max-sm:hidden",
+        /^\/(booking|quote|checkout|contact|track|estimate)/.test(path) && "max-sm:hidden",
         path === "/products" && count > 0 && "hidden",
       )}
     >

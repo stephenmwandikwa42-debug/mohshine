@@ -110,3 +110,28 @@ export function useCart() {
 export function formatKes(amount: number) {
   return `KES ${Math.round(amount).toLocaleString("en-KE")}`;
 }
+
+const LAST_ORDER = "mohshine.lastOrder.v1";
+
+/** Kept on this phone only: product names and amounts, nothing about the customer. */
+export function rememberOrder(lines: CartLine[]) {
+  try {
+    window.localStorage.setItem(
+      LAST_ORDER,
+      JSON.stringify(lines.map(({ slug, quantity }) => ({ slug, quantity }))),
+    );
+  } catch {
+    // Ordering again is only a shortcut.
+  }
+}
+
+export function lastOrder(): { slug: string; quantity: number }[] {
+  try {
+    const saved: unknown = JSON.parse(window.localStorage.getItem(LAST_ORDER) ?? "[]");
+    return Array.isArray(saved)
+      ? saved.filter((line) => typeof line?.slug === "string" && line.quantity > 0)
+      : [];
+  } catch {
+    return [];
+  }
+}

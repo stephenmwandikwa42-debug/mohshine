@@ -84,6 +84,8 @@ export const mainNav: NavItem[] = [
         to: "/services/$slug",
         params: { slug: "window-cleaning" },
       },
+      { label: "Regular Cleaning Plans", to: "/plans" },
+      { label: "Price Estimate", to: "/estimate" },
     ],
   },
   {
@@ -157,10 +159,20 @@ export const mainNav: NavItem[] = [
           },
         ],
       },
+      { label: "Moving Checklist", to: "/moving-checklist" },
     ],
   },
   { label: "Products", to: "/products" },
-  { label: "Contact", to: "/contact" },
+  {
+    label: "Contact",
+    to: "/contact",
+    children: [
+      { label: "Contact Us", to: "/contact" },
+      { label: "Track a Booking", to: "/track" },
+      { label: "Areas We Serve", to: "/areas" },
+      { label: "Tell a Friend", to: "/refer" },
+    ],
+  },
 ];
 
 export type ServiceEntry = {

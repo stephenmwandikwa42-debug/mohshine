@@ -5,11 +5,11 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { CTABand, PageHero, Section, SectionHead } from "@/components/site/ui";
-import { formatKes, useCart } from "@/lib/cart";
+import { formatKes, rememberOrder, useCart } from "@/lib/cart";
 import { heroImages } from "@/lib/images";
 import { createOrder } from "@/lib/shop.functions";
 
-import { useSite, useText } from "@/lib/content";
+import { useExtras, useSite, useText } from "@/lib/content";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/checkout")({
@@ -32,6 +32,7 @@ function Page() {
   const tx = useText();
   const { site } = useSite();
   const cart = useCart();
+  const { mpesaNumber, mpesaType } = useExtras().business;
   const submit = useServerFn(createOrder);
   const [pending, setPending] = useState(false);
   const [placed, setPlaced] = useState<{ reference: string; total: number } | null>(null);
@@ -52,6 +53,7 @@ function Page() {
         },
       });
       setPlaced(result);
+      rememberOrder(cart.lines);
       cart.clear();
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
@@ -84,10 +86,30 @@ function Page() {
               <span className="font-bold text-primary">{placed.reference}</span>{" "}
               {tx("for a total of")} <span className="font-bold">{formatKes(placed.total)}</span>.
             </p>
+            {mpesaNumber ? (
+              <dl className="mx-auto mt-6 grid max-w-sm grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-md border border-border bg-card p-5 text-left">
+                <dt className="text-muted-foreground">
+                  {tx("M-Pesa")} {mpesaType}
+                </dt>
+                <dd className="text-right font-bold">{mpesaNumber}</dd>
+                {mpesaType === "Paybill" ? (
+                  <>
+                    <dt className="text-muted-foreground">{tx("Account")}</dt>
+                    <dd className="text-right font-bold">{placed.reference}</dd>
+                  </>
+                ) : null}
+                <dt className="text-muted-foreground">{tx("Amount")}</dt>
+                <dd className="text-right font-bold">{formatKes(placed.total)}</dd>
+              </dl>
+            ) : null}
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              {tx(
-                "Payment is by M-Pesa. Our team will call you on the number you provided to confirm the order and send the M-Pesa payment request. The order is dispatched once payment is received.",
-              )}
+              {mpesaNumber
+                ? tx(
+                    "You can pay now with M-Pesa using these details, or wait for our call. We call you to confirm the order and delivery. The order is dispatched once payment is received.",
+                  )
+                : tx(
+                    "Payment is by M-Pesa. Our team will call you on the number you provided to confirm the order and send the M-Pesa payment request. The order is dispatched once payment is received.",
+                  )}
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <a
@@ -96,6 +118,13 @@ function Page() {
               >
                 {tx("Call")} {site.phoneDisplay}
               </a>
+              <Link
+                to="/track"
+                search={{ ref: placed.reference }}
+                className="inline-flex h-11 items-center rounded-md border border-primary px-5 text-sm font-bold text-primary"
+              >
+                {tx("Track this order")}
+              </Link>
               <Link
                 to="/products"
                 className="inline-flex h-11 items-center rounded-md border border-border px-5 text-sm font-semibold text-foreground"
@@ -232,7 +261,7 @@ function Page() {
                     id="notes"
                     name="notes"
                     rows={4}
-                    className="mt-2 w-full rounded-md border border-input bg-background p-3.5 text-sm text-foreground outline-none transition-colors focus:border-primary"
+                    className="mt-2 w-full rounded-md border border-input bg-background p-3.5 text-base lg:text-sm text-foreground outline-none transition-colors focus:border-primary"
                   />
                 </div>
               </div>

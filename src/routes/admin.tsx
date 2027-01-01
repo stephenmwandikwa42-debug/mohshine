@@ -1,9 +1,11 @@
 import type { Session } from "@supabase/supabase-js";
 import { createFileRoute } from "@tanstack/react-router";
-import { FileText, LogOut, Package, Phone } from "lucide-react";
+import { FileText, Inbox, LogOut, Package, Phone, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { ContactEditor } from "@/components/admin/ContactEditor";
+import { EnquiriesEditor } from "@/components/admin/EnquiriesEditor";
+import { ExtrasEditor } from "@/components/admin/ExtrasEditor";
 import { PageEditor } from "@/components/admin/PageEditor";
 import { ProductsEditor } from "@/components/admin/ProductsEditor";
 import { Button } from "@/components/ui/button";
@@ -24,8 +26,10 @@ export const Route = createFileRoute("/admin")({
 });
 
 const tabs = [
+  { id: "enquiries", label: "Enquiries", icon: Inbox, view: EnquiriesEditor },
   { id: "pages", label: "Pages", icon: FileText, view: PageEditor },
   { id: "products", label: "Products", icon: Package, view: ProductsEditor },
+  { id: "extras", label: "Prices & reviews", icon: Star, view: ExtrasEditor },
   { id: "contact", label: "Contact details", icon: Phone, view: ContactEditor },
 ] as const;
 
@@ -98,7 +102,7 @@ function SignIn() {
 function Admin() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [allowed, setAllowed] = useState<boolean | "error" | undefined>(undefined);
-  const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("pages");
+  const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("enquiries");
   const userId = session?.user.id;
 
   useEffect(() => {
@@ -153,8 +157,13 @@ function Admin() {
   return (
     <div className="flex h-svh flex-col bg-background">
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2 bg-primary-dark px-4 py-2.5 text-white">
-        <h1 className="hidden font-display text-base font-extrabold sm:block">MOH SHINE editor</h1>
-        <nav aria-label="Editor" className="flex flex-1 gap-1">
+        <h1 className="flex-1 font-display text-base font-extrabold sm:flex-none">
+          MOH SHINE editor
+        </h1>
+        <nav
+          aria-label="Editor"
+          className="-mx-1 flex min-w-0 flex-1 gap-1 overflow-x-auto px-1 max-sm:order-last max-sm:basis-full"
+        >
           {tabs.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -162,7 +171,7 @@ function Admin() {
               aria-current={tab === id ? "page" : undefined}
               onClick={() => setTab(id)}
               className={cn(
-                "flex min-h-10 items-center gap-2 rounded-md px-3 text-sm font-bold",
+                "flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-bold",
                 tab === id ? "bg-white text-primary-dark" : "text-white hover:bg-white/10",
               )}
             >

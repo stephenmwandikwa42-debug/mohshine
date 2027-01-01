@@ -145,6 +145,15 @@ export function Footer() {
             <Link to="/blog" className="tap hover:text-white">
               {tx("Blog")}
             </Link>
+            <Link to="/estimate" className="tap hover:text-white">
+              {tx("Price Estimate")}
+            </Link>
+            <Link to="/track" className="tap hover:text-white">
+              {tx("Track a Booking")}
+            </Link>
+            <Link to="/refer" className="tap hover:text-white">
+              {tx("Tell a Friend")}
+            </Link>
             <Link to="/quote" className="tap hover:text-white">
               {tx("Request Site Visit")}
             </Link>

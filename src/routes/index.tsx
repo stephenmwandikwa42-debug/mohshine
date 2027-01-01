@@ -12,11 +12,15 @@ import {
   ListChecks,
   ShieldCheck,
   MessageCircle,
+  Calculator,
+  CalendarDays,
+  PackageSearch,
 } from "lucide-react";
 
 import { heroImages, industryImages, productImages, serviceImages } from "@/lib/images";
 import { industries, services } from "@/lib/site";
 import { CTABand, CheckList, LinkCard, Section, SectionHead } from "@/components/site/ui";
+import { Reviews } from "@/components/site/Proof";
 import { PackagesSection, ServiceFinder } from "@/components/site/ServiceFinder";
 import { Img, useSite, useText } from "@/lib/content";
 import { seo } from "@/lib/seo";
@@ -31,6 +35,33 @@ export const Route = createFileRoute("/")({
     }),
   component: Home,
 });
+
+const tools = [
+  {
+    icon: Calculator,
+    title: "Price Estimate",
+    text: "Pick your home size and services, and send us the list.",
+    to: "/estimate",
+  },
+  {
+    icon: CalendarDays,
+    title: "Regular Cleaning Plans",
+    text: "Weekly, every two weeks or monthly, at home or at the office.",
+    to: "/plans",
+  },
+  {
+    icon: ListChecks,
+    title: "Moving Checklist",
+    text: "Tick off every step, from four weeks before to the first night.",
+    to: "/moving-checklist",
+  },
+  {
+    icon: PackageSearch,
+    title: "Track a Booking",
+    text: "See where your booking, order or quote request has reached.",
+    to: "/track",
+  },
+];
 
 const packages = [
   {
@@ -419,6 +450,8 @@ function Home() {
         </div>
       </Section>
 
+      <Reviews />
+
       {/* PROCESS */}
       <Section>
         <SectionHead eyebrow="How It Works" title="From Request to Completion" />
@@ -437,6 +470,36 @@ function Home() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      {/* TOOLS */}
+      <Section tone="muted">
+        <SectionHead
+          eyebrow="Useful Tools"
+          title="Plan It Yourself"
+          intro="Quick things you can do here before you call us."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {tools.map(({ icon: Icon, title, text, to }) => (
+            <Link
+              key={to}
+              to={to}
+              className="flex gap-4 rounded-lg border border-border bg-card p-5 shadow-card transition-shadow hover:border-primary/40 hover:shadow-lift sm:block sm:p-6"
+            >
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                <Icon className="size-6" aria-hidden="true" />
+              </span>
+              <span className="block">
+                <span className="block font-display text-base font-bold text-foreground sm:mt-4">
+                  {tx(title)}
+                </span>
+                <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
+                  {tx(text)}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
       </Section>
 
       {/* FOR BUSINESS */}

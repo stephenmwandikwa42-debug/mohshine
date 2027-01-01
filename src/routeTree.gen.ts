@@ -15,13 +15,20 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EstimateRouteImport } from './routes/estimate'
 import { Route as FumigationRouteImport } from './routes/fumigation'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as MoversRouteImport } from './routes/movers'
+import { Route as MovingChecklistRouteImport } from './routes/moving-checklist'
 import { Route as OurWorkRouteImport } from './routes/our-work'
+import { Route as PlansRouteImport } from './routes/plans'
 import { Route as QuoteRouteImport } from './routes/quote'
+import { Route as ReferRouteImport } from './routes/refer'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StaffingRouteImport } from './routes/staffing'
+import { Route as TrackRouteImport } from './routes/track'
+import { Route as AreasIndexRouteImport } from './routes/areas.index'
+import { Route as AreasSlugRouteImport } from './routes/areas.$slug'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CleaningIndexRouteImport } from './routes/cleaning/index'
@@ -64,6 +71,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EstimateRoute = EstimateRouteImport.update({
+  id: '/estimate',
+  path: '/estimate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FumigationRoute = FumigationRouteImport.update({
   id: '/fumigation',
   path: '/fumigation',
@@ -79,14 +91,29 @@ const MoversRoute = MoversRouteImport.update({
   path: '/movers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MovingChecklistRoute = MovingChecklistRouteImport.update({
+  id: '/moving-checklist',
+  path: '/moving-checklist',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OurWorkRoute = OurWorkRouteImport.update({
   id: '/our-work',
   path: '/our-work',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlansRoute = PlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuoteRoute = QuoteRouteImport.update({
   id: '/quote',
   path: '/quote',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferRoute = ReferRouteImport.update({
+  id: '/refer',
+  path: '/refer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -97,6 +124,21 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const StaffingRoute = StaffingRouteImport.update({
   id: '/staffing',
   path: '/staffing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrackRoute = TrackRouteImport.update({
+  id: '/track',
+  path: '/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AreasIndexRoute = AreasIndexRouteImport.update({
+  id: '/areas/',
+  path: '/areas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AreasSlugRoute = AreasSlugRouteImport.update({
+  id: '/areas/$slug',
+  path: '/areas/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -163,13 +205,19 @@ export interface FileRoutesByFullPath {
   '/booking': typeof BookingRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
+  '/estimate': typeof EstimateRoute
   '/fumigation': typeof FumigationRoute
   '/industries': typeof IndustriesRoute
   '/movers': typeof MoversRoute
+  '/moving-checklist': typeof MovingChecklistRoute
   '/our-work': typeof OurWorkRoute
+  '/plans': typeof PlansRoute
   '/quote': typeof QuoteRoute
+  '/refer': typeof ReferRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/staffing': typeof StaffingRoute
+  '/track': typeof TrackRoute
+  '/areas/$slug': typeof AreasSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cleaning/commercial': typeof CleaningCommercialRoute
   '/cleaning/domestic': typeof CleaningDomesticRoute
@@ -178,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/cleaning/specialist': typeof CleaningSpecialistRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/areas/': typeof AreasIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/cleaning/': typeof CleaningIndexRoute
   '/products/': typeof ProductsIndexRoute
@@ -189,13 +238,19 @@ export interface FileRoutesByTo {
   '/booking': typeof BookingRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
+  '/estimate': typeof EstimateRoute
   '/fumigation': typeof FumigationRoute
   '/industries': typeof IndustriesRoute
   '/movers': typeof MoversRoute
+  '/moving-checklist': typeof MovingChecklistRoute
   '/our-work': typeof OurWorkRoute
+  '/plans': typeof PlansRoute
   '/quote': typeof QuoteRoute
+  '/refer': typeof ReferRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/staffing': typeof StaffingRoute
+  '/track': typeof TrackRoute
+  '/areas/$slug': typeof AreasSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cleaning/commercial': typeof CleaningCommercialRoute
   '/cleaning/domestic': typeof CleaningDomesticRoute
@@ -204,6 +259,7 @@ export interface FileRoutesByTo {
   '/cleaning/specialist': typeof CleaningSpecialistRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/areas': typeof AreasIndexRoute
   '/blog': typeof BlogIndexRoute
   '/cleaning': typeof CleaningIndexRoute
   '/products': typeof ProductsIndexRoute
@@ -216,13 +272,19 @@ export interface FileRoutesById {
   '/booking': typeof BookingRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
+  '/estimate': typeof EstimateRoute
   '/fumigation': typeof FumigationRoute
   '/industries': typeof IndustriesRoute
   '/movers': typeof MoversRoute
+  '/moving-checklist': typeof MovingChecklistRoute
   '/our-work': typeof OurWorkRoute
+  '/plans': typeof PlansRoute
   '/quote': typeof QuoteRoute
+  '/refer': typeof ReferRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/staffing': typeof StaffingRoute
+  '/track': typeof TrackRoute
+  '/areas/$slug': typeof AreasSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/cleaning/commercial': typeof CleaningCommercialRoute
   '/cleaning/domestic': typeof CleaningDomesticRoute
@@ -231,6 +293,7 @@ export interface FileRoutesById {
   '/cleaning/specialist': typeof CleaningSpecialistRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/areas/': typeof AreasIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/cleaning/': typeof CleaningIndexRoute
   '/products/': typeof ProductsIndexRoute
@@ -244,13 +307,19 @@ export interface FileRouteTypes {
     | '/booking'
     | '/checkout'
     | '/contact'
+    | '/estimate'
     | '/fumigation'
     | '/industries'
     | '/movers'
+    | '/moving-checklist'
     | '/our-work'
+    | '/plans'
     | '/quote'
+    | '/refer'
     | '/sitemap.xml'
     | '/staffing'
+    | '/track'
+    | '/areas/$slug'
     | '/blog/$slug'
     | '/cleaning/commercial'
     | '/cleaning/domestic'
@@ -259,6 +328,7 @@ export interface FileRouteTypes {
     | '/cleaning/specialist'
     | '/products/$slug'
     | '/services/$slug'
+    | '/areas/'
     | '/blog/'
     | '/cleaning/'
     | '/products/'
@@ -270,13 +340,19 @@ export interface FileRouteTypes {
     | '/booking'
     | '/checkout'
     | '/contact'
+    | '/estimate'
     | '/fumigation'
     | '/industries'
     | '/movers'
+    | '/moving-checklist'
     | '/our-work'
+    | '/plans'
     | '/quote'
+    | '/refer'
     | '/sitemap.xml'
     | '/staffing'
+    | '/track'
+    | '/areas/$slug'
     | '/blog/$slug'
     | '/cleaning/commercial'
     | '/cleaning/domestic'
@@ -285,6 +361,7 @@ export interface FileRouteTypes {
     | '/cleaning/specialist'
     | '/products/$slug'
     | '/services/$slug'
+    | '/areas'
     | '/blog'
     | '/cleaning'
     | '/products'
@@ -296,13 +373,19 @@ export interface FileRouteTypes {
     | '/booking'
     | '/checkout'
     | '/contact'
+    | '/estimate'
     | '/fumigation'
     | '/industries'
     | '/movers'
+    | '/moving-checklist'
     | '/our-work'
+    | '/plans'
     | '/quote'
+    | '/refer'
     | '/sitemap.xml'
     | '/staffing'
+    | '/track'
+    | '/areas/$slug'
     | '/blog/$slug'
     | '/cleaning/commercial'
     | '/cleaning/domestic'
@@ -311,6 +394,7 @@ export interface FileRouteTypes {
     | '/cleaning/specialist'
     | '/products/$slug'
     | '/services/$slug'
+    | '/areas/'
     | '/blog/'
     | '/cleaning/'
     | '/products/'
@@ -323,13 +407,19 @@ export interface RootRouteChildren {
   BookingRoute: typeof BookingRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
+  EstimateRoute: typeof EstimateRoute
   FumigationRoute: typeof FumigationRoute
   IndustriesRoute: typeof IndustriesRoute
   MoversRoute: typeof MoversRoute
+  MovingChecklistRoute: typeof MovingChecklistRoute
   OurWorkRoute: typeof OurWorkRoute
+  PlansRoute: typeof PlansRoute
   QuoteRoute: typeof QuoteRoute
+  ReferRoute: typeof ReferRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StaffingRoute: typeof StaffingRoute
+  TrackRoute: typeof TrackRoute
+  AreasSlugRoute: typeof AreasSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CleaningCommercialRoute: typeof CleaningCommercialRoute
   CleaningDomesticRoute: typeof CleaningDomesticRoute
@@ -338,6 +428,7 @@ export interface RootRouteChildren {
   CleaningSpecialistRoute: typeof CleaningSpecialistRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  AreasIndexRoute: typeof AreasIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   CleaningIndexRoute: typeof CleaningIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
@@ -387,6 +478,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/estimate': {
+      id: '/estimate'
+      path: '/estimate'
+      fullPath: '/estimate'
+      preLoaderRoute: typeof EstimateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/fumigation': {
       id: '/fumigation'
       path: '/fumigation'
@@ -408,6 +506,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoversRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/moving-checklist': {
+      id: '/moving-checklist'
+      path: '/moving-checklist'
+      fullPath: '/moving-checklist'
+      preLoaderRoute: typeof MovingChecklistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/our-work': {
       id: '/our-work'
       path: '/our-work'
@@ -415,11 +520,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OurWorkRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/plans': {
+      id: '/plans'
+      path: '/plans'
+      fullPath: '/plans'
+      preLoaderRoute: typeof PlansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quote': {
       id: '/quote'
       path: '/quote'
       fullPath: '/quote'
       preLoaderRoute: typeof QuoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refer': {
+      id: '/refer'
+      path: '/refer'
+      fullPath: '/refer'
+      preLoaderRoute: typeof ReferRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -434,6 +553,27 @@ declare module '@tanstack/react-router' {
       path: '/staffing'
       fullPath: '/staffing'
       preLoaderRoute: typeof StaffingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/track': {
+      id: '/track'
+      path: '/track'
+      fullPath: '/track'
+      preLoaderRoute: typeof TrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/areas/': {
+      id: '/areas/'
+      path: '/areas'
+      fullPath: '/areas/'
+      preLoaderRoute: typeof AreasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/areas/$slug': {
+      id: '/areas/$slug'
+      path: '/areas/$slug'
+      fullPath: '/areas/$slug'
+      preLoaderRoute: typeof AreasSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -523,13 +663,19 @@ const rootRouteChildren: RootRouteChildren = {
   BookingRoute: BookingRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
+  EstimateRoute: EstimateRoute,
   FumigationRoute: FumigationRoute,
   IndustriesRoute: IndustriesRoute,
   MoversRoute: MoversRoute,
+  MovingChecklistRoute: MovingChecklistRoute,
   OurWorkRoute: OurWorkRoute,
+  PlansRoute: PlansRoute,
   QuoteRoute: QuoteRoute,
+  ReferRoute: ReferRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StaffingRoute: StaffingRoute,
+  TrackRoute: TrackRoute,
+  AreasSlugRoute: AreasSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
   CleaningCommercialRoute: CleaningCommercialRoute,
   CleaningDomesticRoute: CleaningDomesticRoute,
@@ -538,6 +684,7 @@ const rootRouteChildren: RootRouteChildren = {
   CleaningSpecialistRoute: CleaningSpecialistRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  AreasIndexRoute: AreasIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   CleaningIndexRoute: CleaningIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,

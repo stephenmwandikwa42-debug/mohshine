@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 
-import { BasketBar, ProductShop } from "@/components/site/ProductShop";
+import { BasketBar, OrderAgain, ProductShop } from "@/components/site/ProductShop";
 import {
   CTABand,
   CheckList,
@@ -69,6 +69,7 @@ function Page() {
       />
 
       <Section id="shop">
+        <OrderAgain products={products} />
         <SectionHead
           eyebrow="Shop"
           title="Our Products"

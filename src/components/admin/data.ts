@@ -26,7 +26,7 @@ async function shrink(file: File): Promise<Blob> {
 }
 
 /** Uploads a photo and returns its public address. */
-export async function uploadPhoto(file: File, folder: "pages" | "products") {
+export async function uploadPhoto(file: File, folder: "pages" | "products" | "jobs") {
   const blob = await shrink(file);
   const path = `${folder}/${crypto.randomUUID()}.${blob.type.split("/")[1]}`;
   const { error } = await supabase.storage

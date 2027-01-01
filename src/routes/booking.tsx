@@ -123,6 +123,13 @@ function Page() {
               >
                 {tx("Call")} {site.phoneDisplay}
               </a>
+              <Link
+                to="/track"
+                search={{ ref: reference }}
+                className="inline-flex h-11 items-center rounded-md border border-primary px-5 text-sm font-bold text-primary"
+              >
+                {tx("Track this booking")}
+              </Link>
               <button
                 type="button"
                 onClick={() => setReference(null)}

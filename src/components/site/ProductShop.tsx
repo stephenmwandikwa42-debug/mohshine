@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Check, MessageCircle, Search, ShoppingCart } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-import { formatKes, useCart } from "@/lib/cart";
+import { formatKes, lastOrder, useCart } from "@/lib/cart";
 import { productPicture } from "@/lib/images";
 import { productAreas } from "@/lib/product-areas";
 import type { ProductRow } from "@/lib/shop.functions";
@@ -117,6 +117,53 @@ function ProductCard({ product }: { product: ProductRow }) {
         )}
       </div>
     </li>
+  );
+}
+
+/** For someone who ordered before on this phone. Uses today's prices. */
+export function OrderAgain({ products }: { products: ProductRow[] }) {
+  const tx = useText();
+  const cart = useCart();
+  const [lines, setLines] = useState<{ product: ProductRow; quantity: number }[]>([]);
+
+  useEffect(() => {
+    setLines(
+      lastOrder().flatMap(({ slug, quantity }) => {
+        const product = products.find((item) => item.slug === slug);
+        return product ? [{ product, quantity }] : [];
+      }),
+    );
+  }, [products]);
+
+  if (!lines.length || cart.count > 0) return null;
+  return (
+    <div className="mb-10 flex flex-col gap-5 rounded-lg border border-border border-l-4 border-l-primary bg-secondary p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div>
+        <h2 className="font-display text-lg font-bold">{tx("Order the same again?")}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {lines.map(({ product, quantity }) => `${quantity} × ${product.name}`).join(", ")}
+        </p>
+      </div>
+      <button
+        type="button"
+        onClick={() =>
+          lines.forEach(({ product, quantity }) =>
+            cart.add(
+              {
+                slug: product.slug,
+                name: product.name,
+                packSize: product.pack_size,
+                price: Number(product.price_kes),
+              },
+              quantity,
+            ),
+          )
+        }
+        className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-6 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+      >
+        <ShoppingCart className="size-4" aria-hidden="true" /> {tx("Add all to basket")}
+      </button>
+    </div>
   );
 }
 

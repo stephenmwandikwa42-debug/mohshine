@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
 import { publicClient } from "@/integrations/supabase/public-client";
+import { newReference } from "@/lib/enquiries";
 import { normalizeBookingInput, type BookingInput } from "@/lib/booking-validation";
 
 export type { BookingInput } from "@/lib/booking-validation";
@@ -46,23 +47,16 @@ export const getProduct = createServerFn({ method: "GET" })
     return (row ?? null) as ProductRow | null;
   });
 
-function requireText(value: string, label: string) {
-  const trimmed = (value ?? "").trim();
-  if (!trimmed) throw new Error(`${label} is required.`);
-  return trimmed.slice(0, 500);
-}
-
 export const createBooking = createServerFn({ method: "POST" })
   .inputValidator((data: BookingInput) => normalizeBookingInput(data))
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: row, error } = await supabaseAdmin
+    // Visitors may add a booking but not read any, so the reference is made here.
+    const reference = newReference("BK");
+    const { error } = await publicClient()
       .from("bookings")
-      .insert(data)
-      .select("reference")
-      .single();
+      .insert({ ...data, reference });
     if (error) throw new Error(error.message);
-    return { reference: row.reference as string };
+    return { reference };
   });
 
 export type OrderInput = {
@@ -77,59 +71,34 @@ export type OrderInput = {
 export const createOrder = createServerFn({ method: "POST" })
   .inputValidator((data: OrderInput) => data)
   .handler(async ({ data }) => {
-    const items = (data.items ?? []).filter((item) => item.quantity > 0).slice(0, 50);
-    if (items.length === 0) throw new Error("Your basket is empty.");
-
-    const supabase = publicClient();
-    const { data: products, error: productError } = await supabase
-      .from("products")
-      .select("id, slug, name, pack_size, price_kes")
-      .in(
-        "slug",
-        items.map((item) => item.slug),
-      )
-      .eq("is_active", true);
-    if (productError) throw new Error(productError.message);
-
-    const rows = items.flatMap((item) => {
-      const product = (products ?? []).find((candidate) => candidate.slug === item.slug);
-      if (!product) return [];
-      const quantity = Math.min(Math.max(Math.round(item.quantity), 1), 999);
-      return [
-        {
-          product_id: product.id,
-          product_name: product.name,
-          pack_size: product.pack_size,
-          unit_price_kes: Number(product.price_kes),
-          quantity,
-        },
-      ];
+    const items = (data.items ?? []).map(({ slug, quantity }) => ({
+      slug: String(slug),
+      quantity: Math.min(Math.max(Math.round(Number(quantity)) || 1, 1), 999),
+    }));
+    // The database checks the details and works out the total from its own prices.
+    const { data: rows, error } = await publicClient().rpc("place_order", {
+      p_name: String(data.name ?? ""),
+      p_phone: String(data.phone ?? ""),
+      p_email: String(data.email ?? ""),
+      p_location: String(data.location ?? ""),
+      p_notes: String(data.notes ?? ""),
+      p_items: items,
     });
-    if (rows.length === 0) throw new Error("None of the selected products are available.");
+    if (error || !rows[0]) throw new Error(error?.message ?? "The order was not saved.");
+    return { reference: rows[0].reference, total: Number(rows[0].total_kes) };
+  });
 
-    const total = rows.reduce((sum, row) => sum + row.unit_price_kes * row.quantity, 0);
-
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: order, error: orderError } = await supabaseAdmin
-      .from("orders")
-      .insert({
-        customer_name: requireText(data.name, "Name"),
-        customer_phone: requireText(data.phone, "Phone number"),
-        customer_email: requireText(data.email, "Email address"),
-        delivery_location: requireText(data.location, "Delivery location"),
-        notes: (data.notes ?? "").trim().slice(0, 2000) || null,
-        total_kes: total,
-        payment_method: "mpesa",
-        payment_status: "pending",
-      })
-      .select("id, reference")
-      .single();
-    if (orderError) throw new Error(orderError.message);
-
-    const { error: itemsError } = await supabaseAdmin
-      .from("order_items")
-      .insert(rows.map((row) => ({ ...row, order_id: order.id })));
-    if (itemsError) throw new Error(itemsError.message);
-
-    return { reference: order.reference as string, total };
+/** Needs both the reference and the phone number it was sent with. */
+export const trackEnquiry = createServerFn({ method: "POST" })
+  .inputValidator((data: { reference: string; phone: string }) => ({
+    reference: String(data.reference ?? "").slice(0, 20),
+    phone: String(data.phone ?? "").slice(0, 40),
+  }))
+  .handler(async ({ data }) => {
+    const { data: rows, error } = await publicClient().rpc("track_enquiry", {
+      p_reference: data.reference,
+      p_phone: data.phone,
+    });
+    if (error) throw new Error(error.message);
+    return rows[0] ?? null;
   });
