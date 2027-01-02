@@ -4,7 +4,8 @@ import { ArrowRight, Check } from "lucide-react";
 
 import { finder, packages } from "@/lib/service-extras";
 import { getServiceBySlug } from "@/lib/service-catalogue";
-import { Section, SectionHead } from "@/components/site/ui";
+import { cardImages, servicePicture } from "@/lib/images";
+import { CardPhoto, Section, SectionHead } from "@/components/site/ui";
 import { useText } from "@/lib/content";
 
 export function ServiceFinder() {
@@ -39,13 +40,19 @@ export function ServiceFinder() {
               key={slug}
               to="/services/$slug"
               params={{ slug }}
-              className="group rounded-lg border border-border bg-card p-5 shadow-card transition-shadow hover:shadow-lift"
+              className="group flex overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lift sm:block"
             >
-              <h3 className="font-display text-base font-bold text-foreground">{tx(s.title)}</h3>
-              <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{tx(s.intro)}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary">
-                {tx("Get this service")}{" "}
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+              <CardPhoto
+                {...servicePicture(slug)}
+                className="h-auto w-28 shrink-0 sm:h-36 sm:w-full"
+              />
+              <span className="block min-w-0 flex-1 p-4 sm:p-5">
+                <h3 className="font-display text-base font-bold text-foreground">{tx(s.title)}</h3>
+                <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{tx(s.intro)}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary">
+                  {tx("Get this service")}{" "}
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
               </span>
             </Link>
           );
@@ -68,24 +75,27 @@ export function PackagesSection() {
         {packages.map((p) => (
           <div
             key={p.name}
-            className="flex flex-col rounded-lg border border-border border-t-4 border-t-primary bg-card p-6 shadow-card transition-shadow hover:shadow-lift"
+            className="flex flex-col overflow-hidden rounded-lg border border-border border-t-4 border-t-primary bg-card shadow-card transition-shadow hover:shadow-lift"
           >
-            <h3 className="font-display text-xl font-bold text-foreground">{tx(p.name)}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{tx(p.forWho)}</p>
-            <ul className="mt-4 flex-1 space-y-2 text-sm text-foreground">
-              {p.includes.map((i) => (
-                <li key={i} className="flex gap-2">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                  {tx(i)}
-                </li>
-              ))}
-            </ul>
-            <Link
-              to="/quote"
-              className="mt-6 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/90"
-            >
-              {tx("Request Package")}
-            </Link>
+            {cardImages[p.name] ? <CardPhoto {...cardImages[p.name]!} /> : null}
+            <div className="flex flex-1 flex-col p-6">
+              <h3 className="font-display text-xl font-bold text-foreground">{tx(p.name)}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{tx(p.forWho)}</p>
+              <ul className="mt-4 flex-1 space-y-2 text-sm text-foreground">
+                {p.includes.map((i) => (
+                  <li key={i} className="flex gap-2">
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                    {tx(i)}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                to="/quote"
+                className="mt-6 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+              >
+                {tx("Request Package")}
+              </Link>
+            </div>
           </div>
         ))}
       </div>

@@ -3,6 +3,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ComponentProps,
   type ReactNode,
@@ -112,7 +113,7 @@ export function useSite() {
 /** Reviews, job photos, areas, prices and offers entered in the admin area. */
 export const useExtras = () => useContext(ContentContext).extras;
 
-const assets = import.meta.glob<string>("../assets/*.webp", {
+const assets = import.meta.glob<string>("../assets/*.{webp,svg}", {
   eager: true,
   query: "?url",
   import: "default",
@@ -127,17 +128,56 @@ const imageKeys = new Map(
   ]),
 );
 
-/** Same as <img>, but the photo can be replaced in the admin area. */
-export function Img({ src, alt, ...props }: ComponentProps<"img">) {
+/** 800px copies of the larger photos, so phones do not wait for the full size. */
+const smallPhotos = new Map(
+  Object.entries(
+    import.meta.glob<string>("../assets/small/*.webp", {
+      eager: true,
+      query: "?url",
+      import: "default",
+    }),
+  ).map(([path, url]) => [
+    path
+      .split("/")
+      .pop()!
+      .replace(/\.\w+$/, ""),
+    url,
+  ]),
+);
+
+/**
+ * Same as <img>, but the photo can be replaced in the admin area.
+ * A photo that fails to arrive is asked for once more; an uploaded one then gives way to the original.
+ */
+export function Img({ src, alt, sizes, ...props }: ComponentProps<"img">) {
   const { images } = useContext(ContentContext);
+  const ref = useRef<HTMLImageElement>(null);
+  const [failures, setFailures] = useState(0);
   const key = src ? imageKeys.get(src) : undefined;
-  const edited = key ? images[key] : undefined;
+  const edited = key && failures < 2 ? images[key] : undefined;
+  const wanted = edited?.url ?? src;
+  const small = key && !edited && failures === 0 ? smallPhotos.get(key) : undefined;
+
+  // The first try can fail before this code is running.
+  useEffect(() => {
+    const image = ref.current;
+    if (image?.complete && image.currentSrc && !image.naturalWidth) setFailures(1);
+  }, []);
+
   return (
     <img
       {...props}
-      src={edited?.url ?? src}
+      ref={ref}
+      src={
+        failures === 1 && wanted && !wanted.startsWith("data:")
+          ? `${wanted}${wanted.includes("?") ? "&" : "?"}retry=1`
+          : wanted
+      }
+      srcSet={small ? `${small} 800w, ${src} 1600w` : undefined}
+      sizes={small ? (sizes ?? "(min-width: 40rem) 26rem, 70vw") : undefined}
       alt={alt === "" ? "" : (edited?.alt ?? alt)}
       data-photo={key}
+      onError={() => setFailures((count) => Math.min(count + 1, 2))}
     />
   );
 }

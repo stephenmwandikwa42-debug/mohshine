@@ -6,6 +6,7 @@ import { serviceImages } from "@/lib/images";
 
 import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/cart";
+import type { Picture } from "@/lib/images";
 import { Img, useSite, useText } from "@/lib/content";
 
 export function Section({
@@ -100,6 +101,7 @@ export function PageHero({
           className="motion-settle absolute inset-0 size-full object-cover"
           loading="eager"
           fetchPriority="high"
+          sizes="100vw"
         />
       ) : null}
       {/* Solid behind the words, clearing towards the photo. */}
@@ -169,25 +171,44 @@ export function CheckList({
   );
 }
 
+/** The photo along the top of a card. */
+export function CardPhoto({ src, alt, className }: Picture & { className?: string }) {
+  return (
+    <Img
+      src={src}
+      alt={alt}
+      width={900}
+      height={600}
+      loading="lazy"
+      className={cn("h-40 w-full bg-secondary object-cover", className)}
+    />
+  );
+}
+
 export function InfoCard({
   title,
   children,
   className,
+  image,
 }: {
   title: string;
   children: ReactNode;
   className?: string;
+  image?: Picture | undefined;
 }) {
   const tx = useText();
   return (
     <div
       className={cn(
-        "rounded-lg border border-border bg-card p-6 shadow-card transition-shadow hover:shadow-lift",
+        "overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lift",
         className,
       )}
     >
-      <h3 className="font-display text-lg font-bold text-foreground">{tx(title)}</h3>
-      <div className="mt-3 text-sm leading-relaxed text-muted-foreground">{children}</div>
+      {image ? <CardPhoto {...image} /> : null}
+      <div className="p-6">
+        <h3 className="font-display text-lg font-bold text-foreground">{tx(title)}</h3>
+        <div className="mt-3 text-sm leading-relaxed text-muted-foreground">{children}</div>
+      </div>
     </div>
   );
 }
@@ -211,7 +232,7 @@ export function LinkCard({
   return (
     <div className="group relative flex overflow-hidden rounded-lg border border-border bg-card shadow-card transition-[box-shadow,border-color] hover:border-primary/40 hover:shadow-lift sm:flex-col">
       {image ? (
-        <div className="w-32 shrink-0 overflow-hidden sm:h-48 sm:w-full">
+        <div className="w-32 shrink-0 overflow-hidden bg-secondary sm:h-48 sm:w-full">
           <Img
             src={image}
             alt={imageAlt ?? ""}

@@ -48,3 +48,32 @@ export function ScrollMotion() {
 
   return null;
 }
+
+/**
+ * Once the page itself is ready, the photos further down are fetched too, so they are
+ * already there when someone scrolls. Skipped for visitors who asked their phone to save data.
+ */
+export function PhotoLoader() {
+  const path = useRouterState({ select: (state) => state.resolvedLocation?.pathname });
+
+  useEffect(() => {
+    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (connection?.saveData) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const start = () => {
+      timer = setTimeout(() => {
+        for (const image of document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')) {
+          image.loading = "eager";
+        }
+      }, 600);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      clearTimeout(timer);
+    };
+  }, [path]);
+
+  return null;
+}

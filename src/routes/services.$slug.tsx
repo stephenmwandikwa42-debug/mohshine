@@ -2,7 +2,15 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { ChevronDown } from "lucide-react";
 
-import { CheckList, CTABand, PageHero, Section, SectionHead } from "@/components/site/ui";
+import { servicePicture } from "@/lib/images";
+import {
+  CardPhoto,
+  CheckList,
+  CTABand,
+  PageHero,
+  Section,
+  SectionHead,
+} from "@/components/site/ui";
 import { ServiceRequestDialog } from "@/components/site/ServiceRequestDialog";
 import { getServiceBySlug, serviceCatalogue } from "@/lib/service-catalogue";
 import { absoluteUrl, businessId, seo } from "@/lib/seo";
@@ -55,6 +63,7 @@ function ServicePage() {
   const tx = useText();
   const service = Route.useLoaderData();
   const extras = serviceExtras[service.category];
+  const picture = servicePicture(service.slug);
   const related = serviceCatalogue
     .filter((item) => item.category === service.category && item.slug !== service.slug)
     .slice(0, 3);
@@ -90,6 +99,12 @@ function ServicePage() {
               title={`About ${service.title}`}
               intro={service.overview}
             />
+            {picture.src !== service.image.src ? (
+              <CardPhoto
+                {...picture}
+                className="mt-8 h-56 rounded-lg border border-border sm:h-72"
+              />
+            ) : null}
             <h2 className="mt-10 font-display text-2xl font-bold text-foreground">
               {tx("What the service can include")}
             </h2>
@@ -172,14 +187,19 @@ function ServicePage() {
                 key={item.slug}
                 to="/services/$slug"
                 params={{ slug: item.slug }}
-                className="rounded-lg border border-border bg-card p-6 shadow-card transition-shadow hover:shadow-lift"
+                className="overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow hover:shadow-lift"
               >
-                <h3 className="font-display text-lg font-bold text-foreground">{tx(item.title)}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {tx(item.intro)}
-                </p>
-                <span className="mt-5 inline-block text-sm font-bold text-primary">
-                  {tx("View service →")}
+                <CardPhoto {...servicePicture(item.slug)} />
+                <span className="block p-6">
+                  <h3 className="font-display text-lg font-bold text-foreground">
+                    {tx(item.title)}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {tx(item.intro)}
+                  </p>
+                  <span className="mt-5 inline-block text-sm font-bold text-primary">
+                    {tx("View service →")}
+                  </span>
                 </span>
               </Link>
             ))}

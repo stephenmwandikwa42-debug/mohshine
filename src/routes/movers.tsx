@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { heroImages } from "@/lib/images";
+import { heroImages, servicePicture } from "@/lib/images";
 import {
   CTABand,
   InfoCard,
@@ -135,7 +135,9 @@ function Page() {
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {domesticMoves.map((item) => (
                 <div key={item.title} id={item.id}>
-                  <InfoCard title={item.title}>{tx(item.text)}</InfoCard>
+                  <InfoCard title={item.title} image={servicePicture(item.id)}>
+                    {tx(item.text)}
+                  </InfoCard>
                 </div>
               ))}
             </div>
@@ -147,7 +149,9 @@ function Page() {
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {industrialMoves.map((item) => (
                 <div key={item.title} id={item.id}>
-                  <InfoCard title={item.title}>{tx(item.text)}</InfoCard>
+                  <InfoCard title={item.title} image={servicePicture(item.id)}>
+                    {tx(item.text)}
+                  </InfoCard>
                 </div>
               ))}
             </div>

@@ -17,7 +17,7 @@ import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
 import { WhatsAppFab } from "../components/site/ui";
 import { Toaster } from "../components/ui/sonner";
-import { ScrollMotion } from "../components/site/Motion";
+import { PhotoLoader, ScrollMotion } from "../components/site/Motion";
 import { EditorBridge } from "../components/site/EditorBridge";
 import { CartProvider } from "../lib/cart";
 import { ContentProvider } from "../lib/content";
@@ -166,6 +166,7 @@ function RootComponent() {
               <WhatsAppFab />
               <EditorBridge />
               <ScrollMotion />
+              <PhotoLoader />
             </div>
           )}
           <Toaster />

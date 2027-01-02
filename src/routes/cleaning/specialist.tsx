@@ -8,7 +8,7 @@ import {
   Section,
   SectionHead,
 } from "@/components/site/ui";
-import { heroImages } from "@/lib/images";
+import { heroImages, cardImages } from "@/lib/images";
 import { useText } from "@/lib/content";
 import { seo } from "@/lib/seo";
 
@@ -119,7 +119,9 @@ function Page() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {specialistCategories.map((item) => (
             <div key={item.title} id={item.id}>
-              <InfoCard title={item.title}>{tx(item.text)}</InfoCard>
+              <InfoCard title={item.title} image={cardImages[item.title]}>
+                {tx(item.text)}
+              </InfoCard>
             </div>
           ))}
         </div>

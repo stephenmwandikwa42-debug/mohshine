@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { heroImages } from "@/lib/images";
-import { CTABand, InfoCard, PageHero, Section, SectionHead } from "@/components/site/ui";
+import { CTABand, CardPhoto, InfoCard, PageHero, Section, SectionHead } from "@/components/site/ui";
 import { useText } from "@/lib/content";
 import { seo } from "@/lib/seo";
 
@@ -57,23 +57,31 @@ function Page() {
       />
 
       <Section>
-        <SectionHead eyebrow="Company" title="Who We Are" />
-        <div className="mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground">
-          <p>
-            {tx(
-              "MOH SHINE helps homeowners, businesses, institutions and property managers maintain cleaner and more manageable spaces.",
-            )}
-          </p>
-          <p>
-            {tx(
-              "Our work ranges from individual home cleaning to commercial contracts, industrial cleaning, pest control, cleaning staff supply and relocation support.",
-            )}
-          </p>
-          <p>
-            {tx(
-              "Because these requirements often overlap, MOH SHINE brings them together under one company.",
-            )}
-          </p>
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <SectionHead eyebrow="Company" title="Who We Are" />
+            <div className="mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-muted-foreground">
+              <p>
+                {tx(
+                  "MOH SHINE helps homeowners, businesses, institutions and property managers maintain cleaner and more manageable spaces.",
+                )}
+              </p>
+              <p>
+                {tx(
+                  "Our work ranges from individual home cleaning to commercial contracts, industrial cleaning, pest control, cleaning staff supply and relocation support.",
+                )}
+              </p>
+              <p>
+                {tx(
+                  "Because these requirements often overlap, MOH SHINE brings them together under one company.",
+                )}
+              </p>
+            </div>
+          </div>
+          <CardPhoto
+            {...heroImages.cleaning}
+            className="h-64 rounded-lg border border-border sm:h-80"
+          />
         </div>
       </Section>
 

@@ -1,10 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { CTABand, CheckList, InfoCard, PageHero, Section, SectionHead } from "@/components/site/ui";
+import {
+  CardPhoto,
+  CTABand,
+  CheckList,
+  InfoCard,
+  PageHero,
+  Section,
+  SectionHead,
+} from "@/components/site/ui";
 import { formatKes } from "@/lib/cart";
 import { useExtras, useText } from "@/lib/content";
-import { heroImages } from "@/lib/images";
+import { heroImages, cardImages } from "@/lib/images";
 import { homeSizes } from "@/lib/price-list";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -42,6 +50,12 @@ const plans = [
     Home: "For a thorough clean of kitchens, bathrooms and the places that get missed.",
     Office: "For quiet offices, stores and meeting spaces.",
   },
+];
+
+const officePhotos = [
+  heroImages.commercial,
+  cardImages["Business Care Package"]!,
+  heroImages.ourWork,
 ];
 
 const included = {
@@ -103,35 +117,38 @@ function Page() {
         </div>
 
         <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {plans.map((plan) => (
+          {plans.map((plan, index) => (
             <div
               key={plan.name}
-              className="flex flex-col rounded-lg border border-border border-t-4 border-t-primary bg-card p-6 shadow-card"
+              className="flex flex-col overflow-hidden rounded-lg border border-border border-t-4 border-t-primary bg-card shadow-card"
             >
-              <h3 className="font-display text-xl font-bold">{tx(plan.name)}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {tx(plan[place])}
-              </p>
-              {place === "Home" && known.length ? (
-                <p className="mt-4 text-sm font-semibold">
-                  {tx("Visits from")}{" "}
-                  <span className="text-lg font-extrabold text-primary">
-                    {formatKes(Math.min(...known))}
-                  </span>
+              <CardPhoto {...(place === "Home" ? cardImages[plan.name]! : officePhotos[index]!)} />
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="font-display text-xl font-bold">{tx(plan.name)}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {tx(plan[place])}
                 </p>
-              ) : null}
-              <Link
-                to="/quote"
-                hash="quote-form"
-                search={{
-                  service: place === "Home" ? "domestic" : "commercial",
-                  property: place,
-                  details: `Cleaning plan: ${plan.name}\nPreferred day: `,
-                }}
-                className="mt-5 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/90"
-              >
-                {tx("Ask for this plan")}
-              </Link>
+                {place === "Home" && known.length ? (
+                  <p className="mt-4 text-sm font-semibold">
+                    {tx("Visits from")}{" "}
+                    <span className="text-lg font-extrabold text-primary">
+                      {formatKes(Math.min(...known))}
+                    </span>
+                  </p>
+                ) : null}
+                <Link
+                  to="/quote"
+                  hash="quote-form"
+                  search={{
+                    service: place === "Home" ? "domestic" : "commercial",
+                    property: place,
+                    details: `Cleaning plan: ${plan.name}\nPreferred day: `,
+                  }}
+                  className="mt-5 inline-flex h-11 items-center justify-center rounded-md bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+                >
+                  {tx("Ask for this plan")}
+                </Link>
+              </div>
             </div>
           ))}
         </div>

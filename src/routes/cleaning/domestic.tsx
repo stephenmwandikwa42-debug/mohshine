@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { heroImages } from "@/lib/images";
+import { heroImages, cardImages } from "@/lib/images";
 import {
   CTABand,
   InfoCard,
@@ -93,7 +93,7 @@ function Page() {
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           {cleaningOptions.map((item) => (
-            <InfoCard key={item.title} title={item.title}>
+            <InfoCard key={item.title} title={item.title} image={cardImages[item.title]}>
               {tx(item.text)}
             </InfoCard>
           ))}

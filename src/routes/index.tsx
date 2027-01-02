@@ -18,9 +18,16 @@ import {
   PackageSearch,
 } from "lucide-react";
 
-import { heroImages, industryImages, productImages, serviceImages } from "@/lib/images";
+import { cardImages, heroImages, industryImages, productImages, serviceImages } from "@/lib/images";
 import { industries, services } from "@/lib/site";
-import { CTABand, CheckList, LinkCard, Section, SectionHead } from "@/components/site/ui";
+import {
+  CardPhoto,
+  CTABand,
+  CheckList,
+  LinkCard,
+  Section,
+  SectionHead,
+} from "@/components/site/ui";
 import { Reviews } from "@/components/site/Proof";
 import { PackagesSection, ServiceFinder } from "@/components/site/ServiceFinder";
 import { Img, useSite, useText } from "@/lib/content";
@@ -290,6 +297,7 @@ function Home() {
                 src={heroImages.home.src}
                 alt={heroImages.home.alt}
                 fetchPriority="high"
+                sizes="(min-width: 64rem) 40vw, 100vw"
                 width={1600}
                 height={1000}
                 className="motion-settle absolute inset-0 size-full object-cover"
@@ -415,22 +423,32 @@ function Home() {
           {packages.map((pack) => (
             <div
               key={pack.title}
-              className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-card transition-shadow last:sm:col-span-full last:lg:grid last:lg:grid-cols-[1fr_1.6fr_auto] last:lg:items-center last:lg:gap-x-10 hover:shadow-lift"
+              className="group/pack flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-card transition-shadow last:sm:col-span-full last:lg:flex-row hover:shadow-lift"
             >
-              <div>
-                <h3 className="font-display text-lg font-bold text-foreground">{tx(pack.title)}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{tx(pack.suitable)}</p>
+              {cardImages[pack.title] ? (
+                <CardPhoto
+                  {...cardImages[pack.title]!}
+                  className="group-last/pack:lg:h-auto group-last/pack:lg:w-56 group-last/pack:lg:shrink-0"
+                />
+              ) : null}
+              <div className="flex flex-1 flex-col p-6 group-last/pack:lg:grid group-last/pack:lg:grid-cols-[1fr_1.6fr_auto] group-last/pack:lg:items-center group-last/pack:lg:gap-x-10">
+                <div>
+                  <h3 className="font-display text-lg font-bold text-foreground">
+                    {tx(pack.title)}
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{tx(pack.suitable)}</p>
+                </div>
+                <CheckList
+                  className="mt-4 flex-1 group-last/pack:lg:mt-0 group-last/pack:lg:grid-cols-2"
+                  items={pack.includes}
+                />
+                <Link
+                  to="/quote"
+                  className="mt-5 inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 group-last/pack:lg:mt-0"
+                >
+                  {tx(pack.cta)}
+                </Link>
               </div>
-              <CheckList
-                className="mt-4 flex-1 [:last-child>&]:lg:mt-0 [:last-child>&]:lg:grid-cols-2"
-                items={pack.includes}
-              />
-              <Link
-                to="/quote"
-                className="mt-5 inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90 [:last-child>&]:lg:mt-0"
-              >
-                {tx(pack.cta)}
-              </Link>
             </div>
           ))}
         </div>
@@ -620,63 +638,69 @@ function Home() {
       {/* PROPERTY MANAGERS + CONSTRUCTION */}
       <Section tone="muted">
         <div className="grid gap-8 lg:grid-cols-2">
-          <div className="rounded-lg border border-border bg-card p-7">
-            <p className="eyebrow">{tx("Property Management")}</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-foreground">
-              {tx("Support for Managed Properties")}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              {tx(
-                "Keep every unit and common area clean, pest-free and ready for the next tenant. We can help with:",
-              )}
-            </p>
-            <CheckList
-              className="mt-4"
-              columns={2}
-              items={[
-                "Common-area cleaning",
-                "Cleaning personnel",
-                "Pest control",
-                "Move-out cleaning",
-                "Move-in cleaning",
-                "Cleaning product supply",
-                "Deep cleaning between occupants",
-              ]}
-            />
-            <Link
-              to="/industries"
-              className="mt-6 tap inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
-            >
-              {tx("Property Services")} <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+          <div className="overflow-hidden rounded-lg border border-border bg-card">
+            <CardPhoto {...industryImages["Property Managers"]!} className="h-52" />
+            <div className="p-7">
+              <p className="eyebrow">{tx("Property Management")}</p>
+              <h2 className="mt-2 text-2xl font-extrabold text-foreground">
+                {tx("Support for Managed Properties")}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {tx(
+                  "Keep every unit and common area clean, pest-free and ready for the next tenant. We can help with:",
+                )}
+              </p>
+              <CheckList
+                className="mt-4"
+                columns={2}
+                items={[
+                  "Common-area cleaning",
+                  "Cleaning personnel",
+                  "Pest control",
+                  "Move-out cleaning",
+                  "Move-in cleaning",
+                  "Cleaning product supply",
+                  "Deep cleaning between occupants",
+                ]}
+              />
+              <Link
+                to="/industries"
+                className="mt-6 tap inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
+              >
+                {tx("Property Services")} <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          <div className="rounded-lg border border-border bg-card p-7">
-            <p className="eyebrow">{tx("Construction")}</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-foreground">
-              {tx("Ready for Handover")}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              {tx(
-                "Building work leaves fine dust, paint marks, cement residue and debris behind. We clear it for contractors, developers, designers and owners, so the space is ready for inspection or moving in.",
-              )}
-            </p>
-            <CheckList
-              className="mt-4"
-              columns={2}
-              items={[
-                "Post-construction cleaning",
-                "Final detailing",
-                "Cleaning personnel",
-                "Cleaning product supply",
-                "Optional fumigation",
-              ]}
-            />
-            <Link
-              to="/cleaning/post-construction"
-              className="mt-6 tap inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
-            >
-              {tx("Request Site Visit")} <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+          <div className="overflow-hidden rounded-lg border border-border bg-card">
+            <CardPhoto {...heroImages.postConstruction} className="h-52" />
+            <div className="p-7">
+              <p className="eyebrow">{tx("Construction")}</p>
+              <h2 className="mt-2 text-2xl font-extrabold text-foreground">
+                {tx("Ready for Handover")}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {tx(
+                  "Building work leaves fine dust, paint marks, cement residue and debris behind. We clear it for contractors, developers, designers and owners, so the space is ready for inspection or moving in.",
+                )}
+              </p>
+              <CheckList
+                className="mt-4"
+                columns={2}
+                items={[
+                  "Post-construction cleaning",
+                  "Final detailing",
+                  "Cleaning personnel",
+                  "Cleaning product supply",
+                  "Optional fumigation",
+                ]}
+              />
+              <Link
+                to="/cleaning/post-construction"
+                className="mt-6 tap inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3"
+              >
+                {tx("Request Site Visit")} <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </Section>

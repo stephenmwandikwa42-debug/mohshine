@@ -1,3 +1,22 @@
+import svcWaterTank from "@/assets/svc-water-tank.svg";
+import svcSofa from "@/assets/svc-sofa.webp";
+import svcCarpet from "@/assets/svc-carpet.webp";
+import svcPacking from "@/assets/svc-packing.webp";
+import svcFurniture from "@/assets/svc-furniture.webp";
+import svcApartment from "@/assets/svc-apartment.webp";
+import svcMattress from "@/assets/svc-mattress.svg";
+import svcVehicle from "@/assets/svc-vehicle.svg";
+import pestCockroach from "@/assets/pest-cockroach.svg";
+import pestBedbug from "@/assets/pest-bedbug.svg";
+import pestTermite from "@/assets/pest-termite.svg";
+import pestRat from "@/assets/pest-rat.svg";
+import pestRodents from "@/assets/pest-rodents.svg";
+import pestMosquito from "@/assets/pest-mosquito.svg";
+import pestAnt from "@/assets/pest-ant.svg";
+import pestFly from "@/assets/pest-fly.svg";
+import pestFlea from "@/assets/pest-flea.svg";
+import heroDomestic from "@/assets/hero-domestic.webp";
+import heroCommercial from "@/assets/hero-commercial.webp";
 import heroHome from "@/assets/hero-home.webp";
 import heroAbout from "@/assets/hero-about.webp";
 import heroCleaning from "@/assets/hero-cleaning.webp";
@@ -214,3 +233,87 @@ export function productPicture(product: {
     productImageByKey[product.image_key] ?? { src: prodHygiene, alt: "Cleaning products" }
   );
 }
+
+/** Drawing for each pest, keyed by the name used on the site. */
+export const pestImages: Record<string, Picture> = {
+  Cockroaches: { src: pestCockroach, alt: "Drawing of a cockroach" },
+  Bedbugs: { src: pestBedbug, alt: "Drawing of a bedbug" },
+  Rodents: { src: pestRodents, alt: "Drawing of a rat and a mouse" },
+  Rats: { src: pestRat, alt: "Drawing of a rat" },
+  Termites: { src: pestTermite, alt: "Drawing of a termite on damaged wood" },
+  Ants: { src: pestAnt, alt: "Drawing of an ant" },
+  Flies: { src: pestFly, alt: "Drawing of a fly" },
+  Mosquitoes: { src: pestMosquito, alt: "Drawing of a mosquito" },
+  Fleas: { src: pestFlea, alt: "Drawing of a flea" },
+};
+
+const livingRoom = { src: heroDomestic, alt: "Cleaner sweeping a tiled living room beside a sofa" };
+const classroomOffice = { src: heroCommercial, alt: "Team cleaning desks and floors in an office" };
+const packing = { src: svcPacking, alt: "Movers wheeling wrapped boxes on a trolley" };
+const apartment = { src: svcApartment, alt: "Movers loading a truck outside an apartment block" };
+
+/** Photo for the card of each single service, keyed by its address. */
+const serviceCards: Record<string, Picture> = {
+  "office-cleaning": heroImages.commercial,
+  "sofa-set-cleaning": { src: svcSofa, alt: "Cleaner brushing foam into a sofa" },
+  "carpet-cleaning": { src: svcCarpet, alt: "Machine and brush cleaning a patterned carpet" },
+  "post-construction-cleaning": heroImages.postConstruction,
+  "steam-cleaning": heroImages.specialist,
+  "sanitary-bins": { src: prodHygiene, alt: "Washroom hygiene supplies on a shelf" },
+  "garbage-collection": industryImages["Property Managers"]!,
+  "mattress-cleaning": { src: svcMattress, alt: "Drawing of a mattress being cleaned" },
+  "vehicle-interior-cleaning": { src: svcVehicle, alt: "Drawing of a freshly cleaned car" },
+  "window-cleaning": placeImages["Commercial Buildings"]!,
+  "bedbug-treatment": pestImages["Bedbugs"]!,
+  "cockroach-treatment": pestImages["Cockroaches"]!,
+  "termite-treatment": pestImages["Termites"]!,
+  "rat-control": pestImages["Rats"]!,
+  "mosquito-control": pestImages["Mosquitoes"]!,
+  "rodent-control": pestImages["Rodents"]!,
+  "other-pest-control": heroImages.fumigation,
+  "house-moving": heroImages.movers,
+  "apartment-moving": apartment,
+  "packing-unpacking": packing,
+  "furniture-moving": { src: svcFurniture, alt: "Movers lifting wrapped furniture into a truck" },
+  "office-relocation": heroImages.commercial,
+  "warehouse-relocation": industryImages["Warehouses"]!,
+  "machinery-moving": industryImages["Factories"]!,
+  "business-relocation": placeImages["Commercial Buildings"]!,
+};
+
+export const servicePicture = (slug: string): Picture => serviceCards[slug] ?? heroImages.cleaning;
+
+/** Photo for cards known by their title: packages and cleaning options. */
+export const cardImages: Record<string, Picture> = {
+  "Home Care Package": livingRoom,
+  "Business Care Package": classroomOffice,
+  "Post-Construction Package": heroImages.postConstruction,
+  "Move-In Package": packing,
+  "Fresh Start": apartment,
+  "Complete Move": heroImages.movers,
+  "Move Ready": heroImages.domestic,
+  "Move, Clean & Fumigate": heroImages.fumigation,
+  "Property Handover": industryImages["Construction"]!,
+  "Office Care": heroImages.commercial,
+  "Factory Care": industryImages["Factories"]!,
+  "Routine Cleaning": heroImages.domestic,
+  "Deep Cleaning": heroImages.specialist,
+  "Move-In Cleaning": heroImages.ourWork,
+  "Move-Out Cleaning": livingRoom,
+  "Sofa Cleaning": serviceCards["sofa-set-cleaning"]!,
+  "Carpet Cleaning": serviceCards["carpet-cleaning"]!,
+  "Steam Cleaning": heroImages.specialist,
+  "Sanitary Bins Services": serviceCards["sanitary-bins"]!,
+  "Garbage Collection": serviceCards["garbage-collection"]!,
+  "Mattress Cleaning": serviceCards["mattress-cleaning"]!,
+  "Vehicle Interior Cleaning": serviceCards["vehicle-interior-cleaning"]!,
+  "Window Cleaning": serviceCards["window-cleaning"]!,
+  "Floor Scrubbing": heroImages.industrial,
+  "Water Tank Cleaning": { src: svcWaterTank, alt: "Drawing of a clean water tank" },
+  "Washroom Deep Cleaning": serviceCards["sanitary-bins"]!,
+  "Floor Polishing": heroImages.ourWork,
+  "Pressure Washing": industryImages["Factories"]!,
+  "Every Week": livingRoom,
+  "Every Two Weeks": heroImages.domestic,
+  "Once a Month": heroImages.specialist,
+};
