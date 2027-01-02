@@ -886,8 +886,8 @@ export const swahili: Record<string, string> = {
   each: "kila moja",
   Remove: "Ondoa",
   Total: "Jumla",
-  "Delivery is arranged and confirmed with you when we call about the order.":
-    "Usafirishaji hupangwa na kuthibitishwa nawe tunapokupigia kuhusu agizo.",
+  "Delivery is arranged and confirmed with you before we dispatch the order.":
+    "Usafirishaji hupangwa na kuthibitishwa nawe kabla ya kutuma agizo.",
   "Delivery Details": "Maelezo ya Kuletewa",
   "Where Should We Deliver?": "Tulete Wapi?",
   "M-Pesa phone number": "Nambari ya simu ya M-Pesa",
@@ -969,4 +969,21 @@ export const swahili: Record<string, string> = {
   product: "bidhaa",
   "Cleaning • Fumigation • Products • Staffing • Movers":
     "Usafi • Kuua Wadudu • Bidhaa • Wafanyakazi • Kuhama",
+  "One last step: press send in WhatsApp": "Hatua ya mwisho: bonyeza tuma kwenye WhatsApp",
+  "Your order is written in WhatsApp for you. If WhatsApp did not open, use this button.":
+    "Agizo lako limeandikwa kwenye WhatsApp. Kama WhatsApp haikufunguka, tumia kitufe hiki.",
+  "Send order on WhatsApp": "Tuma agizo kwa WhatsApp",
+  "Opening WhatsApp…": "Inafungua WhatsApp…",
+  "Press send in WhatsApp so that we receive your order.":
+    "Bonyeza tuma kwenye WhatsApp ili tupokee agizo lako.",
+  "You can pay now with M-Pesa using these details, or wait for our reply. We confirm the order and delivery with you first. The order is dispatched once payment is received.":
+    "Unaweza kulipa sasa kwa M-Pesa kwa kutumia maelezo haya, au usubiri jibu letu. Tunathibitisha agizo na usafirishaji nawe kwanza. Agizo hutumwa baada ya malipo kupokelewa.",
+  "Payment is by M-Pesa. We reply to confirm the order and delivery, and tell you how to pay. The order is dispatched once payment is received.":
+    "Malipo ni kwa M-Pesa. Tunakujibu kuthibitisha agizo na usafirishaji, na kukueleza jinsi ya kulipa. Agizo hutumwa baada ya malipo kupokelewa.",
+  "The button below opens WhatsApp with your order already written. Press send there and we reply to confirm it and tell you how to pay. Nothing is charged on this website.":
+    "Kitufe kilicho hapa chini kinafungua WhatsApp na agizo lako likiwa limeandikwa. Bonyeza tuma, nasi tutakujibu kulithibitisha na kukueleza jinsi ya kulipa. Hulipishwi chochote kwenye tovuti hii.",
+  "Review the products in your basket, add your delivery details and send the order on WhatsApp. You pay by M-Pesa once we confirm it.":
+    "Kagua bidhaa kwenye kikapu chako, weka maelezo ya kuletewa na utume agizo kwa WhatsApp. Unalipa kwa M-Pesa baada ya kuthibitishwa.",
+  "Add your delivery details at checkout and send the order on WhatsApp.":
+    "Weka maelezo ya kuletewa unapokamilisha, kisha utume agizo kwa WhatsApp.",
 };

@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Trash2 } from "lucide-react";
+import { MessageCircle, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { CTABand, PageHero, Section, SectionHead } from "@/components/site/ui";
-import { formatKes, rememberOrder, useCart } from "@/lib/cart";
+import { formatKes, rememberOrder, useCart, type CartLine } from "@/lib/cart";
 import { heroImages } from "@/lib/images";
 import { createOrder } from "@/lib/shop.functions";
 
@@ -18,11 +18,47 @@ export const Route = createFileRoute("/checkout")({
       path: "/checkout",
       title: "Checkout | MOH SHINE Cleaning Products",
       description:
-        "Review your cleaning product order, enter your delivery details and place the order for M-Pesa payment.",
+        "Review your cleaning product order, enter your delivery details and send it to MOH SHINE on WhatsApp.",
       noindex: true,
     }),
   component: Page,
 });
+
+type OrderDetails = {
+  name: string;
+  phone: string;
+  email: string;
+  location: string;
+  notes: string;
+  items: { slug: string; quantity: number }[];
+};
+
+/** The message MOH SHINE receives. It is always in English, whatever language the customer reads. */
+function orderMessage(
+  order: OrderDetails,
+  lines: CartLine[],
+  total: number,
+  reference: string | null,
+) {
+  return [
+    `*New order${reference ? ` ${reference}` : ""}*`,
+    "",
+    ...lines.map((line) => `${line.quantity} x ${line.name} (${line.packSize})`),
+    `*Total: ${formatKes(total)}*`,
+    "",
+    `Name: ${order.name}`,
+    `Phone: ${order.phone}`,
+    `Deliver to: ${order.location}`,
+    ...(order.notes.trim() ? [`Notes: ${order.notes.trim()}`] : []),
+  ].join("\n");
+}
+
+/** Opens WhatsApp beside the website, or in its place where the browser blocks new windows. */
+function openWhatsApp(link: string) {
+  const opened = window.open(link, "_blank");
+  if (opened) opened.opener = null;
+  else window.location.assign(link);
+}
 
 const labelClass = "text-sm font-semibold text-foreground";
 const fieldClass =
@@ -30,35 +66,42 @@ const fieldClass =
 
 function Page() {
   const tx = useText();
-  const { site } = useSite();
+  const { site, whatsappLink } = useSite();
   const cart = useCart();
   const { mpesaNumber, mpesaType } = useExtras().business;
   const submit = useServerFn(createOrder);
   const [pending, setPending] = useState(false);
-  const [placed, setPlaced] = useState<{ reference: string; total: number } | null>(null);
+  const [placed, setPlaced] = useState<{
+    reference: string;
+    total: number;
+    link: string;
+  } | null>(null);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const order: OrderDetails = {
+      name: String(data.get("name") ?? ""),
+      phone: String(data.get("phone") ?? ""),
+      email: String(data.get("email") ?? ""),
+      location: String(data.get("location") ?? ""),
+      notes: String(data.get("notes") ?? ""),
+      items: cart.lines.map((line) => ({ slug: line.slug, quantity: line.quantity })),
+    };
     setPending(true);
     try {
-      const result = await submit({
-        data: {
-          name: String(data.get("name") ?? ""),
-          phone: String(data.get("phone") ?? ""),
-          email: String(data.get("email") ?? ""),
-          location: String(data.get("location") ?? ""),
-          notes: String(data.get("notes") ?? ""),
-          items: cart.lines.map((line) => ({ slug: line.slug, quantity: line.quantity })),
-        },
-      });
-      setPlaced(result);
+      const result = await submit({ data: order });
+      const link = whatsappLink(orderMessage(order, cart.lines, result.total, result.reference));
+      setPlaced({ ...result, link });
       rememberOrder(cart.lines);
       cart.clear();
       window.scrollTo({ top: 0, behavior: "smooth" });
+      openWhatsApp(link);
     } catch (error) {
       console.error(error);
-      toast.error(tx("Your order was not sent. Please call or WhatsApp us instead."));
+      // Not saved on the website, but the order itself can still reach WhatsApp. The basket is kept.
+      toast.warning(tx("Press send in WhatsApp so that we receive your order."));
+      openWhatsApp(whatsappLink(orderMessage(order, cart.lines, cart.total, null)));
     } finally {
       setPending(false);
     }
@@ -72,20 +115,33 @@ function Page() {
         imageAlt={heroImages.products.alt}
         eyebrow="Checkout"
         title="Your Order"
-        intro="Review the products in your basket, add your delivery details and place the order. Payment is completed by M-Pesa."
+        intro="Review the products in your basket, add your delivery details and send the order on WhatsApp. You pay by M-Pesa once we confirm it."
       />
 
       <Section>
         {placed ? (
           <div className="mx-auto max-w-2xl rounded-lg border border-primary/30 bg-secondary p-8 text-center shadow-card">
             <h2 className="font-display text-2xl font-extrabold text-foreground">
-              {tx("Order placed")}
+              {tx("One last step: press send in WhatsApp")}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               {tx("Your order reference is")}{" "}
               <span className="font-bold text-primary">{placed.reference}</span>{" "}
               {tx("for a total of")} <span className="font-bold">{formatKes(placed.total)}</span>.
             </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              {tx(
+                "Your order is written in WhatsApp for you. If WhatsApp did not open, use this button.",
+              )}
+            </p>
+            <a
+              href={placed.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-7 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" /> {tx("Send order on WhatsApp")}
+            </a>
             {mpesaNumber ? (
               <dl className="mx-auto mt-6 grid max-w-sm grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-md border border-border bg-card p-5 text-left">
                 <dt className="text-muted-foreground">
@@ -105,16 +161,16 @@ function Page() {
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               {mpesaNumber
                 ? tx(
-                    "You can pay now with M-Pesa using these details, or wait for our call. We call you to confirm the order and delivery. The order is dispatched once payment is received.",
+                    "You can pay now with M-Pesa using these details, or wait for our reply. We confirm the order and delivery with you first. The order is dispatched once payment is received.",
                   )
                 : tx(
-                    "Payment is by M-Pesa. Our team will call you on the number you provided to confirm the order and send the M-Pesa payment request. The order is dispatched once payment is received.",
+                    "Payment is by M-Pesa. We reply to confirm the order and delivery, and tell you how to pay. The order is dispatched once payment is received.",
                   )}
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <a
                 href={site.phoneHref}
-                className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-bold text-primary-foreground"
+                className="inline-flex h-11 items-center rounded-md border border-border px-5 text-sm font-semibold text-foreground"
               >
                 {tx("Call")} {site.phoneDisplay}
               </a>
@@ -206,7 +262,7 @@ function Page() {
                 </span>
               </div>
               <p className="mt-3 text-xs text-muted-foreground">
-                {tx("Delivery is arranged and confirmed with you when we call about the order.")}
+                {tx("Delivery is arranged and confirmed with you before we dispatch the order.")}
               </p>
             </div>
 
@@ -270,7 +326,7 @@ function Page() {
                 <p className="font-semibold text-foreground">{tx("Payment by M-Pesa")}</p>
                 <p className="mt-1.5">
                   {tx(
-                    "Place the order now and our team calls you to confirm it and send the M-Pesa payment request. Nothing is charged until you approve that request.",
+                    "The button below opens WhatsApp with your order already written. Press send there and we reply to confirm it and tell you how to pay. Nothing is charged on this website.",
                   )}
                 </p>
               </div>
@@ -278,9 +334,10 @@ function Page() {
               <button
                 type="submit"
                 disabled={pending}
-                className="mt-6 inline-flex h-12 items-center rounded-md bg-brand-red px-7 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90 disabled:opacity-60"
+                className="mt-6 inline-flex h-12 items-center justify-center gap-2 max-sm:w-full rounded-md bg-brand-red px-5 sm:px-7 text-sm font-bold uppercase tracking-wide text-brand-red-foreground transition-colors hover:bg-brand-red/90 disabled:opacity-60"
               >
-                {pending ? tx("Placing order…") : `${tx("Place order")} · ${formatKes(cart.total)}`}
+                <MessageCircle className="size-4" aria-hidden="true" />
+                {pending ? tx("Opening WhatsApp…") : tx("Send order on WhatsApp")}
               </button>
             </form>
           </div>

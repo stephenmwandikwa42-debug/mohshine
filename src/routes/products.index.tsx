@@ -42,7 +42,10 @@ const bulkTargets = [
 
 const orderSteps = [
   { title: "Fill Your Basket", text: "Add products and set the quantities you need." },
-  { title: "Send the Order", text: "Check out on the website, or send your basket on WhatsApp." },
+  {
+    title: "Send the Order",
+    text: "Add your delivery details at checkout and send the order on WhatsApp.",
+  },
   {
     title: "We Confirm",
     text: "We contact you to confirm the price, the delivery and your location.",
